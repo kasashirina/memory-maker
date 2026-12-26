@@ -1392,6 +1392,8 @@ async function importProjectFile(f){try{const tag=await f.slice(0,17).text();if(
   catch(e){toast('開けませんでした（'+(e&&e.message||'エラー')+'）',6000)}}
 $('pjExp').onclick=exportProjectFile;$('pjImp').onclick=e=>{if(PJ.dirty)confirmTap(e.currentTarget,'imp','変更を捨てて開く',()=>$('pjIn').click());else $('pjIn').click()};
 $('pjIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importProjectFile(f)};
+/* Grow（成長の記録）が、この画面を中にひらいてファイルをそのまま渡すための口 */
+window.fromGrow={open:async f=>{await importProjectFile(f);PJ.dirty=false;$('saveDot').hidden=true;return clips.length},dirty:()=>PJ.dirty||PJ.busy};
 $('saveT').onclick=saveProject;$('pjSave').onclick=saveProject;
 $('title').addEventListener('input',markDirty);
 
