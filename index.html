@@ -397,6 +397,26 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
 .rsb .empty{gap:9px;padding:10px 6px}.rsb .empty img{width:64px;height:64px}.rsb .empty p{font-size:12.5px;line-height:1.5}.rsb .empty .btn{height:38px;font-size:12px;padding:0 12px}}
 @media(min-width:901px) and (max-width:1200px){.brand{gap:8px}.brand img{width:32px;height:32px}.brand b{font-size:13px;letter-spacing:.08em}.brand .add{width:38px;height:38px}}
 @media(min-width:901px){.ghost .mv [data-a=l],.ghost .mv [data-a=r]{display:none}.ghost .mv{padding:7px 8px 8px}.ghost .mv button{height:32px}.ghost .meta{padding:7px 9px 0}.ghost .meta b{font-size:13px}.ghost .meta small{font-size:11px}}
+/* PREVIEWの上でそのまま編集 */
+.none .grid{display:grid}
+.stage>.eds{position:absolute;inset:0;width:100%;max-width:none;margin:0;border:0;border-radius:18px;aspect-ratio:auto;display:none}
+.stage.editing>.eds{display:block}.stage.editing .big{display:none}body.full .stage>.eds{border-radius:0}
+.card.cur{outline:3px solid var(--accent);outline-offset:3px}
+.edin .sheet.ed{width:auto;max-height:none;overflow:visible;border:2px solid var(--line);border-radius:16px;box-shadow:none;background:var(--white);padding:0 18px 24px}
+.edin .sheet header{background:var(--c);border-bottom:2px solid var(--line);border-radius:14px 14px 0 0;margin:0 -18px 18px;padding:10px 14px;--c:var(--pink)}
+.edin .edb{display:block}.edin .edl{margin-bottom:18px}.edin .trim{margin:4px 14px 0}.edin .edp{justify-content:flex-start}.edin .hint{text-align:left}.edin .seg.mini{justify-content:flex-start}
+.edon main>.set{display:none}
+@media(min-width:901px){.edin{margin-top:20px}.edon .nb.on{background:none;border-color:transparent}
+  :root{--phd:37vh}.rsb .stw{width:min(calc(var(--phu,var(--phd))*var(--arn)),100% - 10px)}
+  .rsb .grid{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:17px 16px}
+  .rsb .meta small{display:none}.rsb .meta{padding:5px 8px 0;flex:none}.rsb .meta b{font-size:12px;line-height:1.35}.rsb .mv{padding:5px 7px 7px;gap:5px}.rsb .mv button{height:28px;border-radius:9px}.rsb .mv svg.i{width:15px;height:15px}
+  .rsb .no{width:26px;height:26px;font-size:12px;left:6px;top:6px}.rsb .badge{left:6px;bottom:6px;font-size:11px;padding:1px 7px}.rsb .badge svg{width:13px;height:13px}.rsb .pl{width:30px;height:30px;right:6px;bottom:6px}.rsb .pl svg{width:15px;height:15px}
+  .rsb .card.add{min-height:96px;font-size:12px}}
+@media(max-width:900px){main{container-type:normal}
+  .edin{position:fixed;left:0;right:0;bottom:0;z-index:20;height:47vh;height:47dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--white);border-top:2px solid var(--line);border-radius:20px 20px 0 0}
+  .edin .sheet.ed{height:auto;border:0;border-radius:0;padding:0 14px calc(24px + env(safe-area-inset-bottom))}.edin .sheet header{margin:0 -14px 14px;border-radius:0;padding:8px 14px}
+  .edon.sheeting .stw{width:min(calc(31vh*var(--arn)),calc(100% - 20px))}.edon .set{display:none!important}
+  .edin .tabs button{font-size:11.5px;padding:0 1px;white-space:nowrap}}
 </style>
 </head>
 <body class="none">
@@ -469,7 +489,7 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
 <div class="pane" data-g="join" data-en="JOIN" data-jp="つなぎ方" data-c="1" hidden>
     <div class="seg" id="trSeg"></div>
     <label class="row">長さ <input type="range" id="td" min="0.2" max="2" step="0.1" value="0.6"><output id="tdO">0.6秒</output></label>
-    <p class="note">全部に使います。1か所だけ変えるときは、素材のえんぴつ →「詳細」から。</p>
+    <p class="note">全部に使います。1か所だけ変えるときは、素材をえらんで「つなぎ方」から。</p>
 </div>
 <div class="pane" data-g="text" data-en="TEXT" data-jp="文字" data-c="2" hidden>
     <h5>フォント</h5><div class="seg" id="fontSeg"></div>
@@ -528,7 +548,6 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
 
   <section id="clipsP"><div class="sh"><div class="hd"><h2>CLIPS</h2><span class="jp"><span class="pcT">ドラッグで並べ替え。この順に流れます</span><span class="spT">長押しで並べ替え</span></span></div><div class="acts">
     <button class="btn sm" id="autoMk"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>おまかせ</button><button class="btn sm" id="pickB"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18"/></svg>分割</button><button class="btn sm icn" id="selB" aria-label="複数選択" title="複数選択"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="13" height="13" rx="3"/><path d="M6.5 9.5l2.3 2.3 4-4.3"/><path d="M20 8v9a3 3 0 0 1-3 3H8"/></svg><span class="lb">複数選択</span></button><button class="btn sm icn" id="fxB" aria-label="フィルターをまとめて変える" title="フィルターをまとめて変える"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="10" r="6"/><circle cx="15" cy="14" r="6"/></svg><span class="lb">フィルター</span></button><button class="btn sm" id="sortB"><svg class="i" viewBox="0 0 24 24"><path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/></svg>撮影日順</button></div></div>
-  <ol class="steps"><li class="c0"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg><div><b>1. えらぶ</b><span>写真と動画をまとめて追加します。</span></div></li><li class="c1"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><div><b>2. ととのえる</b><span>BGMやフィルターを、見ながら選びます。</span></div></li><li class="c2"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><div><b>3. 書き出す</b><span>1本の動画にして保存します。</span></div></li></ol>
   <div class="grid" id="grid"></div></section>
 </main>
 <div class="rsb" id="rsb"><div class="rsz" id="rsz" role="separator" aria-orientation="vertical" aria-label="右側の幅" tabindex="0" title="ドラッグで幅を変えられます"></div><div class="psz" id="psz" role="separator" aria-orientation="horizontal" aria-label="プレビューの大きさ" tabindex="0" title="ドラッグでプレビューの大きさを変えられます"></div></div>
@@ -545,7 +564,7 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
 <nav class="pcbar" id="pcbar" aria-label="よく使う操作（パソコン）"><button class="btn" id="addP"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>追加</button><i id="pcS"></i><button class="btn" id="fullB"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>全画面</button></nav>
 <div class="pickbar" id="pickbar" hidden><b id="pickN">2〜3個えらんでください</b><button class="btn pri sm" id="pickGo" disabled>まとめる</button><button class="btn sm" id="pickX">やめる</button></div>
 
-<div class="ov" id="ed" hidden><div class="sheet ed" role="dialog" aria-modal="true" aria-labelledby="edT">
+<div class="edin" id="ed" hidden><div class="sheet ed" role="region" aria-labelledby="edT">
   <header><button class="ib sm" id="edPrev" aria-label="前の素材"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="ib sm" id="edNext" aria-label="次の素材"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><b id="edT">編集</b><button class="btn sm" id="unsplit" hidden>分割を解除</button><button class="btn pri" id="edClose">完了</button></header>
   <div class="edb">
     <div class="edl">
@@ -561,7 +580,7 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
       <p class="hint" id="edHint"></p>
     </div>
     <div class="edr">
-      <div class="tabs" id="edTabs"><button data-t="comp" class="on">構図</button><button data-t="fx">フィルター</button><button data-t="txt">文字</button><button data-t="deco">かざり</button><button data-t="more">詳細</button></div>
+      <div class="tabs" id="edTabs"><button data-t="comp" class="on">構図</button><button data-t="fx">フィルター</button><button data-t="txt">文字</button><button data-t="deco">かざり</button><button data-t="tr">つなぎ方</button><button data-t="more">詳細</button></div>
       <div class="tp" data-p="comp">
         <label class="row">ズーム <input type="range" id="zm" min="0.2" max="4" step="0.01"><output id="zmO"></output></label>
         <div class="btns"><button class="btn sm" id="sameB">動かさない</button><button class="btn sm" id="swapB">開始⇄終了</button><button class="btn sm" id="autoB">おまかせ</button><button class="btn sm" id="fitW">全体を見せる</button></div>
@@ -590,6 +609,12 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
         <h5>フレーム</h5><div class="dset fr" id="stFr"></div>
         <div class="btns"><button class="btn sm" id="stClr">この素材のかざりを全部はずす</button></div>
       </div>
+      <div class="tp" data-p="tr" hidden>
+        <p class="note" id="trSub" style="margin:0 0 12px"></p>
+        <div id="trW"><label class="row" style="margin-top:0">長さ <input type="range" id="trD" min="0.2" max="2" step="0.1"><output id="trDO"></output></label>
+        <div class="btns" style="margin:4px 0 14px"><button class="btn sm pri" id="trTry">つなぎ目を再生</button><button class="btn sm" id="trAll">この設定を全部に使う</button></div>
+        <div class="trg" id="trPick"></div></div>
+      </div>
       <div class="tp" data-p="more" hidden>
         <div id="spO"><h5>分割のかたち</h5><div class="seg" id="laySeg"></div>
           <h5>すき間</h5><div class="seg" id="gapSeg"><button data-v="white">白</button><button data-v="black">黒</button><button data-v="none">なし</button></div></div>
@@ -603,7 +628,7 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
           <h5>速さ</h5><div class="seg" id="spdSeg"><button data-v="0.5">0.5倍 スロー</button><button data-v="0.75">0.75倍</button><button data-v="1" class="on">ふつう</button><button data-v="1.5">1.5倍</button><button data-v="2">2倍 早送り</button></div>
           <p class="note">速さを変えると、この動画の音は消えます（BGMだけになります）。</p>
           <div class="btns"><button class="btn sm" id="dupB">この動画を複製（終わったところから続ける）</button></div></div>
-        <div id="trW"><h5>次へのつなぎ方</h5><div class="btns" style="margin-top:0"><button class="btn sm" id="trOpen"></button></div></div>
+        
       </div>
     </div>
   </div>
@@ -616,13 +641,7 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
   <div class="pjl" id="pjList"></div>
   <p class="note" id="pjUse"></p>
 </div></div>
-<div class="ov" id="trS" hidden><div class="sheet sm" role="dialog" aria-modal="true" aria-labelledby="trH">
-  <header><b id="trH">つなぎ方</b><button class="btn pri" id="trClose">完了</button></header>
-  <p class="note" id="trSub" style="margin:0 0 12px"></p>
-  <div class="trg" id="trPick"></div>
-  <label class="row">長さ <input type="range" id="trD" min="0.2" max="2" step="0.1"><output id="trDO"></output></label>
-  <div class="btns"><button class="btn sm pri" id="trTry">つなぎ目を再生</button><button class="btn sm" id="trAll">この設定を全部に使う</button></div>
-</div></div>
+
 <div class="prog" id="prog" hidden><b id="progT">読み込み中</b><div class="bar"><i id="progB"></i></div><small id="progS"></small></div>
 
 <div class="ov" id="ex" hidden><div class="sheet sm" role="dialog" aria-modal="true" aria-labelledby="exH">
@@ -922,7 +941,7 @@ function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)(
 const DUMMY=document.createElement('video');const pool=[],POOL=5;let inWin=new Set();
 function hookEl(e){if(e.node)return;audio();try{e.node=ac.createMediaElementSource(e.v);e.gain=ac.createGain();e.node.connect(e.gain);e.gain.connect(master)}catch(err){}}
 function mkEl(){const v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';$('vbox').appendChild(v);const e={v,owner:null};const dims=()=>{const c=e.owner;if(c&&v.videoWidth){c.w=v.videoWidth;c.h=v.videoHeight}};v.addEventListener('loadedmetadata',dims);v.addEventListener('resize',dims);
-  v.addEventListener('seeked',()=>{const c=e.owner;if(c&&inEd(c)&&!edP)drawEd();if(c&&ed.m===c)trimUI()});v.addEventListener('timeupdate',()=>{if(e.owner&&ed.m===e.owner)trimUI()});return e}
+  v.addEventListener('seeked',()=>{const c=e.owner;if(c&&inEd(c)&&!edP)drawEdQ();if(c&&ed.m===c)trimUI()});v.addEventListener('timeupdate',()=>{if(e.owner&&ed.m===e.owner)trimUI()});return e}
 function release(c){c.warm=0;const e=c.el;if(!e)return;if(e.v.classList.contains('nat')){e.v.classList.remove('nat');e.v.removeAttribute('style')}e.v.pause();e.v.playbackRate=1;e.v.removeAttribute('src');try{e.v.load()}catch(err){}e.owner=null;c.el=null;c.v=DUMMY;c.gain=null}
 function getEl(c){c.used=performance.now();if(c.el)return c.el;let e=pool.find(p=>!p.owner);
   if(!e){const free=pool.filter(p=>!p.owner.pin&&!inWin.has(p.owner)).sort((a,b)=>a.owner.used-b.owner.used);if(free.length){e=free[0];release(e.owner)}else{e=mkEl();pool.push(e)}}
@@ -1297,13 +1316,14 @@ let rbT;function softReady(){clearTimeout(rbT);rbT=setTimeout(()=>{if(TRACKS[S.m
 
 /* ---------- transition sheet ---------- */
 let trC=null;
-function openTr(c){trC=c;const i=clips.indexOf(c),n=clips[i+1];$('trS').hidden=false;$('trSub').textContent=`「${c.name}」→「${n?n.name:''}」のつなぎ方`;trSheetUI()}
+function openTr(c){trC=c;const n=clips[clips.indexOf(c)+1];$('trW').hidden=!n;$('trSub').textContent=n?`次の「${n.name}」に移るときのつなぎ方です。`:'最後の素材なので、つなぎ方はありません。';if(n&&!document.querySelector('.tp[data-p=tr]').hidden)trSheetUI()}
+/* show the picture half way through the join */
+function trShow(){const nx=layout(clips).items[clips.indexOf(trC)+1];if(nx){curT=nx.t0+(nx.tdIn||0)/2;updTime();scrub(curT)}}
 function trSheetUI(){const c=trC,bt=([k,n])=>`<button data-v="${k}" class="${c.tr.t===k?'on':''}">${n}</button>`,E=Object.entries(TR).filter(([k])=>!['heart','star','dots'].includes(k)&&!CHIC_OLD[k]&&!k.startsWith('g_'));$('trPick').innerHTML='<h5>GROWの絵</h5>'+Object.keys(GW.TXN).map(k=>bt(['g_'+k,GW.TXN[k][0]])).join('')+'<h5>ふつう</h5>'+E.filter(([k])=>!CUTE.includes(k)&&!CHIC.includes(k)).map(bt).join('')+'<h5>おしゃれ</h5>'+E.filter(([k])=>CHIC.includes(k)).map(bt).join('')+'<h5>かわいい</h5>'+E.filter(([k])=>CUTE.includes(k)).map(bt).join('');$('trD').value=c.tr.d;$('trDO').textContent=c.tr.d.toFixed(1)+'秒';$('trD').disabled=c.tr.t==='cut'}
-$('trPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;trC.tr={t:b.dataset.v,d:b.dataset.v.startsWith('g_')?Math.max(trC.tr.d,1.6):CUTE.includes(b.dataset.v)||CHIC.includes(b.dataset.v)?Math.max(trC.tr.d,1):trC.tr.d};trSheetUI();render()};
-$('trD').oninput=e=>{trC.tr.d=+e.target.value;$('trDO').textContent=trC.tr.d.toFixed(1)+'秒';render()};
+$('trPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;trC.tr={t:b.dataset.v,d:b.dataset.v.startsWith('g_')?Math.max(trC.tr.d,1.6):CUTE.includes(b.dataset.v)||CHIC.includes(b.dataset.v)?Math.max(trC.tr.d,1):trC.tr.d};if(mainP)mainP.stop();trSheetUI();render();trShow()};
+$('trD').oninput=e=>{trC.tr.d=+e.target.value;$('trDO').textContent=trC.tr.d.toFixed(1)+'秒';if(mainP)mainP.stop();render();trShow()};
 $('trAll').onclick=()=>{const t={...trC.tr};clips.forEach(c=>c.tr={...t});S.td=t.d;render();toast('全部のつなぎ方を「'+TR[t.t]+'」にしました')};
-$('trClose').onclick=()=>{$('trS').hidden=true;if(S.target)fitTarget();render();still(curT)};
-$('trTry').onclick=()=>{const lay=layout(clips),i=clips.indexOf(trC),nx=lay.items[i+1];$('trS').hidden=true;if(!nx)return;curT=Math.max(0,nx.t0-1.5);play(curT)};
+$('trTry').onclick=()=>{const lay=layout(clips),i=clips.indexOf(trC),nx=lay.items[i+1];if(!nx)return;curT=Math.max(0,nx.t0-1.5);play(curT)};
 
 /* ---------- editor ---------- */
 const ed={c:null,m:null,key:'start'};let edP=null;
@@ -1316,9 +1336,9 @@ function edSync(){const f=curF();$('zm').value=f.z;$('zmO').textContent=Math.rou
 function trimUI(){const c=ed.m;if(!c||c.type!=='video')return;const d=c.vd;$('sel').style.left=c.tIn/d*100+'%';$('sel').style.width=(c.tOut-c.tIn)/d*100+'%';$('ph').style.left=(c.v.tw!=null?c.v.tw:c.v.currentTime)/d*100+'%';
   $('tIn').textContent='開始 '+fmtP(c.tIn);$('tLen').textContent='長さ '+(c.tOut-c.tIn).toFixed(1)+'秒'+(spd(c)!==1?'→'+len(c).toFixed(1)+'秒':'');$('tOut').textContent='終了 '+fmtP(c.tOut);$('tAll').textContent='（元の長さ '+fmt(d)+'）'}
 function edSeek(){for(const u of units(ed.c))if(u.type==='video')u.v.currentTime=ed.key==='start'?u.tIn:Math.max(u.tIn,u.tOut-.05);drawEd()}
-function edTab(t){fxAdd=false;if(t==='txt'){$('capT').value=ed.c.cap||'';[...$('capPSeg').children].forEach(b=>b.classList.toggle('on',b.dataset.v===(ed.c.capP||'bot')))}[...$('edTabs').children].forEach(x=>x.classList.toggle('on',x.dataset.t===t));document.querySelectorAll('#ed .tp').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='fx')fxUI()}
+function edTab(t){fxAdd=false;if(t==='txt'){$('capT').value=ed.c.cap||'';[...$('capPSeg').children].forEach(b=>b.classList.toggle('on',b.dataset.v===(ed.c.capP||'bot')))}[...$('edTabs').children].forEach(x=>x.classList.toggle('on',x.dataset.t===t));document.querySelectorAll('#ed .tp').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='fx')fxUI();if(t==='tr')openTr(ed.c)}
 $('edTabs').onclick=e=>{const b=e.target.closest('button');if(b)edTab(b.dataset.t)};
-function panelUI(){const c=ed.c,m=ed.m,sp=c.type==='split',vm=m.type==='video';if(vm){ed.key='start';m.end={...m.start}}$('keySeg').hidden=vm;['sameB','swapB','autoB'].forEach(id=>$(id).hidden=vm);$('spO').hidden=!sp;$('cellSeg').hidden=!sp;$('viM').hidden=m.type!=='video';const last=clips.indexOf(c)>=clips.length-1;$('trW').hidden=last;if(!last)$('trOpen').textContent='→ '+TR[c.tr.t]+(c.tr.t==='cut'?'':' '+c.tr.d.toFixed(1)+'秒')+'　変える';$('unsplit').hidden=!sp;$('phO').hidden=m.type==='video'&&!sp;$('viO').hidden=m.type!=='video';
+function panelUI(){const c=ed.c,m=ed.m,sp=c.type==='split',vm=m.type==='video';if(vm){ed.key='start';m.end={...m.start}}$('keySeg').hidden=vm;['sameB','swapB','autoB'].forEach(id=>$(id).hidden=vm);$('spO').hidden=!sp;$('cellSeg').hidden=!sp;$('viM').hidden=m.type!=='video';const last=clips.indexOf(c)>=clips.length-1;openTr(c);$('unsplit').hidden=!sp;$('phO').hidden=m.type==='video'&&!sp;$('viO').hidden=m.type!=='video';
   $('edT').textContent=sp?c.name+' — '+(c.cells.indexOf(m)+1)+'マス目':c.name;$('edHint').textContent=sp?'マスをタップで選択・ドラッグで移動・ピンチでズーム':'画面をドラッグで移動・ピンチでズーム';
   if(sp){const n=c.cells.length;$('laySeg').innerHTML=(n===2?['2v','2h']:['3v','3h','1+2','2+1']).map(l=>`<button data-v="${l}" class="${c.layout===l?'on':''}">${LAY[l]}</button>`).join('');
     [...$('gapSeg').children].forEach(b=>b.classList.toggle('on',b.dataset.v===c.gap));
@@ -1329,7 +1349,7 @@ function fxUI(){const c=ed.c,t=document.createElement('canvas');t.width=t.height
   $('fxPick').innerHTML=Object.entries(FX).map(([k,n])=>{x.fillStyle='#000';x.fillRect(0,0,120,120);drawClip(x,120,120,c,0,1,'start');applyFx(x,120,120,k,c.id,0,1);return`<button data-v="${k}" class="${(k==='none'?!fxL(c).length:fxL(c).some(q=>q[0]===k))?'on':''}"><img src="${t.toDataURL('image/jpeg',.7)}" alt="">${n.replace(/(フィルム|カメラ)$/,"<wbr>$1")}</button>`}).join('')}
 async function openEd(c){if(mainP)mainP.stop();stopPrev();ed.c=c;ed.m=c.type==='split'?c.cells[0]:c;ed.key='start';$('ed').hidden=false;edTab('comp');unlock();
   const us=units(c);us.forEach(u=>{u.pin=true;if(u.type==='video')getEl(u)});panelUI();drawEd();fxUI();$('stampD').textContent='（'+stampText(c.date).trim()+'）';
-  await Promise.all(us.map(u=>u.type==='video'?whenMeta(u.v):within(need(u),3000)));if(ed.c!==c)return;panelUI();edSeek();fxUI();$('edClose').focus()}
+  await Promise.all(us.map(u=>u.type==='video'?whenMeta(u.v):within(need(u),3000)));if(ed.c!==c)return;panelUI();edSeek();fxUI()}
 function closeEd(){if(edP)edP.stop();const c=ed.c;if(!c)return;ed.c=ed.m=null;$('ed').hidden=true;units(c).forEach(u=>{u.pin=false;if(u.type==='video')u.end={...u.start}});
   if(c.type==='split')splitThumb(c);if(mainP)mainP.stop();
   const lay=layout(clips),it=lay.items[clips.indexOf(c)];if(it)curT=Math.min(it.t0+Math.min(.5,it.L/2),Math.max(0,lay.total-.05));
@@ -1346,7 +1366,6 @@ $('fxKAll').onchange=()=>{render();still(curT)};
 $('stampC').onchange=e=>{ed.c.stamp=e.target.checked;drawEd()};
 $('stampAll').onchange=e=>{S.stamp=e.target.checked;clips.forEach(c=>c.stamp=S.stamp);render();still(curT)};
 $('fxAllB').onclick=()=>{const f=ed.c.fx||'none',l=fxL(ed.c);clips.forEach(c=>{if(c!==ed.c)setFxL(c,l);c.stamp=ed.c.stamp});toast('全部のフィルターを「'+(l.map(q=>FX[q[0]]).join('＋')||FX[f])+'」にしました')};
-$('trOpen').onclick=()=>{const c=ed.c;closeEd();openTr(c)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ed').hidden)closeEd()});
 $('unsplit').onclick=()=>{const c=ed.c,i=clips.indexOf(c);if(edP)edP.stop();ed.c=ed.m=null;$('ed').hidden=true;clips.splice(i,1,...c.cells);c.cells.forEach(u=>{if(u.type==='image'){Object.assign(u,autoMotion());u.dur=S.photo}});if(S.target)fitTarget();render();still(curT);toast('分割を解除しました')};
 $('laySeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;ed.c.layout=b.dataset.v;panelUI();drawEd()};
@@ -1801,7 +1820,7 @@ g.addEventListener('click',e=>{if(performance.now()-noClick<350){e.stopPropagati
 addEventListener('dragover',e=>{if(!isF(e))return;e.preventDefault();document.body.classList.add('over')});addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('over')});
 addEventListener('drop',e=>{if(!isF(e))return;e.preventDefault();document.body.classList.remove('over');const f=[...e.dataTransfer.files].filter(x=>/^(image|video)\//.test(x.type)||/\.(heic|heif|dng|mov|mp4|m4v|webm|jpe?g|png|webp|gif)$/i.test(x.name));if(f.length)addFiles(f);else toast('写真か動画のファイルを入れてください')})}
 /* step through the clips without leaving the editor */
-{const go=d=>{const n=clips[clips.indexOf(ed.c)+d];if(!n)return;const t=$('edTabs').querySelector('.on').dataset.t;closeEd();openEd(n);edTab(t);nav()},nav=()=>{const i=clips.indexOf(ed.c);$('edPrev').disabled=i<=0;$('edNext').disabled=i<0||i>=clips.length-1};
+{const go=d=>{const n=clips[clips.indexOf(ed.c)+d];if(!n)return;openEd(n);nav()},nav=()=>{const i=clips.indexOf(ed.c);$('edPrev').disabled=i<=0;$('edNext').disabled=i<0||i>=clips.length-1};
 $('edPrev').onclick=()=>go(-1);$('edNext').onclick=()=>go(1);const p0=panelUI;panelUI=function(){p0();nav()}}
 
 /* ---------- cover card: a poster frame before the first clip ---------- */
@@ -1977,9 +1996,46 @@ for(const i of['flow','trim'])$(i).addEventListener('mousedown',e=>{e.preventDef
 const trimMark=()=>{$('trim').querySelector('.h.l').classList.toggle('act',trimW==='l');$('trim').querySelector('.h.r').classList.toggle('act',trimW==='r')};
 $('trim').addEventListener('pointerdown',()=>{if(drag){trimW=drag.w;trimMark()}});
 addEventListener('keydown',e=>{const s=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(!s||e.metaKey||e.ctrlKey||e.altKey)return;const a=document.activeElement;if(a&&a!==$('seek')&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='checkbox')return;const d=s*(e.shiftKey?1:.1);
-  if(!$('ed').hidden){const c=ed.m;if(!c||c.type!=='video')return;e.preventDefault();if(edP)edP.stop();let t;
+  if(ed.c&&EI.bar==='trim'&&ed.m.type==='video'){const c=ed.m;e.preventDefault();if(edP)edP.stop();if(mainP)mainP.stop();showEdit(true);let t;
     if(trimW==='l')t=c.tIn=clamp(c.tIn+d,0,c.tOut-.5);else if(trimW==='r'){c.tOut=clamp(c.tOut+d,c.tIn+.5,vmax(c));t=c.tOut-.03}else if(trimW==='m'){const L=c.tOut-c.tIn;t=c.tIn=clamp(c.tIn+d,0,vmax(c)-L);c.tOut=c.tIn+L}else t=clamp((c.v.tw!=null?c.v.tw:c.v.currentTime)+d,0,vmax(c));tSeek(c.v,t);trimUI();return}
   if(!clips.length||[...document.querySelectorAll('.ov')].some(o=>!o.hidden))return;e.preventDefault();if(mainP)mainP.stop();curT=clamp(curT+d,0,Math.max(0,layout(clips).total-.05));updTime();scrub(curT)},true);
+/* ---------- editing happens in the page: the big PREVIEW is the picture being edited, the tools sit beside it (phone: under it) ---------- */
+const EI={sw:false,self:false,hold:false,tab:null,y:0,bar:'flow'};
+{const stg=document.querySelector('.stage'),B=document.body,narrow=()=>!matchMedia('(min-width:901px)').matches;
+stg.insertBefore(document.querySelector('.eds'),$('playB'));document.querySelector('main').append($('ed'));
+window.showEdit=on=>stg.classList.toggle('editing',!!on&&!!ed.c);
+/* anything that redraws the clip because it was changed brings the editing picture back; frames that merely arrive do not */
+const d0=drawEd;drawEd=function(){if(!ed.c)return;if(!EI.hold){if(mainP)mainP.stop();showEdit(true)}d0()};
+window.drawEdQ=()=>{if(ed.c&&stg.classList.contains('editing'))d0()};
+const s0=edSeek;edSeek=function(){if(!EI.hold)s0()};
+/* what is open, and which card it belongs to */
+const sync=()=>{const on=!!ed.c;if(B.classList.contains('edon')!==on){B.classList.toggle('edon',on);if(narrow()||!on){if(on){EI.y=scrollY;B.classList.add('sheeting');scrollTo(0,0)}else if(B.classList.contains('sheeting')){B.classList.remove('sheeting');scrollTo({top:EI.y,behavior:'instant'})}}}
+  if(!on)showEdit(false);const i=clips.indexOf(ed.c);$('grid').querySelectorAll('.card[data-i]').forEach(el=>el.classList.toggle('cur',on&&+el.dataset.i===i))};
+const drop=()=>{if(edP)edP.stop();const c=ed.c;ed.c=ed.m=null;$('ed').hidden=true;DE.on=false;DE.sel=null;units(c).forEach(u=>u.pin=false)};
+const r0=render;render=function(){r0();if(ed.c&&!clips.includes(ed.c)&&!Hs.busy)drop();if(!EI.sw)sync()};
+const c0=closeEd;closeEd=function(){const had=!!ed.c;c0();if(had&&!EI.sw){EI.tab=null;sync()}};
+const o0=openEd;openEd=async function(c,keep){if(picking)pickMode(null);
+  if(ed.c===c){if(!keep){drawEd();edSeek()}return}
+  const tab=ed.c?$('edTabs').querySelector('.on').dataset.t:EI.tab;const t0=curT;EI.sw=true;try{if(ed.c)closeEd()}finally{EI.sw=false}if(keep){curT=t0;updTime()}EI.tab=null;EI.bar='flow';
+  if(!keep){const it=layout(clips).items[clips.indexOf(c)];if(it){curT=Math.min(it.t0+(it.tdIn||0)+.02,it.t0+it.L/2);updTime()}}
+  EI.hold=!!keep;const p=o0(c);if(tab&&tab!=='comp')edTab(tab);sync();const el=$('grid').querySelector('.card.cur'),sc=clipSc();if(el&&sc){const a=el.getBoundingClientRect(),b=sc.getBoundingClientRect();if(a.top<b.top+8||a.bottom>b.bottom)sc.scrollBy({top:a.top-b.top-50,behavior:'instant'})}
+  try{await p}finally{if(ed.c===c)EI.hold=false}if(keep&&ed.c===c){showEdit(false);scrub(curT)}};
+/* the whole movie plays in the same place */
+const p0=play;play=async function(t){if(edP)edP.stop();showEdit(false);return p0(t)};
+const b0=scrub;scrub=function(t){showEdit(false);return b0(t)};
+cv.addEventListener('pointerdown',()=>{if(ed.c&&!mainP&&!starting){drawEd();edSeek()}});
+const t0=$('tryB').onclick;$('tryB').onclick=()=>{if(!edP){if(mainP)mainP.stop();showEdit(true)}t0()};
+/* let go of the strip over another clip: that one is now being edited */
+const at=()=>{if(!ed.c)return;const L=layout(clips).items;let k=0;L.forEach((it,i)=>{if(curT>=it.t0)k=i});if(clips[k]&&clips[k]!==ed.c)openEd(clips[k],true)};
+$('flow').addEventListener('pointerup',()=>setTimeout(at,0));
+$('flow').addEventListener('pointerdown',()=>EI.bar='flow');$('trim').addEventListener('pointerdown',()=>{EI.bar='trim';if(ed.c){if(mainP)mainP.stop();showEdit(true)}});
+/* changes show up in the cards, the strip and the undo list while the editor stays open */
+let tm;const touch=()=>{clearTimeout(tm);tm=setTimeout(()=>{const c=ed.c;if(!c||edP)return;const n=snapNow().key;if(Hs.st[Hs.i]&&Hs.st[Hs.i].key===n)return;if(c.type==='split')splitThumb(c);render();if(!stg.classList.contains('editing')&&!mainP)still(curT)},260)};
+for(const n of['input','change','click','pointerup'])$('ed').addEventListener(n,touch);for(const n of['pointerup','wheel'])edCv.addEventListener(n,touch,{passive:true});addEventListener('keyup',e=>{if(ed.c&&/^Arrow|^Delete|^Backspace/.test(e.key))touch()});
+const h0=restoreSnap;restoreSnap=function(n){const id=ed.c&&ed.c.id,tab=id&&$('edTabs').querySelector('.on').dataset.t;EI.sw=!!id;try{h0(n)}finally{EI.sw=false}const c=id&&clips.find(c=>c.id===id);if(c){EI.tab=tab;openEd(c)}else sync()};
+/* choosing something else puts the clip away */
+$('setNav').addEventListener('click',()=>closeEd(),true);for(const i of['autoMk','exT','pjNew','pickB','selB','fxB'])$(i).addEventListener('click',()=>closeEd(),true);
+document.querySelector('#dock').addEventListener('click',()=>closeEd(),true);matchMedia('(min-width:901px)').addEventListener('change',()=>closeEd())}
 setPane('deco');coverUI();
 
 /* app icon for the desktop app, and an install button where the Claude desktop app offers it */
