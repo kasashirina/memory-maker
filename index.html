@@ -973,12 +973,40 @@ async function heicCv(f){const L=await heifLib();await wait(0);const u8=new Uint
   await new Promise((res,rej)=>im.display(d,r=>r?res():rej(new Error('heic'))));all.forEach(i=>i.free&&i.free());
   const a=document.createElement('canvas');a.width=W;a.height=H;a.getContext('2d').putImageData(d,0,0);
   const k=Math.min(1,1600/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(a,0,0,c.width,c.height);a.width=a.height=0;return c}
-async function loadImage(f){const url=URL.createObjectURL(f);let c=null;
+/* DNG (ProRAW etc.): the file carries a finished JPEG next to the raw data. Take that one; if it is missing or tiny, develop the raw data with LibRaw */
+const isDng=f=>/\.dng$/i.test(f.name)||/adobe-dng/.test(f.type);
+async function dngInfo(f){const rd=async(o,n)=>new DataView(await f.slice(o,o+n).arrayBuffer()),h=await rd(0,8),le=h.getUint16(0)===0x4949;if(!le&&h.getUint16(0)!==0x4d4d)throw new Error('dng');
+  const SZ=[0,1,1,2,4,8,1,1,2,4,8,4,8,4],raw=async e=>{const n=(SZ[e.t]||1)*e.n;return n<=4?new DataView(e.d.buffer,e.d.byteOffset+e.p,n):rd(e.d.getUint32(e.p,le),n)},
+  nums=async e=>{if(!e||e.n>4096)return[];const v=await raw(e),z=SZ[e.t],o=[];for(let i=0;i*z+z<=v.byteLength;i++)o.push(z===2?v.getUint16(i*2,le):z===4?v.getUint32(i*4,le):v.getUint8(i));return o},
+  ifd=async o=>{const n=(await rd(o,2)).getUint16(0,le),d=await rd(o+2,n*12+4),m={};for(let i=0;i<n&&i*12+12<=d.byteLength;i++)m[d.getUint16(i*12,le)]={t:d.getUint16(i*12+2,le),n:d.getUint32(i*12+4,le),d,p:i*12+8};m.next=d.byteLength>=n*12+4?d.getUint32(n*12,le):0;return m};
+  const all=[],seen=new Set(),q=[h.getUint32(4,le)];while(q.length&&all.length<24){const o=q.shift();if(!o||o>=f.size||seen.has(o))continue;seen.add(o);let m;try{m=await ifd(o)}catch(e){continue}all.push(m);q.push(m.next,...await nums(m[330]))}
+  if(!all.length)throw new Error('dng');const m0=all[0],one=async(m,k,d)=>(await nums(m[k]))[0]??d,cand=[];
+  for(const m of all){const ph=await one(m,262,6),cp=await one(m,259,0);if([34892,32803,52527,51177].includes(ph))continue;let o,n;if(m[513]&&m[514]){o=await one(m,513);n=await one(m,514)}else if(cp===6||cp===7){const a=await nums(m[273]||m[324]),b=await nums(m[279]||m[325]);if(a.length!==1)continue;o=a[0];n=b[0]}else continue;
+    if(n>200&&o+n<=f.size)cand.push({o,n,m,g:await one(m,277,3)===1})}
+  let dt=0;try{const ex=await one(m0,34665,0),x=ex?await ifd(ex):{},e=x[36867]||x[36868]||m0[306];if(e){const t=new TextDecoder().decode(await raw(e)).match(/(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/);if(t)dt=+new Date(+t[1],t[2]-1,+t[3],+t[4],+t[5],+t[6])}}catch(e){}
+  const ori=await one(m0,274,1);let best=null;
+  for(const c of cand){try{const u=new Uint8Array(await f.slice(c.o,c.o+c.n).arrayBuffer());if(u[0]!==255||u[1]!==216)continue;let i=2,w=0,hh=0,icc=false,ok=false;const keep=[];
+    while(i<u.length-9&&u[i]===255){const k=u[i+1];if(k===255){i++;continue}const L=u[i+2]<<8|u[i+3];if(k===0xda){ok=w>0;break}if(k>=0xc0&&k<=0xc2){hh=u[i+5]<<8|u[i+6];w=u[i+7]<<8|u[i+8]}else if(k===0xc3)break;if(k===0xe2&&String.fromCharCode(...u.subarray(i+4,i+15))==='ICC_PROFILE')icc=true;if(k!==0xe1)keep.push(u.subarray(i,i+2+L));i+=2+L}
+    if(!ok)continue;const sc=w*hh*(c.g?1e-6:1);if(best&&best.sc>=sc)continue;best={sc,w,h:hh,c,icc,keep,rest:u.subarray(i)}}catch(e){}}
+  let blob=null;if(best){const seg=[new Uint8Array([255,216,255,225,0,34,69,120,105,102,0,0,77,77,0,42,0,0,0,8,0,1,1,18,0,3,0,0,0,1,0,ori>0&&ori<9?ori:1,0,0,0,0,0,0])];
+    if(!best.icc&&await one(best.c.m,50970,0)!==2){const e=best.c.m[34675]||m0[34675];if(e&&e.n>128&&e.n<65000){const p=new Uint8Array((await raw(e)).buffer),L=p.length+16;if(String.fromCharCode(...p.subarray(36,40))==='acsp')seg.push(new Uint8Array([255,226,L>>8,L&255,73,67,67,95,80,82,79,70,73,76,69,0,1,1]),p)}}
+    blob=new Blob([...seg,...best.keep,best.rest],{type:'image/jpeg'})}
+  return{blob,big:best?Math.max(best.w,best.h):0,dt}}
+function rawCv(f){return new Promise((res,rej)=>{const w=new Worker('lib/raw/worker.js',{type:'module'}),end=(e,v)=>{clearTimeout(t);w.terminate();e?rej(e):res(v)},t=setTimeout(()=>end(new Error('dng')),120000);w.onerror=()=>end(new Error('dng'));
+  w.onmessage=({data:m})=>{if(m.error)return end(new Error(m.error));if(m.id===0)return w.postMessage({id:1,fn:'imageData',args:[]});const o=m.out;if(!o||!o.data)return end(new Error('dng'));
+    try{const n=o.width*o.height,k=o.data.length/n|0,d=new ImageData(o.width,o.height),p=d.data;for(let i=0,j=0,a=0;i<n;i++,j+=k,a+=4){p[a]=o.data[j];p[a+1]=o.data[j+(k>2?1:0)];p[a+2]=o.data[j+(k>2?2:0)];p[a+3]=255}
+      const a=document.createElement('canvas');a.width=o.width;a.height=o.height;a.getContext('2d').putImageData(d,0,0);const z=Math.min(1,1600/Math.max(a.width,a.height)),c=document.createElement('canvas');c.width=Math.round(a.width*z);c.height=Math.round(a.height*z);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(a,0,0,c.width,c.height);a.width=a.height=0;end(null,c)}catch(e){end(e)}};
+  f.arrayBuffer().then(b=>{const u=new Uint8Array(b);w.postMessage({id:0,fn:'open',args:[u,{useCameraWb:true,halfSize:true,outputColor:1,outputBps:8}]},[b])},end)})}
+async function loadDng(f){let r={big:0,dt:0};try{r=await dngInfo(f)}catch(e){console.warn(e)}const dt=r.dt||f.lastModified;
+  if(r.big<1000){try{return await mkImage(await rawCv(f),f.name,dt)}catch(e){console.warn(e)}}
+  if(r.blob)try{return await loadImage(new File([r.blob],f.name.replace(/\.dng$/i,'.jpg')),f.name,dt)}catch(e){}
+  return loadImage(new File([f],f.name.replace(/\.dng$/i,''),{type:f.type==='image/x-adobe-dng'?'':f.type}),f.name,dt).catch(()=>{throw new Error('このDNGは開けませんでした。写真アプリからJPEGで書き出すと追加できます')})}
+async function loadImage(f,name,date){if(isDng(f))return loadDng(f);const url=URL.createObjectURL(f);let c=null;
   try{const[W,H]=await imgDims(url);const k=Math.min(1,1600/Math.max(W,H)),tw=Math.max(1,Math.round(W*k)),th=Math.max(1,Math.round(H*k));
     if(await canFast()){try{const bm=await createImageBitmap(f,{resizeWidth:tw,resizeHeight:th,resizeQuality:'high'});c=document.createElement('canvas');c.width=tw;c.height=th;c.getContext('2d').drawImage(bm,0,0,tw,th);bm.close&&bm.close()}catch(e){c=null}}
     if(!c){let im=new Image();im.src=url;await im.decode();c=document.createElement('canvas');c.width=tw;c.height=th;c.getContext('2d').drawImage(im,0,0,tw,th);im.src='';im=null}}
   catch(e){c=null;let hc=false;try{hc=await isHeic(f)}catch(e){}if(hc)try{c=await heicCv(f)}catch(e){console.warn(e)}if(!c){URL.revokeObjectURL(url);throw new Error('この画像は開けませんでした')}}
-  URL.revokeObjectURL(url);const dt=await fileDate(f,false);await wait(0);return mkImage(c,f.name,dt)}
+  URL.revokeObjectURL(url);const dt=date||await fileDate(f,false);await wait(0);return mkImage(c,name||f.name,dt)}
 const vmax=c=>Math.max(.3,c.vd-.1);
 const cutT=v=>v?v+'秒':'しない';
 function autoSeg(d){const e=Math.max(.3,d-.1);if(!S.cut||d<=S.cut+1)return[0,e];const s=clamp(d*.2,0,e-S.cut);return[s,s+S.cut]}
@@ -1006,7 +1034,7 @@ function loadVideo(f,errs){return new Promise(res=>{const v=document.createEleme
   v.src=url})}
 function progUI(done,N,name){$('prog').hidden=false;$('progT').textContent=`読み込み中… ${done} / ${N}`;$('progB').style.width=(N?done/N*100:0)+'%';$('progS').textContent=name||''}
 async function addFiles(files){if(!files.length)return;const N=files.length,errs=[],slots=new Array(N);let next=0,placed=0,done=0;progUI(0,N,'');
-  const isImg=f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic|heif|gif)$/i.test(f.name),isVid=f=>/^video\//.test(f.type)||/\.(mov|mp4|m4v|webm)$/i.test(f.name);
+  const isImg=f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic|heif|dng|gif)$/i.test(f.name),isVid=f=>/^video\//.test(f.type)||/\.(mov|mp4|m4v|webm)$/i.test(f.name);
   const place=()=>{let added=false;while(placed<N&&slots[placed]!==undefined){if(slots[placed])clips.push(slots[placed]),added=true;placed++}if(added)render()};
   const worker=async()=>{while(next<N){const i=next++,f=files[i];progUI(done,N,f.name+(isVid(f)&&f.size>100e6?`（${Math.round(f.size/1048576)}MB）`:''));let c=null;
     try{if(isImg(f))c=await loadImage(f);else if(isVid(f))c=await loadVideo(f,errs);else errs.push(f.name+'：写真・動画ではありません')}catch(e){errs.push(f.name+'：'+(e&&e.message||'読み込めませんでした'))}
@@ -1016,7 +1044,7 @@ async function addFiles(files){if(!files.length)return;const N=files.length,errs
   if(errs.length)toast('追加できなかったもの — '+errs.join(' ／ '),9000);
   else if(longN)toast(`長い動画 ${longN} 本を ${S.cut} 秒に切り抜きました。えんぴつのボタンで区間を変えられます`,4500)}
 /* some file pickers grey HEIC out unless it is named; iPhone and iPad already offer it */
-if(!/iPhone|iPad/.test(navigator.userAgent)&&!(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))$('fIn').accept+=',.heic,.heif';
+if(!/iPhone|iPad/.test(navigator.userAgent)&&!(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))$('fIn').accept+=',.heic,.heif,.dng';
 const pick=()=>$('fIn').click();
 ['addS','addT','addE'].forEach(i=>$(i).onclick=pick);
 $('fIn').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
@@ -1618,7 +1646,7 @@ g.addEventListener('dragend',()=>{from=-1;clr();g.querySelectorAll('.drag').forE
 /* files dropped anywhere on the page are added */
 {const isF=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
 addEventListener('dragover',e=>{if(!isF(e))return;e.preventDefault();document.body.classList.add('over')});addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('over')});
-addEventListener('drop',e=>{if(!isF(e))return;e.preventDefault();document.body.classList.remove('over');const f=[...e.dataTransfer.files].filter(x=>/^(image|video)\//.test(x.type)||/\.(heic|heif|mov|mp4|m4v|webm|jpe?g|png|webp|gif)$/i.test(x.name));if(f.length)addFiles(f);else toast('写真か動画のファイルを入れてください')})}
+addEventListener('drop',e=>{if(!isF(e))return;e.preventDefault();document.body.classList.remove('over');const f=[...e.dataTransfer.files].filter(x=>/^(image|video)\//.test(x.type)||/\.(heic|heif|dng|mov|mp4|m4v|webm|jpe?g|png|webp|gif)$/i.test(x.name));if(f.length)addFiles(f);else toast('写真か動画のファイルを入れてください')})}
 /* step through the clips without leaving the editor */
 {const go=d=>{const n=clips[clips.indexOf(ed.c)+d];if(!n)return;const t=$('edTabs').querySelector('.on').dataset.t;closeEd();openEd(n);edTab(t);nav()},nav=()=>{const i=clips.indexOf(ed.c);$('edPrev').disabled=i<=0;$('edNext').disabled=i<0||i>=clips.length-1};
 $('edPrev').onclick=()=>go(-1);$('edNext').onclick=()=>go(1);const p0=panelUI;panelUI=function(){p0();nav()}}
