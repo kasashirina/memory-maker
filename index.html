@@ -444,6 +444,8 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
 .spg img{display:block;width:100%;aspect-ratio:1;object-fit:cover;opacity:.72}.spg span{display:block;font-size:11.5px;line-height:1.35;padding:6px 4px 2px}.spg b{font-size:12.5px;font-weight:600;color:var(--red)}
 .autorun #grid,.autorun #spP,.autorun .dock,.autorun .pcbar{pointer-events:none}.autorun #grid,.autorun #spP,.autorun .dock>*,.autorun .pcbar>*{opacity:.5}
 #auBk{margin-top:10px}
+
+#newT{flex:none}#newT.ask{width:auto;padding:0 14px;background:var(--red);color:#fff;font-weight:600;font-size:13px;white-space:nowrap}
 </style>
 </head>
 <body class="none">
@@ -472,6 +474,7 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
   <div class="top">
     <button class="ib on" id="sideT" aria-label="サイドバーを開閉"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
     <button class="btn" id="pjT" aria-label="プロジェクト一覧"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></svg><span>一覧</span></button>
+    <button class="ib" id="newT" aria-label="新しく始める" title="新しく始める"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
     <label class="search"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16z"/></svg><input id="title" value="思い出ムービー" aria-label="タイトル（保存するファイル名）" placeholder="タイトル（ファイル名）"></label>
     <span class="sp"></span>
     <button class="btn" id="saveT" aria-label="保存"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg><span>保存</span><i class="dot" id="saveDot" hidden></i></button>
@@ -1736,8 +1739,12 @@ let armed=null;function confirmTap(btn,key,label,fn){if(armed===key){armed=null;
 $('pjList').onclick=e=>{const o=e.target.closest('[data-o]'),d=e.target.closest('[data-d]');
   if(o){const id=o.dataset.o;if(PJ.dirty&&id!==PJ.id)confirmTap(o,'o'+id,'変更を捨てて開く',()=>openProject(id));else openProject(id)}
   if(d)confirmTap(d,'d'+d.dataset.d,'本当に削除',()=>deleteProject(d.dataset.d))};
-$('pjNew').onclick=e=>{const go=()=>{if(mainP)mainP.stop();clips.splice(0).forEach(freeMedia);spare.splice(0).forEach(freeMedia);covs.clear();S.gOwn=covLast=0;PJ.id=null;PJ.assets=new Set();$('title').value='思い出ムービー';curT=0;render();histReset();PJ.dirty=false;$('saveDot').hidden=true;$('pjS').hidden=true;toast('新しいプロジェクトを始めました')};
-  if(PJ.dirty)confirmTap(e.currentTarget,'new','変更を捨てて新しく始める',go);else go()};
+const newPj=()=>{if(mainP)mainP.stop();clips.splice(0).forEach(freeMedia);spare.splice(0).forEach(freeMedia);covs.clear();S.gOwn=covLast=0;PJ.id=null;PJ.assets=new Set();$('title').value='思い出ムービー';curT=0;render();histReset();PJ.dirty=false;$('saveDot').hidden=true;$('pjS').hidden=true;toast('新しいプロジェクトを始めました')};
+const newOk=()=>{if(PJ.busy){toast('保存が終わってから、もう一度押してください');return false}if(AU.job){toast('おまかせが終わってから、もう一度押してください');return false}return true};
+$('pjNew').onclick=e=>{if(!newOk())return;if(PJ.dirty)confirmTap(e.currentTarget,'new','変更を捨てて新しく始める',newPj);else newPj()};
+{let tm=0;const b=$('newT'),svg=b.innerHTML,off=()=>{clearTimeout(tm);tm=0;b.classList.remove('ask');b.innerHTML=svg;b.setAttribute('aria-label','新しく始める')};
+b.onclick=()=>{if(!newOk())return;if(tm||!PJ.dirty||!(clips.length||spare.length)){off();closeEd();auOpen(false);newPj();return}
+  b.classList.add('ask');b.textContent='保存せず新規';b.setAttribute('aria-label','保存していない変更があります。もう一度押すと、保存せずに新しく始めます');toast('まだ保存していない変更があります。残すときは、先に「保存」を押してください',4000);tm=setTimeout(off,5000)}}
 $('pjT').onclick=()=>{$('pjS').hidden=false;listProjects()};$('pjClose').onclick=()=>{$('pjS').hidden=true};
 
 /* ---------- project as one file (.mmproj): works on any plan; header JSON + the media bytes ---------- */
