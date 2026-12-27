@@ -310,6 +310,7 @@ body.over::after{content:"ここにはなすと追加します";position:fixed;i
 #stCat,#cCat{margin-bottom:10px}
 #cBig::placeholder{font-weight:400}
 @media(max-width:600px){#edTabs button{font-size:12.5px;padding-inline:2px;white-space:nowrap}}
+.mv button,.mv button.ed{flex:1 1 0;width:auto;min-width:0}
 </style>
 </head>
 <body class="none">
@@ -356,7 +357,7 @@ body.over::after{content:"ここにはなすと追加します";position:fixed;i
     <h5>おすすめのセット</h5><div class="dset" id="dSets"></div>
     <p class="note">選ぶだけで、表紙・つなぎ方・フレーム・スタンプが同じ柄でそろいます。</p>
     <h5>自分で変える</h5><div class="btns"><button class="btn sm" id="dCov">表紙の絵</button><button class="btn sm" id="dTr">つなぎ方</button></div>
-    <p class="note">スタンプや文字のラベルは、素材の「編集」→「かざり」で1つずつ動かせます。</p>
+    <p class="note">スタンプや文字のラベルは、素材のえんぴつ →「かざり」で1つずつ動かせます。</p>
     <h5>フレームを全部につける</h5><div class="dset fr" id="dFrAll"></div>
     <div class="btns"><button class="btn sm" id="dRe">セットのとおりに戻す</button><button class="btn sm" id="dClr">フレームとスタンプを全部はずす</button></div>
 </div>
@@ -377,7 +378,7 @@ body.over::after{content:"ここにはなすと追加します";position:fixed;i
     <div class="fxt" id="fxSeg"></div>
     <label class="row">強さ <input type="range" id="fxKAll" min="0" max="100" step="5" value="100"><output id="fxKAllO">100%</output></label>
     <label class="chk"><input type="checkbox" id="stampAll"> 全部に日付スタンプ</label>
-    <p class="note">全部に使います。1枚ずつは「編集」から。</p>
+    <p class="note">全部に使います。1枚ずつは、素材のえんぴつから。</p>
 </div>
 <div class="pane" data-g="join" data-en="JOIN" data-jp="つなぎ方" data-c="1" hidden>
     <div class="seg" id="trSeg"></div>
@@ -390,7 +391,7 @@ body.over::after{content:"ここにはなすと追加します";position:fixed;i
     <div class="txf" id="tBox"><input id="tText" placeholder="タイトル（空ならプロジェクト名）" maxlength="60"><input id="tSub" placeholder="サブタイトル（空なら撮影日）" maxlength="60"></div>
     <label class="chk"><input type="checkbox" id="eOn"> 最後にエンディングを入れる</label>
     <div class="txf" id="eBox"><input id="eText" placeholder="ひとこと（空なら撮影日）" maxlength="60"></div>
-    <p class="note">1枚ずつの文字（テロップ）は、カードの「編集」→「文字」から入れられます。</p>
+    <p class="note">1枚ずつの文字（テロップ）は、カードのえんぴつ →「文字」から入れられます。</p>
 </div>
 <div class="pane" data-g="cover" data-en="COVER" data-jp="表紙カード" data-c="3" hidden>
     <label class="chk"><input type="checkbox" id="cOn"> 最初に表紙カードを入れる（書き出した動画のサムネにもなります）</label>
@@ -566,7 +567,7 @@ const fmtP=s=>fmt(s)+'.'+Math.floor((s%1)*10);
 const fmtD=s=>s<60?(Math.round(s*10)/10)+'秒':fmt(s);
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const sv=p=>`<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
-const I={bin:sv('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>'),play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>',pause:'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+const I={pen:sv('<path d="M4 20h4l11-11-4-4L4 16zM13 7l4 4"/>'),bin:sv('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>'),play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>',pause:'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
 x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),l:sv('<path d="M15 6l-6 6 6 6"/>'),r:sv('<path d="M9 6l6 6-6 6"/>'),plus:sv('<path d="M12 5v14M5 12h14"/>'),
 film:sv('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14"/>'),photo:sv('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/>'),
 grid:sv('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18"/>')};
@@ -957,11 +958,26 @@ async function fileDate(f,video){try{
   if(!video){const t=new TextDecoder('latin1').decode(await f.slice(0,262144).arrayBuffer());const m=t.match(/(19|20)\d\d:[01]\d:[0-3]\d [0-2]\d:[0-5]\d:[0-5]\d/);if(m){const[a,b]=m[0].split(' ');const d=new Date(a.replace(/:/g,'-')+'T'+b);if(!isNaN(d))return+d}}
   else{for(const[st,en]of[[0,4194304],[Math.max(0,f.size-4194304),f.size]]){const u=new Uint8Array(await f.slice(st,en).arrayBuffer());for(let i=0;i<u.length-24;i++)if(u[i]===109&&u[i+1]===118&&u[i+2]===104&&u[i+3]===100){const dv=new DataView(u.buffer,u.byteOffset+i+4);const ver=dv.getUint8(0);const sec=ver===1?dv.getUint32(4)*4294967296+dv.getUint32(8):dv.getUint32(4);if(sec>2082844800+946684800){return(sec-2082844800)*1000}break}}}
 }catch(e){}return f.lastModified}
+/* HEIC (iPhone photos): Safari opens them itself. Elsewhere lib/heif.js (libheif, LGPL-3.0) is loaded the first time one is needed */
+let heifP=null;
+const isHeic=async f=>/^ftyp(hei|hev|hex|mif1|msf1)/.test(new TextDecoder('latin1').decode(await f.slice(4,12).arrayBuffer()));
+const addJs=u=>new Promise((res,rej)=>{const e=document.createElement('script');e.src=u;e.onload=res;e.onerror=()=>rej(new Error('HEICを読む部品を読み込めませんでした'));document.head.appendChild(e)});
+const heifLib=()=>heifP||(heifP=(async()=>{
+  try{await addJs('lib/heif.js');const L=window.libheif();if(L.ready)await L.ready;if(new L.HeifDecoder())return L}catch(e){}
+  await addJs('https://cdn.jsdelivr.net/npm/libheif-js@1.23.7/libheif/libheif.js');const L=window.libheif();if(L.ready)await L.ready;return L})().catch(e=>{heifP=null;throw e}));
+async function heicCv(f){const L=await heifLib();await wait(0);const u8=new Uint8Array(await f.arrayBuffer()),all=new L.HeifDecoder().decode(u8);if(!all||!all.length)throw new Error('heic');
+  const im=all.find(i=>i.is_primary&&i.is_primary())||all[0],W=im.get_width(),H=im.get_height();
+  /* iPhone photos use the wider Display P3 colours: tag the pixels so they are converted, not washed out */
+  const p3=/D\0i\0s\0p\0l\0a\0y\0 \0P\x003|Display P3/.test(new TextDecoder('latin1').decode(u8.subarray(0,262144)));
+  let d;try{d=p3?new ImageData(W,H,{colorSpace:'display-p3'}):new ImageData(W,H)}catch(e){d=new ImageData(W,H)}
+  await new Promise((res,rej)=>im.display(d,r=>r?res():rej(new Error('heic'))));all.forEach(i=>i.free&&i.free());
+  const a=document.createElement('canvas');a.width=W;a.height=H;a.getContext('2d').putImageData(d,0,0);
+  const k=Math.min(1,1600/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(a,0,0,c.width,c.height);a.width=a.height=0;return c}
 async function loadImage(f){const url=URL.createObjectURL(f);let c=null;
   try{const[W,H]=await imgDims(url);const k=Math.min(1,1600/Math.max(W,H)),tw=Math.max(1,Math.round(W*k)),th=Math.max(1,Math.round(H*k));
     if(await canFast()){try{const bm=await createImageBitmap(f,{resizeWidth:tw,resizeHeight:th,resizeQuality:'high'});c=document.createElement('canvas');c.width=tw;c.height=th;c.getContext('2d').drawImage(bm,0,0,tw,th);bm.close&&bm.close()}catch(e){c=null}}
     if(!c){let im=new Image();im.src=url;await im.decode();c=document.createElement('canvas');c.width=tw;c.height=th;c.getContext('2d').drawImage(im,0,0,tw,th);im.src='';im=null}}
-  catch(e){URL.revokeObjectURL(url);throw new Error('この画像は開けませんでした')}
+  catch(e){c=null;let hc=false;try{hc=await isHeic(f)}catch(e){}if(hc)try{c=await heicCv(f)}catch(e){console.warn(e)}if(!c){URL.revokeObjectURL(url);throw new Error('この画像は開けませんでした')}}
   URL.revokeObjectURL(url);const dt=await fileDate(f,false);await wait(0);return mkImage(c,f.name,dt)}
 const vmax=c=>Math.max(.3,c.vd-.1);
 const cutT=v=>v?v+'秒':'しない';
@@ -998,7 +1014,9 @@ async function addFiles(files){if(!files.length)return;const N=files.length,errs
   await worker();
   $('prog').hidden=true;const longN=clips.filter(c=>c.long&&!c.longTold).map(c=>c.longTold=true).length;if(S.target)fitTarget();render();still(curT);
   if(errs.length)toast('追加できなかったもの — '+errs.join(' ／ '),9000);
-  else if(longN)toast(`長い動画 ${longN} 本を ${S.cut} 秒に切り抜きました。「編集」で区間を変えられます`,4500)}
+  else if(longN)toast(`長い動画 ${longN} 本を ${S.cut} 秒に切り抜きました。えんぴつのボタンで区間を変えられます`,4500)}
+/* some file pickers grey HEIC out unless it is named; iPhone and iPad already offer it */
+if(!/iPhone|iPad/.test(navigator.userAgent)&&!(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))$('fIn').accept+=',.heic,.heif';
 const pick=()=>$('fIn').click();
 ['addS','addT','addE'].forEach(i=>$(i).onclick=pick);
 $('fIn').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
@@ -1027,7 +1045,7 @@ function render(){decoFill();DR=dateRange();const lay=layout(clips);setTimeout(t
   $('grid').innerHTML=clips.map((c,i)=>{const sp=c.type==='split',vid=c.type==='video',pk=picked.includes(c.id),no=picking&&(sp||(!pk&&picked.length>=3));
   return`<article class="card c${c.id%6} ${vid?'vid':''} ${sp?'sp':''} ${pk?'picked':''} ${no?'nopick':''}" data-i="${i}" ${picking?'':'draggable="true"'}><div class="th" data-a="edit"><img src="${c.thumb}" alt="" draggable="false"><span class="no">${i+1}</span>${picking?`<span class="ck">${pk?picked.indexOf(c.id)+1:''}</span>`:`<button class="pl" data-a="play" aria-label="ここから再生">${I.play}</button>`}<span class="badge">${sp?I.grid+c.cells.length+'枚 ':vid?I.film:I.photo}${fmtD(len(c))}</span></div>
   <div class="meta" data-a="edit"><b>${esc(c.name)}</b><small>${sp?LAY[c.layout]:vid?(c.mute?'音なし · ':'')+fmtP(c.tIn)+'〜'+fmtP(c.tOut)+(c.vd>c.tOut-c.tIn+.5?'（元 '+fmt(c.vd)+'）':''):mLabel(c)}${c.fx&&c.fx!=='none'?' · '+FX[c.fx]:''}${c.fr||(c.stk&&c.stk.length)?' · かざり':''}</small></div>
-  ${picking?'':`<div class="mv"><button data-a="l" aria-label="前へ動かす" ${i?'':'disabled'}>${I.l}</button><button data-a="r" aria-label="後ろへ動かす" ${i<clips.length-1?'':'disabled'}>${I.r}</button><button class="ed" data-a="edit">編集</button><button data-a="del" aria-label="削除">${I.bin}</button></div>${i<clips.length-1?`<button class="trc" data-a="tr" aria-label="次へのつなぎ方：${TR[c.tr.t]}">つぎへ <b>${TRS[c.tr.t]}</b>${I.r}</button>`:''}`}</article>`}).join('')
+  ${picking?'':`<div class="mv"><button data-a="l" aria-label="前へ動かす" ${i?'':'disabled'}>${I.l}</button><button data-a="r" aria-label="後ろへ動かす" ${i<clips.length-1?'':'disabled'}>${I.r}</button><button class="ed" data-a="edit" aria-label="編集" title="編集">${I.pen}</button><button data-a="del" aria-label="削除">${I.bin}</button></div>${i<clips.length-1?`<button class="trc" data-a="tr" aria-label="次へのつなぎ方：${TR[c.tr.t]}">つぎへ <b>${TRS[c.tr.t]}</b>${I.r}</button>`:''}`}</article>`}).join('')
   +(picking?'':`<button class="card add" data-a="add">${I.plus}追加する</button>`);
   $('empty').hidden=clips.length>0;document.body.classList.toggle('none',!clips.length);$('sub').textContent=clips.length?`写真${np}・動画${nv}`+(S.target?`・目標 ${fmt(S.target)}`:''):'プレビュー';
   $('statN').textContent=`素材 ${clips.length} ・ 合計 ${fmt(lay.total)}`;if(curT>lay.total)curT=0;updTime();fitUI();pickUI();softReady();sumUI();markDirty()}
@@ -1600,7 +1618,7 @@ g.addEventListener('dragend',()=>{from=-1;clr();g.querySelectorAll('.drag').forE
 /* files dropped anywhere on the page are added */
 {const isF=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
 addEventListener('dragover',e=>{if(!isF(e))return;e.preventDefault();document.body.classList.add('over')});addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('over')});
-addEventListener('drop',e=>{if(!isF(e))return;e.preventDefault();document.body.classList.remove('over');const f=[...e.dataTransfer.files].filter(x=>/^(image|video)\//.test(x.type)||/\.(heic|mov|mp4|m4v|jpe?g|png)$/i.test(x.name));if(f.length)addFiles(f);else toast('写真か動画のファイルを入れてください')})}
+addEventListener('drop',e=>{if(!isF(e))return;e.preventDefault();document.body.classList.remove('over');const f=[...e.dataTransfer.files].filter(x=>/^(image|video)\//.test(x.type)||/\.(heic|heif|mov|mp4|m4v|webm|jpe?g|png|webp|gif)$/i.test(x.name));if(f.length)addFiles(f);else toast('写真か動画のファイルを入れてください')})}
 /* step through the clips without leaving the editor */
 {const go=d=>{const n=clips[clips.indexOf(ed.c)+d];if(!n)return;const t=$('edTabs').querySelector('.on').dataset.t;closeEd();openEd(n);edTab(t);nav()},nav=()=>{const i=clips.indexOf(ed.c);$('edPrev').disabled=i<=0;$('edNext').disabled=i<0||i>=clips.length-1};
 $('edPrev').onclick=()=>go(-1);$('edNext').onclick=()=>go(1);const p0=panelUI;panelUI=function(){p0();nav()}}
