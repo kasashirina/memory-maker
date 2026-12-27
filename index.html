@@ -13,6 +13,7 @@
 <meta name="theme-color" content="#FFFBFD">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caprasimo&family=Caveat+Brush&family=Cherry+Bomb+One&family=Chewy&family=Delius+Swash+Caps&family=DynaPuff:wght@700&family=Emilys+Candy&family=Fredoka:wght@600&family=Galindo&family=Gluten:wght@600&family=Grandstander:wght@700&family=Life+Savers:wght@800&family=Lobster+Two:wght@700&family=Londrina+Solid:wght@900&family=Margarine&family=Oleo+Script:wght@700&family=Pacifico&family=Playball&family=Rancho&family=Sansita+Swashed:wght@800&family=Sniglet&family=Sour+Gummy:wght@700&family=Yesteryear&family=Yusei+Magic&display=swap">
 <style>
 /* APP Design System（data-theme="memo"）で作った画面。
    紺の線で縁取ったパステルの束。後ろの1枚は右上、ベタ影は右下。
@@ -161,7 +162,7 @@ main{padding:16px clamp(14px,3vw,36px) 72px;max-width:1500px;width:100%;margin:0
 /* 素材 */
 .acts{display:flex;gap:8px;margin-left:auto}#autoMk{background:var(--lemon)}
 #clipsP .sh{margin-top:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:28px 26px;padding:9px 9px 0 0}
+.grid{overflow-anchor:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:28px 26px;padding:9px 9px 0 0}
 .card{position:relative;display:flex;flex-direction:column;border:2px solid var(--line);border-radius:16px;background:var(--c);box-shadow:9px -9px 0 -2px var(--c2),9px -9px 0 0 var(--line);transition:translate .18s,opacity .18s;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 @media(hover:hover){.card[draggable=true]:hover{translate:0 -3px}}
 .card[draggable=true]{cursor:grab}
@@ -173,7 +174,7 @@ main{padding:16px clamp(14px,3vw,36px) 72px;max-width:1500px;width:100%;margin:0
 .pl{position:absolute;right:8px;bottom:8px;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--white);display:grid;place-items:center;padding:0}
 .pl svg{width:17px;height:17px;fill:currentColor}
 .ck{left:8px;top:8px;width:34px;height:34px;font-size:15px}.picked .ck{background:var(--accent)}
-.picking .card{cursor:pointer}.picking .no{display:none}.nopick{opacity:.4}.picked{outline:3px solid var(--accent);outline-offset:3px}
+#clipsP:has(.picking){padding-bottom:60vh}.picking .card{cursor:pointer}.picking .no{display:none}.nopick{opacity:.4}.picked{outline:3px solid var(--accent);outline-offset:3px}
 .meta{padding:9px 12px 0;cursor:pointer;flex:1}
 .meta b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta small{display:block;font-size:12px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -289,6 +290,26 @@ body.over::after{content:"ここにはなすと追加します";position:fixed;i
   .fxt{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* かざり */
+#cBig{font-weight:600;text-transform:none}
+.dset{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:9px}
+.dset button,.stg button{position:relative;display:flex;flex-direction:column;align-items:center;padding:4px 4px 6px;border:2px solid var(--line);border-radius:14px;background:var(--white);font-size:11.5px;font-weight:600;line-height:1.25;min-height:0;min-width:0}
+.dset canvas{width:100%;aspect-ratio:9/16;border-radius:9px;display:block;background:var(--wht-b)}
+.dset span,.stg span{margin-top:5px;font-weight:400;width:100%;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+#dSets span{font-weight:600}
+.dset .on,.stg .on{background:var(--accent)}
+.dset .non i{flex:1;display:grid;place-items:center;width:100%;aspect-ratio:9/16;border-radius:9px;background:var(--wht-b)}
+.dset .rec::after{content:'おすすめ';position:absolute;top:-8px;left:-6px;padding:2px 7px;border:2px solid var(--line);border-radius:99px;background:var(--lemon);font-size:10.5px;font-weight:600}
+.dset.fr{grid-template-columns:repeat(auto-fill,minmax(66px,1fr))}
+#dSets{padding-top:6px}
+.cph{display:flex;flex-wrap:wrap;gap:8px}.cph button{width:64px;height:52px;padding:0;border:2px solid var(--line);border-radius:12px;background:var(--white);overflow:hidden;font-size:11.5px;font-weight:600}.cph img{width:100%;height:100%;object-fit:cover;display:block}.cph .on{outline:3px solid var(--accent);outline-offset:2px}.cph .non.on{background:var(--accent)}
+#cKind{margin-bottom:12px}
+.stg{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;margin-top:10px}.stg canvas{width:100%;aspect-ratio:1;display:block}.stg.lab{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.stg.lab canvas{aspect-ratio:300/126}
+.stb{padding:4px 14px 14px;border:2px solid var(--line);border-radius:16px;background:var(--white);margin-bottom:14px}
+#stCat,#cCat{margin-bottom:10px}
+#cBig::placeholder{font-weight:400}
+@media(max-width:600px){#edTabs button{font-size:12.5px;padding-inline:2px;white-space:nowrap}}
 </style>
 </head>
 <body class="none">
@@ -297,7 +318,8 @@ body.over::after{content:"ここにはなすと追加します";position:fixed;i
   <div class="brand"><img src="icon-256.png" alt=""><b>MEMORY<br>MAKER</b><button class="ib add" id="addS" aria-label="写真と動画を追加"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
   <div class="lab">SETTINGS<span class="jp">設定</span></div>
   <div id="navHome"><nav class="nav" id="setNav" aria-label="設定">
-<button class="nb c0" data-g="bgm"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span class="nm">BGM</span><span class="val" id="vBgm"></span></button>
+<button class="nb c0" data-g="deco"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 11c-3-6-9-6-9-1s6 5 9 1zM12 11c3-6 9-6 9-1s-6 5-9 1zM11 12l-4 8M13 12l4 8"/></svg></span><span class="nm">かざり</span><span class="val" id="vDeco"></span></button>
+<button class="nb c1" data-g="bgm"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span class="nm">BGM</span><span class="val" id="vBgm"></span></button>
 <button class="nb c0" data-g="filter"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="10" r="6"/><circle cx="15" cy="14" r="6"/></svg></span><span class="nm">フィルター</span><span class="val" id="vFx"></span></button>
 <button class="nb c1" data-g="join"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h6M14 12h6M10 7l4 10"/></svg></span><span class="nm">つなぎ方</span><span class="val" id="vTr"></span></button>
 <button class="nb c2" data-g="text"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 7V4h14v3M12 4v16M9 20h6"/></svg></span><span class="nm">文字</span><span class="val" id="vTx"></span></button>
@@ -330,6 +352,14 @@ body.over::after{content:"ここにはなすと追加します";position:fixed;i
     </div></div>
     <div class="set c0" id="setP" role="region" aria-labelledby="setH"><header><h3 id="setH">BGM</h3><span class="jp" id="setJ"></span><button class="ib" id="setX" aria-label="設定をとじる"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
       <div class="panes" id="panes">
+<div class="pane" data-g="deco" data-en="DECO" data-jp="かざり" data-c="0" hidden>
+    <h5>おすすめのセット</h5><div class="dset" id="dSets"></div>
+    <p class="note">選ぶだけで、表紙・つなぎ方・フレーム・スタンプが同じ柄でそろいます。</p>
+    <h5>自分で変える</h5><div class="btns"><button class="btn sm" id="dCov">表紙の絵</button><button class="btn sm" id="dTr">つなぎ方</button></div>
+    <p class="note">スタンプや文字のラベルは、素材の「編集」→「かざり」で1つずつ動かせます。</p>
+    <h5>フレームを全部につける</h5><div class="dset fr" id="dFrAll"></div>
+    <div class="btns"><button class="btn sm" id="dRe">セットのとおりに戻す</button><button class="btn sm" id="dClr">フレームとスタンプを全部はずす</button></div>
+</div>
 <div class="pane" data-g="bgm" data-en="BGM" data-jp="音楽" data-c="0" hidden>
     <div class="chips" id="tagC"></div>
     <div class="trk" id="trk"></div>
@@ -365,10 +395,14 @@ body.over::after{content:"ここにはなすと追加します";position:fixed;i
 <div class="pane" data-g="cover" data-en="COVER" data-jp="表紙カード" data-c="3" hidden>
     <label class="chk"><input type="checkbox" id="cOn"> 最初に表紙カードを入れる（書き出した動画のサムネにもなります）</label>
     <div id="cBox">
+      <div class="seg" id="cKind"><button data-v="g">GROWの絵</button><button data-v="s">シンプル</button></div>
       <div class="txf"><textarea id="cBig" rows="2" maxlength="40" style="min-height:64px"></textarea><input id="cSmall" placeholder="小さい文字（例：OKINAWA TRIP）" maxlength="40"></div>
-      <h5>背景の色</h5><div class="seg csw" id="cBgSeg"></div>
+      <div id="cG"><div class="txf"><input id="cSub" placeholder="ひとこと（なくてもOK）" maxlength="30"></div>
+        <h5>絵</h5><div class="chips" id="cCat"></div><div class="dset" id="cGrid"></div>
+        <h5>入れる写真</h5><div class="cph" id="cPh"></div></div>
+      <div id="cSm"><h5>背景の色</h5><div class="seg csw" id="cBgSeg"></div>
       <h5>アイコン</h5><div class="cic" id="cIcons"></div>
-      <p class="note">大きい文字は空なら撮影日が入ります（例：NOV 27 2026）。改行もできます。</p>
+      <p class="note">大きい文字は空なら撮影日が入ります（例：NOV 27 2026）。改行もできます。</p></div>
     </div>
 </div>
 <div class="pane" data-g="ratio" data-en="RATIO" data-jp="画面の比率" data-c="5" hidden>
@@ -436,7 +470,7 @@ body.over::after{content:"ここにはなすと追加します";position:fixed;i
       <p class="hint" id="edHint"></p>
     </div>
     <div class="edr">
-      <div class="tabs" id="edTabs"><button data-t="comp" class="on">構図</button><button data-t="fx">フィルター</button><button data-t="txt">文字</button><button data-t="more">詳細</button></div>
+      <div class="tabs" id="edTabs"><button data-t="comp" class="on">構図</button><button data-t="fx">フィルター</button><button data-t="txt">文字</button><button data-t="deco">かざり</button><button data-t="more">詳細</button></div>
       <div class="tp" data-p="comp">
         <label class="row">ズーム <input type="range" id="zm" min="0.2" max="4" step="0.01"><output id="zmO"></output></label>
         <div class="btns"><button class="btn sm" id="sameB">動かさない</button><button class="btn sm" id="swapB">開始⇄終了</button><button class="btn sm" id="autoB">おまかせ</button><button class="btn sm" id="fitW">全体を見せる</button></div>
@@ -451,6 +485,19 @@ body.over::after{content:"ここにはなすと追加します";position:fixed;i
         <div class="txf"><textarea id="capT" placeholder="このクリップに入れる文字（改行もできます）" maxlength="80"></textarea></div>
         <h5>位置</h5><div class="seg" id="capPSeg"><button data-v="top">上</button><button data-v="mid">まん中</button><button data-v="bot" class="on">下</button></div>
         <p class="note">フォントは設定の「文字」で全体を変えられます。</p>
+      </div>
+      <div class="tp" data-p="deco" hidden>
+        <div class="stb" id="stBox" hidden>
+          <div class="txf" id="stTW"><input id="stT" maxlength="24"></div>
+          <label class="row">大きさ <input type="range" id="stS" min="0.06" max="1.4" step="0.01"><output id="stSO"></output></label>
+          <label class="row">向き <input type="range" id="stR" min="-180" max="180" step="1"><output id="stRO"></output></label>
+          <label class="chk" id="stEW"><input type="checkbox" id="stE"> 白いふちをつける</label>
+          <div class="btns"><button class="btn sm" id="stTop">いちばん前へ</button><button class="btn sm" id="stDel">このスタンプを消す</button></div>
+        </div>
+        <p class="note" id="stHint">絵を押すと、写真の上にのります。のせた絵を押すと、大きさや向きを変えられます。</p>
+        <h5>スタンプ</h5><div class="chips" id="stCat"></div><div class="stg" id="stGrid"></div>
+        <h5>フレーム</h5><div class="dset fr" id="stFr"></div>
+        <div class="btns"><button class="btn sm" id="stClr">この素材のかざりを全部はずす</button></div>
       </div>
       <div class="tp" data-p="more" hidden>
         <div id="spO"><h5>分割のかたち</h5><div class="seg" id="laySeg"></div>
@@ -502,11 +549,12 @@ body.over::after{content:"ここにはなすと追加します";position:fixed;i
 <input type="file" id="aIn" accept="audio/*,.mp3,.m4a,.aac,.wav" hidden>
 <div class="toast" id="toast" hidden></div>
 
+<script src="grow-lib.js"></script>
 <script>
 {
 const $=s=>document.getElementById(s);
 const clips=[];let uid=0,curT=0,flip=0;
-const S={ar:'9:16',trStyle:'auto',td:.6,fxAll:'none',q:1080,photo:3,cut:0,target:0,mode:'piano',fileBuf:null,bgm:null,bgmName:'',bgmVol:.8,tag:'すべて',font:'goth',tOn:false,tText:'',tSub:'',eOn:false,eText:'',beat:false,duck:false,duckLv:.45,cOn:false,cBig:'',cSmall:'',cBg:'lav',cIcon:'memory'};
+const S={ar:'9:16',trStyle:'auto',td:.6,fxAll:'none',q:1080,photo:3,cut:0,target:0,mode:'piano',fileBuf:null,bgm:null,bgmName:'',bgmVol:.8,tag:'すべて',font:'goth',tOn:false,tText:'',tSub:'',eOn:false,eText:'',beat:false,duck:false,duckLv:.45,cOn:false,cBig:'',cSmall:'',cBg:'lav',cIcon:'memory',deco:'',gCov:'',gPh:true,gSub:''};
 const ARS={'9:16':[9,16],'4:5':[4,5],'1:1':[1,1],'16:9':[16,9]};
 const ev=x=>Math.round(x/2)*2;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -532,8 +580,46 @@ const TR={fade:'クロスフェード',cut:'カット',black:'黒フェード',w
 const CHIC=['leak','burn','flash','sepia','grain','haze','halo','double','frames','softwipe','whip','blur','frost','zoomblur','prism'],CHIC_OLD={blur:'haze',frost:'flash',zoomblur:'halo',prism:'leak'},AUTOS=['leak','sepia','double','burn','haze','grain','halo','flash','softwipe'];
 const CUTE=['confetti','hearts','stars','wave','wavy','stripes','bubbles','sparkle','heart','star','dots'],AUTOC=['confetti','wave','hearts','wavy','stars','sparkle','stripes','bubbles'];
 const TRS={fade:'フェード',cut:'カット',black:'黒',white:'白',slideL:'スライド',slideU:'上へ',zoom:'ズーム',wipe:'ワイプ',circle:'まる',confetti:'紙ふぶき',hearts:'ハート',stars:'ほし',wave:'なみ',wavy:'うねうね',stripes:'ストライプ',bubbles:'シャボン玉',sparkle:'キラキラ',heart:'ハート',star:'ほし',dots:'なみ',leak:'光もれ',burn:'焼け',flash:'白とび',sepia:'セピア',grain:'ざらざら',haze:'もや',halo:'にじみ',double:'重ねどり',frames:'コマ送り',softwipe:'ワイプ',whip:'シュッ',blur:'もや',frost:'白とび',zoomblur:'にじみ',prism:'光もれ'};
+/* ---------- かざり（GROWの絵）: covers, transitions, frames and stamps ---------- */
+const GW=window.GROW||{TH:[],GRP_:[],TXN:{},STK:{},SG:[],CUTE_FR:[],LB:[]};
+for(const k in GW.TXN){TR['g_'+k]=GW.TXN[k][0];TRS['g_'+k]=GW.TXN[k][0].replace('アルバムをめくる・','アルバム・')}
+/* [名前, 表紙, つなぎ方3つ, フレーム, スタンプ[絵,x,y,大きさ], ラベル] */
+const DSET={リボン:['bow',['gift','curtain','wavy'],'loop',[['rb0',.17,.11,.3],['che',.87,.87,.26],['str',.13,.89,.2],['hh2',.88,.13,.18]],4],お花:['tulip',['album1','flowers','flowerc'],'hanacurtain',[['hf1',.16,.12,.3],['hf3',.9,.2,.2],['tl2',.87,.86,.28],['tl1',.13,.87,.26]],0],海:['mermaid',['album2','sea','truck'],'shell',[['sun',.82,.12,.32],['she2',.14,.89,.24],['sfi',.87,.87,.22],['pal',.13,.14,.28]],3],おやつ:['yay',['album4','drip','maru'],'spray',[['cup',.15,.87,.3],['pp1',.88,.86,.3],['soft',.14,.13,.3],['w5',.78,.1,.36]],7],ハート:['ramune',['letter','ramune','heartw'],'ramune',[['hug',.16,.11,.24],['xoxo',.87,.14,.22],['env2',.16,.89,.28],['bigh',.87,.87,.26]],1],ゆめの国:['castle',['rainbow','merry','hanabi'],'nami',[['uni',.17,.87,.34],['rai',.82,.11,.32],['cld',.17,.11,.32],['crw',.87,.88,.22]],9],夜空:['night',['night','album3','clouds'],'neon',[['moon',.84,.12,.28],['stx',.17,.13,.28],['pla',.16,.88,.27],['st2',.88,.87,.18]],5],クリスマス:['tree',['tree','light','gift'],'tree',[['tr0',.15,.86,.3],['lig',.5,.06,.72],['or0',.88,.88,.22],['tr3',.32,.91,.17]],8]};
+const gTh=i=>GW.TH.find(t=>t.id===i),decoSet=()=>DSET[S.deco]||null;
+/* the set that suits when the photos were taken */
+function recSet(){const n={};clips.flatMap(units).forEach(u=>{if(u.date>0){const m=new Date(u.date).getMonth();n[m]=(n[m]||0)+1}});const e=Object.entries(n).sort((a,b)=>b[1]-a[1])[0],m=e?+e[0]:new Date().getMonth();return m===11?'クリスマス':m<2?'リボン':m<5?'お花':m<8?'海':m<10?'夜空':'おやつ'}
+const ymd=d=>{const t=new Date(d||Date.now());return t.getFullYear()+'.'+String(t.getMonth()+1).padStart(2,'0')+'.'+String(t.getDate()).padStart(2,'0')};
+let stN=0;const mkSt=o=>({id:'s'+(++stN)+Math.random().toString(36).slice(2,6),r:0,e:false,...o});
+/* what a set puts on the clip at place n: stamps, a frame, nothing, a few stamps */
+function autoDeco(c){const s=decoSet(),k=((c.dn%4)+4)%4;c.fr='';c.stk=[];if(!s)return;const st=l=>l.map(([q,x,y,z],i)=>mkSt({k:q,x,y,s:z,r:(i%2?.06:-.06)}));
+  if(k===0)c.stk=[...st(s[3]),...(c.dn%8===0?[mkSt({l:s[4],t:'',x:.5,y:.88,s:.42})]:[])];else if(k===1)c.fr=s[2];else if(k===3)c.stk=st([s[3][1],s[3][2]])}
+function decoFill(){let n=-1;clips.forEach(c=>{if(c.dn==null)c.dn=-1;if(c.da==null)c.da=true;c.fr=c.fr||'';c.stk=c.stk||[];c.cov=!!c.cov;n=Math.max(n,c.dn)});if(PJ.loading||Hs.busy||!decoSet())return;clips.forEach(c=>{if(c.dn<0){c.dn=++n;if(c.da)autoDeco(c)}})}
+function decoAll(){clips.forEach((c,i)=>{if(c.da==null)c.da=true;c.dn=S.deco?i:-1;if(c.da)autoDeco(c)})}
+function putSet(name){S.deco=DSET[name]?name:'';autoI=0;if(S.deco){S.gCov=DSET[name][0];S.cOn=true;S.tOn=false;S.trStyle='set';/* room to look at each photo between the longer transitions */if(!S.target&&S.photo<4.5){const o=S.photo;S.photo=4.5;clips.forEach(c=>{if(c.type!=='video'&&(c.dur===o||(c.type==='split'&&c.dur<4.5)))c.dur=4.5})}}else{if(S.gCov){S.gCov='';S.cOn=false}if(S.trStyle==='set')S.trStyle='auto'}clips.forEach(c=>c.tr=newTr());decoAll()}
+
+/* ---- drawing ---- */
+const FRC=new Map(),LBC=new Map();let fontV=0;
+const keep=(m,k,max,fn)=>{let c=m.get(k);if(c)m.delete(k);else c=fn();m.set(k,c);while(m.size>max){const o=m.keys().next().value;m.delete(o)}return c};
+function drawDeco(x,W,H,c,s){const m=Math.min(W,H);if(c.fr&&gTh(c.fr))x.drawImage(keep(FRC,c.fr+W+'x'+H,W*H>1.5e6?3:6,()=>GW.frame(gTh(c.fr),W,H)),0,0);
+  (c.stk||[]).forEach((q,i)=>{const a=(q.r||0)+(s==null?0:Math.sin(s*1.9+i*1.7)*.035),z=q.s*m;if(q.l!=null){const t=q.t||ymd(c.date),w=Math.max(60,Math.ceil(z/40)*40),L=keep(LBC,[q.l,t,w,fontV].join('|'),16,()=>GW.label(q.l,t,w));x.save();x.translate(q.x*W,q.y*H);x.rotate(a);x.drawImage(L,-z/2,-z*.21,z,z*.42);x.restore()}
+    else if(GW.STK[q.k])GW.putS(x,q.k,q.x*W,q.y*H,z,a,!!q.e)})}
+/* ---- cover ---- */
+const CV={k:'',a:[],ph:null};
+const covClip=()=>{const c=clips.find(c=>c.cov)||clips[0];return c?(c.type==='split'?c.cells[0]:c):null};
+const covTr=()=>{if(!S.gCov||S.cOn===false)return null;const s=decoSet(),k=s?'g_'+s[1][0]:S.trStyle;return TR[k]&&k.startsWith('g_')?k:null};
+function covPhoto(){if(S.gPh===false)return null;const c=covClip();if(!c)return null;const src=c.type==='image'?(c.bmp||c.keep||c.lo):c.poster,hi=c.type==='image'?!!(c.bmp||c.keep):!!c.poster;if(!src)return null;const w=src.naturalWidth||src.width,h=src.naturalHeight||src.height;if(!w||!h)return null;
+  if(CV.ph&&CV.ph.id===c.id&&(CV.ph.hi||!hi))return CV.ph;const k=Math.min(1,1100/Math.min(w,h)),cn=document.createElement('canvas');cn.width=Math.round(w*k);cn.height=Math.round(h*k);cn.naturalWidth=cn.width;cn.naturalHeight=cn.height;cn.getContext('2d').drawImage(src,0,0,cn.width,cn.height);return CV.ph={id:c.id,hi,im:cn}}
+function covInfo(){const t=($('title').value||'').trim();return{b:(S.cBig||'').replace(/\s*\n\s*/g,' ').trim()||t||'Memory',y:(S.cSmall||'').trim()||(DR||ymd()),a:(S.gSub||'').trim()}}
+function covCv(W,H,t){const i=covInfo(),ph=covPhoto(),k=[S.gCov,W,H,i.b,i.y,i.a,ph?ph.id+''+ph.hi:'-',fontV].join('|');if(k!==CV.k){CV.a.forEach(c=>{if(c)c.width=c.height=0});CV.a=[];CV.k=k}const b=Math.floor(Math.max(0,t)*4)%3;return CV.a[b]||(CV.a[b]=GW.cover(gTh(S.gCov),W,H,i,ph?{p:{},im:ph.im}:null,b))}
+/* letters used by covers and labels come from the web once; wait for them, and for the cover photo, before playing or exporting */
+const fDone=new Set();
+async function decoReady(){const ids=new Set();if(S.cOn&&S.gCov)ids.add(S.gCov);clips.forEach(c=>(c.stk||[]).forEach(q=>{if(q.l!=null&&GW.LB[q.l])ids.add(GW.LB[q.l][0])}));const js=[];let nw=false;
+  for(const id of ids){const T=gTh(id);if(!T||fDone.has(id))continue;js.push(document.fonts.load(`${T.wt||400} 40px ${T.ff}`,'Aa1').then(r=>{if(r.length){fDone.add(id);nw=true}}).catch(()=>{}))}
+  if(S.cOn&&S.gCov&&S.gPh!==false){const c=covClip();if(c&&c.type==='image'&&!(CV.ph&&CV.ph.id===c.id&&CV.ph.hi))js.push(need(c))}
+  if(js.length)await within(Promise.all(js),4000);if(nw){fontV++;LBC.clear()}}
+
 const AUTO=['fade','slideL','fade','zoom','white','fade','wipe','fade','circle','slideU','fade','black'];let autoI=0;
-function newTr(){const t=S.trStyle==='auto'?AUTO[autoI++%AUTO.length]:S.trStyle==='cute'?AUTOC[autoI++%AUTOC.length]:S.trStyle==='chic'?AUTOS[autoI++%AUTOS.length]:S.trStyle;return{t,d:CUTE.includes(t)||CHIC.includes(t)?Math.max(S.td,1):S.td}}
+function newTr(){const ds=decoSet(),t=S.trStyle==='set'?(ds?'g_'+ds[1][autoI++%ds[1].length]:AUTO[autoI++%AUTO.length]):S.trStyle==='auto'?AUTO[autoI++%AUTO.length]:S.trStyle==='cute'?AUTOC[autoI++%AUTOC.length]:S.trStyle==='chic'?AUTOS[autoI++%AUTOS.length]:S.trStyle;return{t,d:t.startsWith('g_')?Math.max(S.td,1.6):CUTE.includes(t)||CHIC.includes(t)?Math.max(S.td,1):S.td}}
 /* beat tracking of the BGM: tempo by autocorrelation of the onset envelope, then the best-fitting beat grid (period + phase) */
 const beatC=new WeakMap();
 function beatOf(buf){if(!buf)return null;if(beatC.has(buf))return beatC.get(buf);let res=null;
@@ -549,11 +635,11 @@ function beatGrid(){if(!S.beat||S.mode==='none')return null;const buf=S.mode==='
 /* a video keeps its whole trimmed part at full view: the transitions around it use the footage just outside the trim ("handles"),
    so the item is longer by the transition times and the source starts it.h seconds before tIn. Beat sync moves photos only. */
 function layout(list){const B=beatGrid(),base=list.map(len),trOf=c=>c.tr||{t:'fade',d:S.td};
-  const tds=list.map((c,i)=>{const nx=list[i+1],tr=trOf(c);return nx&&tr.t!=='cut'?Math.min(tr.d,base[i]/2,base[i+1]/2):0});
+  const tds=list.map((c,i)=>{const nx=list[i+1],tr=trOf(c);return nx&&tr.t!=='cut'?(m=>Math.min(tr.d,base[i]*m,base[i+1]*m))(tr.t.startsWith('g_')?.38:.5):0});
   let t=0;const items=[];list.forEach((c,i)=>{const tr=trOf(c),tdIn=i?tds[i-1]:0,tdOut=tds[i],vid=c.type==='video',h=vid?tdIn:0;let L=base[i]+(vid?tdIn+tdOut:0);
     if(B&&list[i+1]&&!vid){const hm=tdOut/2;let L2=B.ph+Math.round((t+L-hm-B.ph)/B.u)*B.u-t+hm;const mn=Math.max(.5,tdIn+tdOut+.25);while(L2<mn)L2+=B.u;L=L2}
     items.push({c,t0:t,L,tdIn,tdOut,tr:tr.t,h});t+=L-tdOut});
-  if(list===clips&&S.cOn&&items.length){const sh=COVER-CXF;items.forEach(it=>it.t0+=sh);t+=sh;return{items,total:t,cover:COVER}}return{items,total:t}}
+  if(list===clips&&S.cOn&&items.length){const ct=covTr(),cf=ct?1.6:CXF,cd=S.gCov?(ct?4:3.2):COVER,sh=cd-cf;items.forEach(it=>it.t0+=sh);t+=sh;return{items,total:t,cover:cd,cxf:cf,ctr:ct}}return{items,total:t}}
 const COVER=2.8,CXF=.6;
 const srcAt=(it,u,lt)=>u.tIn+(lt-(it.c===u?it.h||0:0))*spd(u);
 const ease=p=>.5-.5*Math.cos(Math.PI*clamp(p,0,1));
@@ -637,7 +723,7 @@ function overlays(x,W,H,lay,t){const T=lay.total;
     txt(x,W,H,main,{k:.1,y:H*.3,a});txt(x,W,H,sub,{k:.042,y:H*.3+sz*.1,a})}}}
   if(S.eOn&&T>3.5){const q=t-(T-3);if(q>0){x.save();x.fillStyle='#000';x.globalAlpha=clamp(q/1.2,0,1)*.72;x.fillRect(0,0,W,H);x.restore();
     txt(x,W,H,S.eText||DR||'Fin.',{k:.075,y:H*.5,a:clamp(Math.min((q-.4)/.6,(T-t-.1)/.45),0,1)})}}}
-function paint(x,W,H,c,p){drawClip(x,W,H,c,p,1);applyFx(x,W,H,c.fx,c.id,p,c.fxAmt);if(c.stamp)stamp(x,W,H,c.date);capOf(x,W,H,c,p)}
+function paint(x,W,H,c,p){drawClip(x,W,H,c,p,1);applyFx(x,W,H,c.fx,c.id,p,c.fxAmt);if(c.stamp)stamp(x,W,H,c.date);drawDeco(x,W,H,c,p*len(c));capOf(x,W,H,c,p)}
 function trans(x,W,H,type,q,a,b){const e=ease(q);x.save();
   if(type==='black'||type==='white'){x.drawImage(q<.5?a:b,0,0);x.fillStyle=type==='black'?'#000':'#fff';x.globalAlpha=q<.5?q*2:(1-q)*2;x.fillRect(0,0,W,H)}
   else if(type==='slideL'){x.drawImage(a,-W*e,0);x.drawImage(b,W*(1-e),0)}
@@ -645,6 +731,7 @@ function trans(x,W,H,type,q,a,b){const e=ease(q);x.save();
   else if(type==='zoom'){x.drawImage(b,0,0);x.globalAlpha=1-e;const k=1+.4*e;x.drawImage(a,W/2-W*k/2,H/2-H*k/2,W*k,H*k)}
   else if(type==='wipe'){x.drawImage(a,0,0);x.beginPath();x.rect(0,0,W*e,H);x.clip();x.drawImage(b,0,0)}
   else if(type==='circle'){x.drawImage(a,0,0);x.beginPath();x.arc(W/2,H/2,Math.hypot(W,H)/2*e+1,0,7);x.clip();x.drawImage(b,0,0)}
+  else if(type.startsWith('g_')&&GW.TXN[type.slice(2)])GW.TXN[type.slice(2)][1](x,W,H,q,y=>y.drawImage(a,0,0,W,H),y=>y.drawImage(b,0,0,W,H));
   else if(CUTE.includes(type))cuteTr(x,W,H,type,q,e,a,b);
   else if(CHIC.includes(type))chicTr(x,W,H,type,q,e,a,b);
   else{x.drawImage(a,0,0);x.globalAlpha=q;x.drawImage(b,0,0)}
@@ -715,7 +802,7 @@ function renderAt(ctx,W,H,lay,t,fade){
   const act=lay.items.filter(it=>t>=it.t0&&t<it.t0+it.L);
   if(act.length===1){const it=act[0];paint(ctx,W,H,it.c,(t-it.t0)/it.L)}
   else if(act.length>=2){const A=act[0],B=act[1];paint(lc(LA,W,H),W,H,A.c,(t-A.t0)/A.L);paint(lc(LB,W,H),W,H,B.c,(t-B.t0)/B.L);trans(ctx,W,H,A.tr,B.tdIn?clamp((t-B.t0)/B.tdIn,0,1):1,LA,LB)}
-  if(lay.cover&&t<lay.cover){ctx.save();ctx.globalAlpha=t<lay.cover-CXF?1:clamp((lay.cover-t)/CXF,0,1);drawCover(ctx,W,H,t);ctx.restore()}
+  if(lay.cover&&t<lay.cover){const cf=lay.cxf,q=(t-lay.cover+cf)/cf;if(lay.ctr&&q>0){const y=lc(LA,W,H);y.drawImage(ctx.canvas,0,0);trans(ctx,W,H,lay.ctr,clamp(q,0,1),covCv(W,H,t),LA)}else{ctx.save();ctx.globalAlpha=q<=0?1:clamp(1-q,0,1);drawCover(ctx,W,H,t);ctx.restore()}}
   overlays(ctx,W,H,lay,t);
   if(fade){const r=lay.total-t;if(r<.6){ctx.save();ctx.fillStyle=`rgba(0,0,0,${1-r/.6})`;ctx.fillRect(0,0,W,H);ctx.restore()}}}
 
@@ -771,7 +858,7 @@ class Player{
   clock(){return ac.currentTime-this.base}
   /* on its own (no transition, text or stamp on screen) a video is shown by the phone's own player laid exactly over the canvas: smooth like the Photos app */
   natFor(t){let it=null;for(const x of this.lay.items)if(t>=x.t0&&t<x.t0+x.L){if(it)return null;it=x}if(!it)return null;const c=it.c,lt=t-it.t0,T=this.lay.total;
-    if(c.type!=='video'||c.cap||c.stamp||lt<(it.tdIn||0)+.03||it.L-lt<(it.tdOut||0)+.03)return null;
+    if(c.type!=='video'||c.cap||c.stamp||c.fr||(c.stk&&c.stk.length)||lt<(it.tdIn||0)+.03||it.L-lt<(it.tdOut||0)+.03)return null;
     if(S.tOn&&t<this.lay.items[0].t0+Math.min(3.4,Math.max(1.8,this.lay.items[0].L))+.05)return null;if(this.lay.cover&&t<this.lay.cover+.05)return null;if(S.eOn&&t>T-3.1)return null;if(this.o.fade&&T-t<.7)return null;
     const v=c.v;if(!c.el||v.paused||v.readyState<2||c.fresh===false||!c.w||!v.videoWidth)return null;return c}
   setNat(c){if(this.nat&&this.nat!==c){const v=this.nat.v;v.classList.remove('nat');v.removeAttribute('style');this.nat=null}if(!c)return;
@@ -833,7 +920,7 @@ let stok=0;
 function seekTo(v,t){return new Promise(r=>{if(Math.abs(v.currentTime-t)<.01&&!v.seeking&&v.readyState>=2)return r();const done=()=>{v.removeEventListener('seeked',done);clearTimeout(to);r()};const to=setTimeout(done,2000);v.addEventListener('seeked',done);v.currentTime=t})}
 async function still(t){const tok=++stok;const lay=layout(clips);if(!lay.items.length)return;t=clamp(t,0,Math.max(0,lay.total-.05));
   prefetch(lay,t,0);const w=[];for(const it of lay.items){const lt=t-it.t0;if(lt<0||lt>=it.L)continue;for(const c of units(it.c)){if(c.type==='video'){const want=Math.max(0,Math.min(srcAt(it,c,lt),it.c===c?(c.vd||1e9)-.05:c.tOut-.04));const v=c.v;w.push(whenMeta(v).then(()=>Math.abs(v.currentTime-want)>.04?seekTo(v,want):0))}else w.push(within(need(c),2500))}}
-  await Promise.all(w);if(tok!==stok||active)return;renderAt(cv.getContext('2d'),cv.width,cv.height,lay,t,false)}
+  w.push(decoReady());await Promise.all(w);if(tok!==stok||active)return;renderAt(cv.getContext('2d'),cv.width,cv.height,lay,t,false)}
 function setPlayUI(on){const p=on?'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>':'<path d="M8 5.5v13l11-6.5z"/>';$('playI').innerHTML=$('playJ').innerHTML=p;$('playB').classList.toggle('playing',on);['playB','playS'].forEach(i=>$(i).setAttribute('aria-label',on?'一時停止':'再生'))}
 function updTime(){const tot=layout(clips).total;$('seek').max=Math.max(.01,tot);$('seek').value=curT;$('tm').textContent=fmt(curT)+' / '+fmt(tot);$('tlm').style.left=Math.min(100,curT/Math.max(.01,tot)*100)+'%'}
 /* the movie as a strip: one tile per clip, as long as it plays, so you can see how the pieces follow each other */
@@ -843,7 +930,7 @@ function tlUI(){const el=$('tl');if(!el)return;const lay=layout(clips),T=Math.ma
   el.innerHTML=seg.join('');updTime()}
 async function play(from){if(!clips.length||starting)return;unlock();stopPrev();starting=true;setPlayUI(true);
   if(!bgmReady())toast('BGMを読み込み中…',2000);
-  try{await readyBgm()}catch(e){toast('BGMを準備できませんでした')}starting=false;const tot=layout(clips).total;if(from>=tot-.1)from=0;
+  try{await readyBgm()}catch(e){toast('BGMを準備できませんでした')}await decoReady();if(S.cOn&&S.gCov&&gTh(S.gCov)&&from<4)for(const q of[0,.25,.5])covCv(cv.width,cv.height,q);starting=false;const tot=layout(clips).total;if(from>=tot-.1)from=0;
   mainP=new Player(cv,clips,{bgm:true,fade:true,onTick:t=>{curT=t;updTime()},onEnd:done=>{mainP=null;setPlayUI(false);if(done)curT=0;updTime();still(curT)}}).start(from);setPlayUI(true)}
 $('cv').addEventListener('click',()=>{if(mainP)mainP.stop()});
 $('playB').onclick=$('playS').onclick=()=>{if(mainP)mainP.stop();else play(curT)};
@@ -935,22 +1022,22 @@ $('refit').onclick=()=>{fitTarget();render();still(curT)};
 function mLabel(c){const a=c.start,b=c.end;if(b.z>a.z*1.02)return'ズームイン';if(b.z<a.z/1.02)return'ズームアウト';if(Math.hypot(a.x-b.x,a.y-b.y)>.01)return'パン';return'固定'}
 function splitThumb(sp){const c=document.createElement('canvas');[c.width,c.height]=dims(240);drawClip(c.getContext('2d'),c.width,c.height,sp,0,1,'start');sp.thumb=c.toDataURL('image/jpeg',.8)}
 let picking=false;const picked=[];
-function render(){DR=dateRange();const lay=layout(clips);setTimeout(tlUI,0);let np=0,nv=0;clips.forEach(c=>units(c).forEach(u=>u.type==='video'?nv++:np++));
+function render(){decoFill();DR=dateRange();const lay=layout(clips);setTimeout(tlUI,0);let np=0,nv=0;clips.forEach(c=>units(c).forEach(u=>u.type==='video'?nv++:np++));
   $('grid').classList.toggle('picking',picking);
   $('grid').innerHTML=clips.map((c,i)=>{const sp=c.type==='split',vid=c.type==='video',pk=picked.includes(c.id),no=picking&&(sp||(!pk&&picked.length>=3));
   return`<article class="card c${c.id%6} ${vid?'vid':''} ${sp?'sp':''} ${pk?'picked':''} ${no?'nopick':''}" data-i="${i}" ${picking?'':'draggable="true"'}><div class="th" data-a="edit"><img src="${c.thumb}" alt="" draggable="false"><span class="no">${i+1}</span>${picking?`<span class="ck">${pk?picked.indexOf(c.id)+1:''}</span>`:`<button class="pl" data-a="play" aria-label="ここから再生">${I.play}</button>`}<span class="badge">${sp?I.grid+c.cells.length+'枚 ':vid?I.film:I.photo}${fmtD(len(c))}</span></div>
-  <div class="meta" data-a="edit"><b>${esc(c.name)}</b><small>${sp?LAY[c.layout]:vid?(c.mute?'音なし · ':'')+fmtP(c.tIn)+'〜'+fmtP(c.tOut)+(c.vd>c.tOut-c.tIn+.5?'（元 '+fmt(c.vd)+'）':''):mLabel(c)}${c.fx&&c.fx!=='none'?' · '+FX[c.fx]:''}</small></div>
+  <div class="meta" data-a="edit"><b>${esc(c.name)}</b><small>${sp?LAY[c.layout]:vid?(c.mute?'音なし · ':'')+fmtP(c.tIn)+'〜'+fmtP(c.tOut)+(c.vd>c.tOut-c.tIn+.5?'（元 '+fmt(c.vd)+'）':''):mLabel(c)}${c.fx&&c.fx!=='none'?' · '+FX[c.fx]:''}${c.fr||(c.stk&&c.stk.length)?' · かざり':''}</small></div>
   ${picking?'':`<div class="mv"><button data-a="l" aria-label="前へ動かす" ${i?'':'disabled'}>${I.l}</button><button data-a="r" aria-label="後ろへ動かす" ${i<clips.length-1?'':'disabled'}>${I.r}</button><button class="ed" data-a="edit">編集</button><button data-a="del" aria-label="削除">${I.bin}</button></div>${i<clips.length-1?`<button class="trc" data-a="tr" aria-label="次へのつなぎ方：${TR[c.tr.t]}">つぎへ <b>${TRS[c.tr.t]}</b>${I.r}</button>`:''}`}</article>`}).join('')
   +(picking?'':`<button class="card add" data-a="add">${I.plus}追加する</button>`);
   $('empty').hidden=clips.length>0;document.body.classList.toggle('none',!clips.length);$('sub').textContent=clips.length?`写真${np}・動画${nv}`+(S.target?`・目標 ${fmt(S.target)}`:''):'プレビュー';
   $('statN').textContent=`素材 ${clips.length} ・ 合計 ${fmt(lay.total)}`;if(curT>lay.total)curT=0;updTime();fitUI();pickUI();softReady();sumUI();markDirty()}
 function sumUI(){const set=(id,t)=>{const e=$(id);if(e)e.textContent=t};set('vAr',{'9:16':'縦 9:16','4:5':'4:5','1:1':'正方形','16:9':'横 16:9'}[S.ar]);set('vTg',S.target?fmt(S.target):'決めない');
-  set('vTr',(S.trStyle==='auto'?'おまかせ':TR[S.trStyle])+' '+S.td.toFixed(1)+'秒');set('vFx',(FX[S.fxAll]||'なし')+(S.fxAll!=='none'&&S.fxAmt!=null&&S.fxAmt<1?' '+Math.round(S.fxAmt*100)+'%':'')+(S.stamp?'・日付':''));set('vPd',S.photo+'秒');set('vCut',cutT(S.cut));set('vQ',S.q+'p');set('vCv',S.cOn?'あり':'なし');set('vTx',[S.tOn&&'表紙',S.eOn&&'エンディング'].filter(Boolean).join('・')||FONTS[S.font][0]);
+  set('vTr',(S.trStyle==='auto'?'おまかせ':S.trStyle==='set'?'セット':S.trStyle==='cute'?'かわいい':S.trStyle==='chic'?'おしゃれ':TR[S.trStyle])+' '+S.td.toFixed(1)+'秒');set('vFx',(FX[S.fxAll]||'なし')+(S.fxAll!=='none'&&S.fxAmt!=null&&S.fxAmt<1?' '+Math.round(S.fxAmt*100)+'%':'')+(S.stamp?'・日付':''));set('vPd',S.photo+'秒');set('vCut',cutT(S.cut));set('vQ',S.q+'p');set('vCv',S.cOn?'あり':'なし');set('vTx',[S.tOn&&'表紙',S.eOn&&'エンディング'].filter(Boolean).join('・')||FONTS[S.font][0]);
   set('vBgm',S.mode==='file'?S.bgmName:S.mode==='none'?'なし':(typeof TRACKS!=='undefined'&&TRACKS[S.mode]?TRACKS[S.mode].name:''))}
 function refreshThumbs(){document.querySelectorAll('#grid .card[data-i]').forEach(el=>{const c=clips[+el.dataset.i];const im=el.querySelector('img');if(c&&im&&im.getAttribute('src')!==c.thumb)im.src=c.thumb})}
 function freeMedia(c){for(const u of units(c)){if(u.type==='video'){release(u);URL.revokeObjectURL(u.url)}else{if(u.bmp){try{u.bmp.close&&u.bmp.close()}catch(e){}u.bmp=null;bmpSet.delete(u)}u.blob=null;u.lo=null}}}
 $('grid').onclick=e=>{const card=e.target.closest('.card');if(!card)return;
-  if(picking){if(!card.dataset.i)return;const c=clips[+card.dataset.i];if(c.type==='split')return;const k=picked.indexOf(c.id);if(k>=0)picked.splice(k,1);else if(picked.length<3)picked.push(c.id);render();return}
+  if(picking){if(!card.dataset.i)return;const c=clips[+card.dataset.i];if(c.type==='split')return;const k=picked.indexOf(c.id);if(k>=0)picked.splice(k,1);else if(picked.length<3)picked.push(c.id);else toast('えらべるのは3つまでです');markPicked();return}
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a==='add')return pick();
   const i=+card.dataset.i,c=clips[i];if(mainP)mainP.stop();
   if(a==='del'){clips.splice(i,1);units(c).forEach(u=>{if(u.type==='video')release(u)});if(S.target)fitTarget();render();still(curT);toast('削除しました。元に戻すボタンで戻せます')}
@@ -960,10 +1047,13 @@ $('grid').onclick=e=>{const card=e.target.closest('.card');if(!card)return;
   else if(a==='edit')openEd(c);
   else if(a==='tr')openTr(c)};
 $('sortB').onclick=()=>{clips.sort((a,b)=>a.date-b.date);render();still(curT);toast('撮影日（ファイルの日付）順に並べました')};
+function markPicked(){$('grid').querySelectorAll('.card[data-i]').forEach(el=>{const c=clips[+el.dataset.i],k=picked.indexOf(c.id);el.classList.toggle('picked',k>=0);el.classList.toggle('nopick',c.type==='split'||(k<0&&picked.length>=3));const ck=el.querySelector('.ck');if(ck)ck.textContent=k>=0?k+1:''});pickUI()}
+/* redraw the shelf but keep the card nearest the top where it was on screen */
+function keepPlace(fn){const g=$('grid'),a=[...g.querySelectorAll('.card[data-i]')].find(e=>e.getBoundingClientRect().bottom>90),id=a&&clips[+a.dataset.i].id,y=a&&a.getBoundingClientRect().top;fn();const i=clips.findIndex(c=>c.id===id),n=i>=0&&g.querySelector(`.card[data-i="${i}"]`);if(n){const d=n.getBoundingClientRect().top-y;if(Math.abs(d)>1)scrollBy({top:d,behavior:'instant'})}}
 function pickUI(){$('pickbar').hidden=!picking;$('pickB').hidden=picking;if(!picking)return;const n=picked.length;
   $('pickN').textContent=n<2?'まとめる写真・動画を2〜3個えらんでください（'+n+'個）':n+'個えらびました';$('pickGo').disabled=n<2;$('pickGo').textContent=n===3?'三分割にする':'二分割にする'}
-$('pickB').onclick=()=>{if(clips.filter(c=>c.type!=='split').length<2){toast('写真か動画を2つ以上追加してください');return}if(mainP)mainP.stop();picking=true;picked.length=0;render()};
-$('pickX').onclick=()=>{picking=false;picked.length=0;render()};
+$('pickB').onclick=()=>{if(clips.filter(c=>c.type!=='split').length<2){toast('写真か動画を2つ以上追加してください');return}if(mainP)mainP.stop();picking=true;picked.length=0;keepPlace(render)};
+$('pickX').onclick=()=>{picking=false;picked.length=0;keepPlace(render)};
 $('pickGo').onclick=()=>{const idx=picked.map(id=>clips.findIndex(c=>c.id===id));const cells=idx.map(i=>clips[i]),n=cells.length,first=Math.min(...idx);
   const wide=S.ar==='16:9';const sp={id:++uid,type:'split',name:n===2?'二分割':'三分割',cells,layout:n===2?(wide?'2h':'2v'):(wide?'3h':'3v'),gap:'white',dur:clamp(Math.max(...cells.map(len)),2,10),date:Math.min(...cells.map(c=>c.date)),tr:cells[cells.length-1].tr,fx:cells[0].fx||'none'};
   cells.forEach(c=>{if(c.type==='image'){c.start={x:.5,y:.5,z:1};c.end={x:.5,y:.5,z:1.08}}});
@@ -973,9 +1063,9 @@ $('pickGo').onclick=()=>{const idx=picked.map(id=>clips.findIndex(c=>c.id===id))
 /* ---------- settings ---------- */
 function seg(id,fn){$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v)}}
 seg('arSeg',v=>{S.ar=v;if(mainP)mainP.stop();sizeCanvas();clips.forEach(c=>{if(c.type==='split')splitThumb(c)});render();still(curT)});
-{const E=Object.entries(TR).filter(([k])=>!['heart','star','dots'].includes(k)&&!CHIC_OLD[k]),b=([k,n])=>`<button data-v="${k}" class="${k==='auto'?'on':''}">${n}</button>`;
-$('trSeg').innerHTML='<h5>おまかせ</h5>'+[['auto','おまかせ'],['cute','かわいいおまかせ'],['chic','おしゃれおまかせ']].map(b).join('')+'<h5>ふつう</h5>'+E.filter(([k])=>!CUTE.includes(k)&&!CHIC.includes(k)).map(b).join('')+'<h5>おしゃれ</h5>'+E.filter(([k])=>CHIC.includes(k)).map(b).join('')+'<h5>かわいい</h5>'+E.filter(([k])=>CUTE.includes(k)).map(b).join('')}
-seg('trSeg',v=>{S.trStyle=v;autoI=0;clips.forEach(c=>c.tr=newTr());if(S.target)fitTarget();render();still(curT);toast(v==='auto'?'つなぎ方をおまかせで組み合わせました':v==='cute'?'かわいいつなぎ方を組み合わせました':v==='chic'?'おしゃれなつなぎ方を組み合わせました':'全部のつなぎ方を「'+TR[v]+'」にしました')});
+{const E=Object.entries(TR).filter(([k])=>!['heart','star','dots'].includes(k)&&!CHIC_OLD[k]&&!k.startsWith('g_')),b=([k,n])=>`<button data-v="${k}" class="${k==='auto'?'on':''}">${n}</button>`;
+$('trSeg').innerHTML='<h5>おまかせ</h5>'+[['auto','おまかせ'],['cute','かわいいおまかせ'],['chic','おしゃれおまかせ'],['set','えらんだセットのもの']].map(b).join('')+'<h5>GROWの絵</h5>'+Object.keys(GW.TXN).map(k=>b(['g_'+k,GW.TXN[k][0]])).join('')+'<h5>ふつう</h5>'+E.filter(([k])=>!CUTE.includes(k)&&!CHIC.includes(k)).map(b).join('')+'<h5>おしゃれ</h5>'+E.filter(([k])=>CHIC.includes(k)).map(b).join('')+'<h5>かわいい</h5>'+E.filter(([k])=>CUTE.includes(k)).map(b).join('')}
+seg('trSeg',v=>{if(v==='set'&&!S.deco)S.deco=recSet();S.trStyle=v;autoI=0;clips.forEach(c=>c.tr=newTr());if(S.target)fitTarget();render();still(curT);toast(v==='auto'?'つなぎ方をおまかせで組み合わせました':v==='cute'?'かわいいつなぎ方を組み合わせました':v==='chic'?'おしゃれなつなぎ方を組み合わせました':v==='set'?'「'+S.deco+'」のつなぎ方を組み合わせました':'全部のつなぎ方を「'+TR[v]+'」にしました')});
 $('fxSeg').innerHTML=Object.entries(FX).map(([k,n])=>`<button data-v="${k}" class="${k==='none'?'on':''}"><img alt="">${n.replace(/(フィルム|カメラ)$/,"<wbr>$1")}</button>`).join('');
 seg('fxSeg',v=>{S.fxAll=v;clips.forEach(c=>c.fx=v);render();still(curT)});
 seg('qSeg',v=>{S.q=+v;sumUI();if(mainP)mainP.stop();sizeCanvas();still(curT)});
@@ -1028,8 +1118,8 @@ let rbT;function softReady(){clearTimeout(rbT);rbT=setTimeout(()=>{if(TRACKS[S.m
 /* ---------- transition sheet ---------- */
 let trC=null;
 function openTr(c){trC=c;const i=clips.indexOf(c),n=clips[i+1];$('trS').hidden=false;$('trSub').textContent=`「${c.name}」→「${n?n.name:''}」のつなぎ方`;trSheetUI()}
-function trSheetUI(){const c=trC,bt=([k,n])=>`<button data-v="${k}" class="${c.tr.t===k?'on':''}">${n}</button>`,E=Object.entries(TR).filter(([k])=>!['heart','star','dots'].includes(k)&&!CHIC_OLD[k]);$('trPick').innerHTML='<h5>ふつう</h5>'+E.filter(([k])=>!CUTE.includes(k)&&!CHIC.includes(k)).map(bt).join('')+'<h5>おしゃれ</h5>'+E.filter(([k])=>CHIC.includes(k)).map(bt).join('')+'<h5>かわいい</h5>'+E.filter(([k])=>CUTE.includes(k)).map(bt).join('');$('trD').value=c.tr.d;$('trDO').textContent=c.tr.d.toFixed(1)+'秒';$('trD').disabled=c.tr.t==='cut'}
-$('trPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;trC.tr={t:b.dataset.v,d:CUTE.includes(b.dataset.v)||CHIC.includes(b.dataset.v)?Math.max(trC.tr.d,1):trC.tr.d};trSheetUI();render()};
+function trSheetUI(){const c=trC,bt=([k,n])=>`<button data-v="${k}" class="${c.tr.t===k?'on':''}">${n}</button>`,E=Object.entries(TR).filter(([k])=>!['heart','star','dots'].includes(k)&&!CHIC_OLD[k]&&!k.startsWith('g_'));$('trPick').innerHTML='<h5>GROWの絵</h5>'+Object.keys(GW.TXN).map(k=>bt(['g_'+k,GW.TXN[k][0]])).join('')+'<h5>ふつう</h5>'+E.filter(([k])=>!CUTE.includes(k)&&!CHIC.includes(k)).map(bt).join('')+'<h5>おしゃれ</h5>'+E.filter(([k])=>CHIC.includes(k)).map(bt).join('')+'<h5>かわいい</h5>'+E.filter(([k])=>CUTE.includes(k)).map(bt).join('');$('trD').value=c.tr.d;$('trDO').textContent=c.tr.d.toFixed(1)+'秒';$('trD').disabled=c.tr.t==='cut'}
+$('trPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;trC.tr={t:b.dataset.v,d:b.dataset.v.startsWith('g_')?Math.max(trC.tr.d,1.6):CUTE.includes(b.dataset.v)||CHIC.includes(b.dataset.v)?Math.max(trC.tr.d,1):trC.tr.d};trSheetUI();render()};
 $('trD').oninput=e=>{trC.tr.d=+e.target.value;$('trDO').textContent=trC.tr.d.toFixed(1)+'秒';render()};
 $('trAll').onclick=()=>{const t={...trC.tr};clips.forEach(c=>c.tr={...t});S.td=t.d;render();toast('全部のつなぎ方を「'+TR[t.t]+'」にしました')};
 $('trClose').onclick=()=>{$('trS').hidden=true;if(S.target)fitTarget();render();still(curT)};
@@ -1039,8 +1129,8 @@ $('trTry').onclick=()=>{const lay=layout(clips),i=clips.indexOf(trC),nx=lay.item
 const ed={c:null,m:null,key:'start'};let edP=null;
 function curF(){return ed.m[ed.key]}
 function cellRect(){if(ed.c.type!=='split')return[0,0,edCv.width,edCv.height];return rects(ed.c.layout,edCv.width,edCv.height,gapOf(ed.c,edCv.width,edCv.height))[ed.c.cells.indexOf(ed.m)]}
-function drawEd(){const c=ed.c;if(!c)return;const x=edCv.getContext('2d'),W=edCv.width,H=edCv.height;x.fillStyle='#000';x.fillRect(0,0,W,H);drawClip(x,W,H,c,0,1,ed.key);applyFx(x,W,H,c.fx,c.id,0,c.fxAmt);if(c.stamp)stamp(x,W,H,c.date);if(c.cap)txt(x,W,H,c.cap,{k:.062,y:H*CAPY[c.capP||'bot'],a:1});
-  const[rx,ry,rw,rh]=cellRect();x.save();x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=1;x.beginPath();for(let i=1;i<3;i++){x.moveTo(rx+rw*i/3,ry);x.lineTo(rx+rw*i/3,ry+rh);x.moveTo(rx,ry+rh*i/3);x.lineTo(rx+rw,ry+rh*i/3)}x.stroke();
+function drawEd(){const c=ed.c;if(!c)return;const x=edCv.getContext('2d'),W=edCv.width,H=edCv.height;x.fillStyle='#000';x.fillRect(0,0,W,H);drawClip(x,W,H,c,0,1,ed.key);applyFx(x,W,H,c.fx,c.id,0,c.fxAmt);if(c.stamp)stamp(x,W,H,c.date);drawDeco(x,W,H,c);if(c.cap)txt(x,W,H,c.cap,{k:.062,y:H*CAPY[c.capP||'bot'],a:1});
+  if(DE.on)return;const[rx,ry,rw,rh]=cellRect();x.save();x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=1;x.beginPath();for(let i=1;i<3;i++){x.moveTo(rx+rw*i/3,ry);x.lineTo(rx+rw*i/3,ry+rh);x.moveTo(rx,ry+rh*i/3);x.lineTo(rx+rw,ry+rh*i/3)}x.stroke();
   if(c.type==='split'){x.strokeStyle='#45bdb0';x.lineWidth=6;x.strokeRect(rx+3,ry+3,rw-6,rh-6)}x.restore()}
 function edSync(){const f=curF();$('zm').value=f.z;$('zmO').textContent=Math.round(f.z*100)+'%';$('edK').textContent=ed.key==='start'?'開始':'終了';[...$('keySeg').children].forEach(b=>b.classList.toggle('on',b.dataset.k===ed.key))}
 function trimUI(){const c=ed.m;if(!c||c.type!=='video')return;const d=c.vd;$('sel').style.left=c.tIn/d*100+'%';$('sel').style.width=(c.tOut-c.tIn)/d*100+'%';$('ph').style.left=c.v.currentTime/d*100+'%';
@@ -1151,7 +1241,7 @@ async function mixAudio(lay,sr,msg){const OC=window.OfflineAudioContext||window.
     s.connect(g);g.connect(out);s.start(t0,off,seg)}
   out.gain.setValueAtTime(1,Math.max(0,end-2));out.gain.linearRampToValueAtTime(.0001,end);
   msg('音をまとめています…');const buf=await renderOC(oc);cache.clear();return{buf,missing}}
-async function exportWC(sup,ui){try{await readyBgm()}catch(e){}try{await document.fonts.load('900 80px Lato');await document.fonts.load('700 40px Lato')}catch(e){}const fps=30,[W,H]=dims(S.q),lay=layout(clips),N=Math.max(1,Math.round(lay.total*fps)),sr=48000;
+async function exportWC(sup,ui){try{await readyBgm()}catch(e){}try{await document.fonts.load('900 80px Lato');await document.fonts.load('700 40px Lato')}catch(e){}await decoReady();const fps=30,[W,H]=dims(S.q),lay=layout(clips),N=Math.max(1,Math.round(lay.total*fps)),sr=48000;
   await loadScript('lib/mp4-muxer.js');
   const aac=sup.au==='mp4a.40.2';let err=null;
   const mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),fastStart:'in-memory',firstTimestampBehavior:'offset',video:{codec:'avc',width:W,height:H,frameRate:fps},audio:{codec:aac?'aac':'opus',numberOfChannels:2,sampleRate:sr}});
@@ -1193,7 +1283,7 @@ async function doExportRT(){
   let cancel=false,p=null,rec=null;exUI('rec');await keepAwake(true);$('exBar').style.width='0';
   $('exClose').onclick=()=>{cancel=true;if(rec&&rec.state!=='inactive'){p&&p.stop()}else $('ex').hidden=true};
   if(!bgmReady())$('exP').textContent='BGMを読み込んでいます…';
-  try{await readyBgm()}catch(e){}if(cancel)return;
+  try{await readyBgm()}catch(e){}await decoReady();if(cancel)return;
   $('exP').textContent='画面を開いたままにしてください。動画の長さと同じ時間がかかります。';
   const mime=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
   lastExt=mime.includes('mp4')?'mp4':'webm';
@@ -1262,9 +1352,9 @@ async function localStore(){let d;try{d=await idb()}catch(e){return null}
   return{local:true,col,assets,uid:'local'}}
 async function getBlob(k,id){if(k.files)return k.files(id);if(k.local){const b=await k.assets.get(id);if(!b)throw new Error('missing');return b}return(await fetch('/_blob/'+id)).blob()}
 const noSave='この画面では保存できません。「ファイルに書き出す」でプロジェクトをファイルとして保存できます。';
-function serMedia(u){const b={type:u.type,asset:u.asset||null,name:u.name,date:u.date,w:u.w,h:u.h,start:u.start,end:u.end,tr:u.tr,fx:u.fx||'none',fxAmt:u.fxAmt==null?1:u.fxAmt,stamp:!!u.stamp,cap:u.cap||'',capP:u.capP||'bot'};
+function serMedia(u){const b={type:u.type,asset:u.asset||null,name:u.name,date:u.date,w:u.w,h:u.h,start:u.start,end:u.end,tr:u.tr,fx:u.fx||'none',fxAmt:u.fxAmt==null?1:u.fxAmt,stamp:!!u.stamp,cap:u.cap||'',capP:u.capP||'bot',fr:u.fr||'',stk:u.stk||[],dn:u.dn==null?-1:u.dn,da:u.da!==false,cov:!!u.cov};
   if(u.type==='image')b.dur=u.dur;else Object.assign(b,{vd:u.vd,tIn:u.tIn,tOut:u.tOut,vol:u.vol,mute:!!u.mute,spd:u.spd||1,parts:u.parts||null});return b}
-function serClip(c){return c.type==='split'?{type:'split',name:c.name,date:c.date,layout:c.layout,gap:c.gap,dur:c.dur,tr:c.tr,fx:c.fx||'none',fxAmt:c.fxAmt==null?1:c.fxAmt,stamp:!!c.stamp,cap:c.cap||'',capP:c.capP||'bot',cells:c.cells.map(serMedia)}:serMedia(c)}
+function serClip(c){return c.type==='split'?{type:'split',name:c.name,date:c.date,layout:c.layout,gap:c.gap,dur:c.dur,tr:c.tr,fx:c.fx||'none',fxAmt:c.fxAmt==null?1:c.fxAmt,stamp:!!c.stamp,cap:c.cap||'',capP:c.capP||'bot',fr:c.fr||'',stk:c.stk||[],dn:c.dn==null?-1:c.dn,da:c.da!==false,cov:!!c.cov,cells:c.cells.map(serMedia)}:serMedia(c)}
 /* a lighter 720p copy of just the part of a long video that is used (storage allows 20 MB per file) */
 async function encodeSegment(u,a,b,prog){const sup=await wcSupport(1280,720);if(!sup)return null;await loadScript('lib/mp4-muxer.js');
   const fps=30,dur=b-a,N=Math.max(1,Math.round(dur*fps)),sr=48000,aac=sup.au==='mp4a.40.2';
@@ -1327,7 +1417,7 @@ async function saveProject(){if(PJ.busy)return;if(!clips.length){toast('写真�
     toast('保存しました'+(warn.length?`（${warn.join('、')} は保存できませんでした）`:'')+(S.mode==='file'?' ・ 自分の曲は保存されません':''),5000);if(!$('pjS').hidden)listProjects()}
   catch(e){$('prog').hidden=true;const c=e&&e.code;toast(c==='quota_or_state'||c==='quota_exceeded'?'保存できる容量がいっぱいです。使わないプロジェクトを削除してください':c==='too_large'?'大きすぎるファイルがあって保存できませんでした':'保存できませんでした（'+(c||e&&e.message||'エラー')+'）',7000)}
   finally{PJ.busy=false}}
-function applySettings(st){if(st.mode==='file'&&!S.fileBuf)st={...st,mode:'none'};if(st.mode&&st.mode!=='none'&&st.mode!=='file'&&!MANIFEST.some(t=>t.k===st.mode))st={...st,mode:'chill_beats',bgmStart:0};Object.assign(S,{ar:st.ar||'9:16',trStyle:st.trStyle||'auto',td:st.td||.6,fxAll:st.fxAll||'none',fxAmt:st.fxAmt==null?1:st.fxAmt,stamp:!!st.stamp,q:st.q||1080,photo:st.photo||3,cut:st.cut==null?0:st.cut,target:st.target||0,mode:st.mode||'chill_beats',bgmStart:st.bgmStart||0,bgmVol:st.bgmVol==null?.8:st.bgmVol,muteAll:!!st.muteAll,font:st.font||'goth',tOn:!!st.tOn,tText:st.tText||'',tSub:st.tSub||'',eOn:!!st.eOn,eText:st.eText||'',beat:!!st.beat,duck:!!st.duck,cOn:!!st.cOn,cBig:st.cBig||'',cSmall:st.cSmall||'',cBg:st.cBg||'emerald',cIcon:st.cIcon||'memory'});
+function applySettings(st){if(st.mode==='file'&&!S.fileBuf)st={...st,mode:'none'};if(st.mode&&st.mode!=='none'&&st.mode!=='file'&&!MANIFEST.some(t=>t.k===st.mode))st={...st,mode:'chill_beats',bgmStart:0};Object.assign(S,{ar:st.ar||'9:16',trStyle:st.trStyle||'auto',td:st.td||.6,fxAll:st.fxAll||'none',fxAmt:st.fxAmt==null?1:st.fxAmt,stamp:!!st.stamp,q:st.q||1080,photo:st.photo||3,cut:st.cut==null?0:st.cut,target:st.target||0,mode:st.mode||'chill_beats',bgmStart:st.bgmStart||0,bgmVol:st.bgmVol==null?.8:st.bgmVol,muteAll:!!st.muteAll,font:st.font||'goth',tOn:!!st.tOn,tText:st.tText||'',tSub:st.tSub||'',eOn:!!st.eOn,eText:st.eText||'',beat:!!st.beat,duck:!!st.duck,cOn:!!st.cOn,cBig:st.cBig||'',cSmall:st.cSmall||'',cBg:st.cBg||'emerald',cIcon:st.cIcon||'memory',deco:DSET[st.deco]?st.deco:'',gCov:gTh(st.gCov)?st.gCov:'',gPh:st.gPh!==false,gSub:st.gSub||''});if(S.trStyle==='set'&&!S.deco)S.trStyle='auto';
   const on=(id,v)=>[...$(id).children].forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));on('arSeg',S.ar);on('trSeg',S.trStyle);on('fxSeg',S.fxAll);on('qSeg',S.q);on('tgSeg',S.target);
   const sl=(id,v,o,t)=>{$(id).value=v;$(o).textContent=t};sl('td',S.td,'tdO',S.td.toFixed(1)+'秒');sl('pdAll',S.photo,'pdAllO',S.photo+'秒');sl('cut',S.cut,'cutO',cutT(S.cut));sl('bgmV',S.bgmVol,'bgmVO',Math.round(S.bgmVol*100)+'%');sl('fxKAll',Math.round(S.fxAmt*100),'fxKAllO',Math.round(S.fxAmt*100)+'%');
   $('tgC').value=[0,15,30,60,90,180].includes(S.target)?'':S.target;$('stampAll').checked=S.stamp;$('muteAll').checked=S.muteAll;txUI();coverUI();sizeCanvas();bgmUI()}
@@ -1399,7 +1489,7 @@ $('title').addEventListener('input',markDirty);
 
 
 /* ---------- text (title / captions / ending) ---------- */
-function txS(){return{font:S.font,tOn:!!S.tOn,tText:S.tText||'',tSub:S.tSub||'',eOn:!!S.eOn,eText:S.eText||'',beat:!!S.beat,duck:!!S.duck,cOn:!!S.cOn,cBig:S.cBig||'',cSmall:S.cSmall||'',cBg:S.cBg,cIcon:S.cIcon}}
+function txS(){return{font:S.font,tOn:!!S.tOn,tText:S.tText||'',tSub:S.tSub||'',eOn:!!S.eOn,eText:S.eText||'',beat:!!S.beat,duck:!!S.duck,cOn:!!S.cOn,cBig:S.cBig||'',cSmall:S.cSmall||'',cBg:S.cBg,cIcon:S.cIcon,deco:S.deco||'',gCov:S.gCov||'',gPh:S.gPh!==false,gSub:S.gSub||''}}
 $('fontSeg').innerHTML=Object.entries(FONTS).map(([k,[n,f]])=>`<button data-v="${k}" style="font:${f.replace('{s}','15')}">${n}</button>`).join('');
 function txUI(){[...$('fontSeg').children].forEach(b=>b.classList.toggle('on',b.dataset.v===S.font));$('tOn').checked=!!S.tOn;$('eOn').checked=!!S.eOn;$('tBox').hidden=!S.tOn;$('eBox').hidden=!S.eOn;
   $('tText').value=S.tText||'';$('tSub').value=S.tSub||'';$('eText').value=S.eText||'';$('tSub').placeholder='サブタイトル（空なら '+(DR||'撮影日')+'）';$('eText').placeholder='ひとこと（空なら '+(DR||'撮影日')+'）';
@@ -1422,8 +1512,8 @@ $('beatC').onchange=async e=>{S.beat=e.target.checked;if(S.beat){if(S.mode==='no
     toast(b?`テンポ ${Math.round(60/b.p)} BPM に合わせて切り替えます`:'この曲のビートを見つけられませんでした')}}render();still(curT)};
 
 /* ---------- undo / redo: snapshots of the clip list and settings, taken after each change ---------- */
-const HK=['dur','tIn','tOut','start','end','tr','fx','fxAmt','stamp','mute','vol','cap','capP','spd','layout','gap'];
-const SKS=['ar','trStyle','td','fxAll','fxAmt','stamp','photo','cut','target','mode','bgmStart','bgmVol','muteAll','font','tOn','tText','tSub','eOn','eText','beat','duck','q','cOn','cBig','cSmall','cBg','cIcon'];
+const HK=['dur','tIn','tOut','start','end','tr','fx','fxAmt','stamp','mute','vol','cap','capP','spd','layout','gap','fr','stk','dn','da','cov'];
+const SKS=['ar','trStyle','td','fxAll','fxAmt','stamp','photo','cut','target','mode','bgmStart','bgmVol','muteAll','font','tOn','tText','tSub','eOn','eText','beat','duck','q','cOn','cBig','cSmall','cBg','cIcon','deco','gCov','gPh','gSub'];
 const Hs={st:[],i:-1,tm:0,busy:false};
 function snapU(u){const o={};for(const k of HK)if(u[k]!==undefined)o[k]=u[k];if(u.cells)o.cells=u.cells.map(snapU);return o}
 function snapNow(){const refs=clips.map(c=>c),cells=clips.map(c=>c.cells?c.cells.slice():null),st={};SKS.forEach(k=>st[k]=S[k]);
@@ -1449,12 +1539,12 @@ $('autoMk').onclick=async()=>{if(!clips.length){toast('先に写真や動画を�
     if(c.type==='image'){c.dur=S.photo;Object.assign(c,autoMotion())}
     else if(c.type==='video'&&S.cut&&c.vd>S.cut+1&&!c.spd){[c.tIn,c.tOut]=autoSeg(c.vd)}});
   if(S.mode==='none'||S.mode==='file'){const pool=MANIFEST.filter(t=>t.tag!=='前の曲').map(t=>t.k);S.mode=pool.length?pool[Math.floor(Math.random()*pool.length)]:'funk_pocket';S.bgmStart=0}
-  S.cOn=true;S.tOn=false;S.eOn=true;S.beat=true;
+  const kd=recSet();S.eOn=true;S.beat=true;putSet(kd);
   applySettings({...S});try{await readyBgm()}catch(e){}if(S.target)fitTarget();render();curT=0;updTime();still(0);
-  toast('おまかせで作りました（'+FX[fx]+'・'+(TRACKS[S.mode]?TRACKS[S.mode].name:'BGM')+'）',3500)};
+  toast('おまかせで作りました（'+kd+'のかざり・'+FX[fx]+'・'+(TRACKS[S.mode]?TRACKS[S.mode].name:'BGM')+'）',3500)};
 
 /* ---------- いつもの設定 (templates) — kept per person when signed in, otherwise in this browser ---------- */
-const TPK=['ar','trStyle','td','fxAll','fxAmt','stamp','photo','cut','q','mode','bgmVol','muteAll','font','tOn','eOn','beat','duck','cOn','cBg','cIcon'];
+const TPK=['ar','trStyle','td','fxAll','fxAmt','stamp','photo','cut','q','mode','bgmVol','muteAll','font','tOn','eOn','beat','duck','cOn','cBg','cIcon','deco','gCov','gPh'];
 let tpls=[];
 async function tplLoad(){try{const k=await caps();if(k){const sn=await pjCol(k).doc('templates').get();tpls=sn.exists?(sn.data().list||[]):[];return}}catch(e){}
   try{tpls=JSON.parse(localStorage.getItem('mm_tpl')||'[]')}catch(e){tpls=[]}}
@@ -1464,7 +1554,7 @@ $('tpSave').onclick=async()=>{const name=$('tpN').value.trim()||('設定 '+(tpls
   tpls=tpls.filter(t=>t.name!==name);tpls.unshift({name,s:st});tpls=tpls.slice(0,12);$('tpN').value='';tplUI();await tplStore();toast('「'+name+'」として保存しました')};
 $('tpList').onclick=async e=>{const u=e.target.closest('[data-u]'),d=e.target.closest('[data-d]');
   if(u){const t=tpls[+u.dataset.u];if(!t)return;if(mainP)mainP.stop();const st=t.s;applySettings({...S,...st,mode:st.mode==='none'&&S.mode==='file'?'file':st.mode});
-    clips.forEach(c=>{c.tr=newTr();c.fx=S.fxAll;c.fxAmt=S.fxAmt;c.stamp=!!S.stamp;if(c.type==='image')c.dur=S.photo;units(c).forEach(x=>{if(x.type==='video')x.mute=!!S.muteAll})});
+    clips.forEach(c=>{c.tr=newTr();c.fx=S.fxAll;c.fxAmt=S.fxAmt;c.stamp=!!S.stamp;if(c.type==='image')c.dur=S.photo;units(c).forEach(x=>{if(x.type==='video')x.mute=!!S.muteAll})});decoAll();
     if(S.target)fitTarget();render();still(curT);toast('「'+t.name+'」の設定にしました')}
   else if(d){const t=tpls[+d.dataset.d];if(!t)return;tpls.splice(+d.dataset.d,1);tplUI();await tplStore();toast('「'+t.name+'」を削除しました')}};
 tplLoad().then(tplUI);
@@ -1515,11 +1605,6 @@ addEventListener('drop',e=>{if(!isF(e))return;e.preventDefault();document.body.c
 {const go=d=>{const n=clips[clips.indexOf(ed.c)+d];if(!n)return;const t=$('edTabs').querySelector('.on').dataset.t;closeEd();openEd(n);edTab(t);nav()},nav=()=>{const i=clips.indexOf(ed.c);$('edPrev').disabled=i<=0;$('edNext').disabled=i<0||i>=clips.length-1};
 $('edPrev').onclick=()=>go(-1);$('edNext').onclick=()=>go(1);const p0=panelUI;panelUI=function(){p0();nav()}}
 
-/* app icon for the desktop app, and an install button where the Claude desktop app offers it */
-(async()=>{try{const d=await claude.use('desktop');if(!d)return;
-  if(d.app&&d.app.dock){const im=new Image();im.src='icon-256.png';await im.decode();const c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(im,0,0,256,256);d.app.dock.setIcon(c.toDataURL('image/png')).catch(()=>{})}
-  if(!d.fs&&d.install&&await d.install.state()==='available'){$('instRow').hidden=false;$('instB').onclick=()=>d.install.request().catch(()=>{})}}catch(e){}})();
-
 /* ---------- cover card: a poster frame before the first clip ---------- */
 const CBG={emerald:['#45bdb0','#ffffff','エメグリ'],mint:['#d5efe7','#263552','ミント'],pink:['#f08fab','#ffffff','ピンク'],peach:['#f6ad62','#ffffff','オレンジ'],cream:['#fdf3e4','#263552','クリーム'],navy:['#263552','#ffffff','ネイビー'],lav:['#e4ddf6','#263552','ラベンダー'],blush:['#f7dde7','#263552','さくら']};
 const GL={
@@ -1560,7 +1645,7 @@ function coverDate(){const ds=clips.flatMap(units).map(u=>u.date).filter(d=>d>0)
   if(d0.toDateString()===d1.toDateString())return m0+' '+d0.getDate()+'\n'+y;
   if(m0===m1&&y===d1.getFullYear())return m0+' '+d0.getDate()+'–'+d1.getDate()+'\n'+y;
   return m0+' '+d0.getDate()+' – '+m1+' '+d1.getDate()+'\n'+(y===d1.getFullYear()?y:y+'–'+d1.getFullYear())}
-function drawCover(x,W,H,t){const[bg,ink]=CBG[S.cBg]||CBG.emerald,m=Math.min(W,H);x.fillStyle=bg;x.fillRect(0,0,W,H);
+function drawCover(x,W,H,t){if(S.gCov&&gTh(S.gCov)){x.drawImage(covCv(W,H,t),0,0,W,H);return}const[bg,ink]=CBG[S.cBg]||CBG.emerald,m=Math.min(W,H);x.fillStyle=bg;x.fillRect(0,0,W,H);
   const zs=1+.03*clamp((t||0)/COVER,0,1);x.save();x.translate(W/2,H/2);x.scale(zs,zs);x.translate(-W/2,-H/2);
   const im=iconImg(S.cIcon),land=W>H*1.1,big=(S.cBig||coverDate()).toUpperCase().split('\n').filter(Boolean),small=(S.cSmall||'').toUpperCase();
   const isz=m*(land?.24:.27),fam='"Lato","Hiragino Sans",sans-serif';
@@ -1582,6 +1667,82 @@ $('cBgSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;S.cBg=
 $('cIcons').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;S.cIcon=b.dataset.v;showCover()};
 try{document.fonts&&document.fonts.load('900 80px Lato').then(()=>{if(!active)still(curT)})}catch(e){}
 coverUI();
+/* ---------- かざり: screens ---------- */
+/* small pictures are drawn a few at a time, so opening a list never stalls */
+const lazyQ=[];let lazyOn=false;function lazy(el,fn){lazyQ.push([el,fn]);if(!lazyOn){lazyOn=true;requestAnimationFrame(lazyRun)}}
+function lazyRun(){const t=performance.now();while(lazyQ.length&&performance.now()-t<12){const[e,f]=lazyQ.shift();if(e.isConnected)try{f(e)}catch(x){console.warn(x)}}if(lazyQ.length)requestAnimationFrame(lazyRun);else lazyOn=false}
+const cvB=(v,n,w,h,on)=>`<button data-v="${esc(v)}" class="${on?'on':''}" aria-pressed="${!!on}"><canvas width="${w}" height="${h}" aria-hidden="true"></canvas><span>${esc(n)}</span></button>`;
+const onlyOn=(id,v)=>[...$(id).children].forEach(b=>{const on=b.dataset.v===String(v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+const EX={b:'Memory',y:'2026',a:''},fillC=(b,c)=>{const k=b.querySelector('canvas');k.getContext('2d').drawImage(c,0,0,k.width,k.height)};
+let gwF=null;const gwFonts=()=>gwF||(gwF=within(Promise.all(GW.TH.map(T=>document.fonts.load(`${T.wt||400} 40px ${T.ff}`,'Aa1').catch(()=>{}))),5000));
+const NONE_=I.x;
+function decoUI(){if(!$('dSets').children.length)$('dSets').innerHTML=`<button data-v="" class="non"><i>${I.x}</i><span>なし</span></button>`+Object.keys(DSET).map(n=>cvB(n,n,126,224)).join('');
+  const r=recSet();[...$('dSets').children].forEach(b=>{const on=b.dataset.v===S.deco;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.classList.toggle('rec',!!clips.length&&b.dataset.v===r)});
+  if(!$('dFrAll').children.length)$('dFrAll').innerHTML=frBtns();const all=clips.length&&clips.every(c=>c.fr===clips[0].fr)?clips[0].fr:null;onlyOn('dFrAll',all==null?'?':all)}
+const frBtns=()=>`<button data-v="" class="non"><i>${I.x}</i><span>なし</span></button>`+GW.CUTE_FR.map(i=>cvB(i,gTh(i).n,90,160)).join('');
+const drawFr=el=>{if(el.dataset.ok)return;el.dataset.ok=1;[...el.children].forEach(b=>{if(b.dataset.v)lazy(b,b=>{const k=b.querySelector('canvas'),x=k.getContext('2d');x.fillStyle='#DCEBF7';x.fillRect(0,0,90,160);x.drawImage(GW.frame(gTh(b.dataset.v),180,320),0,0,90,160)})})};
+function openDeco(){decoUI();drawFr($('dFrAll'));if($('dSets').dataset.ok)return;$('dSets').dataset.ok=1;gwFonts().then(()=>[...$('dSets').children].forEach(b=>{if(b.dataset.v)lazy(b,b=>fillC(b,GW.cover(gTh(DSET[b.dataset.v][0]),252,448,EX,null)))}))}
+const afterDeco=(t,m)=>{if(S.target)fitTarget();render();applyUI();if(t!=null)curT=t;updTime();still(curT);if(m)toast(m)};
+const applyUI=()=>{[...$('trSeg').children].forEach(b=>b.classList.toggle('on',b.dataset.v===S.trStyle));txUI();coverUI();$('pdAll').value=S.photo;$('pdAllO').textContent=S.photo+'秒'};
+$('dSets').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(mainP)mainP.stop();const v=b.dataset.v,kept=clips.filter(c=>c.da===false).length;putSet(v);afterDeco(v?.8:curT,v?`「${v}」のかざりを入れました`+(kept?`（自分で変えた${kept}個はそのままです）`:''):'かざりのセットをはずしました')};
+$('dCov').onclick=()=>setPane('cover');$('dTr').onclick=()=>setPane('join');
+$('dFrAll').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!clips.length){toast('先に写真や動画を追加してください');return}if(mainP)mainP.stop();clips.forEach(c=>{c.fr=b.dataset.v;c.da=false});const it=layout(clips).items[0];afterDeco(it.t0+Math.min(.4,it.L/2)+(it.t0?1:0))};
+$('dClr').onclick=()=>{if(mainP)mainP.stop();clips.forEach(c=>{c.fr='';c.stk=[];c.da=false});afterDeco(null,'スタンプとフレームを全部はずしました')};
+$('dRe').onclick=()=>{if(!S.deco){toast('先にセットを選んでください');return}if(mainP)mainP.stop();clips.forEach(c=>c.da=true);decoAll();afterDeco(null,'セットのとおりに入れ直しました')};
+/* cover: pick a drawing by theme, and the photo in it */
+let covCat=null;
+function covGrid(){const g=GW.GRP_.find(g=>g[0]===covCat)||GW.GRP_[0];if(!g)return;$('cCat').innerHTML=GW.GRP_.map(([n])=>`<button data-t="${n}" class="${n===g[0]?'on':''}">${n}</button>`).join('');$('cGrid').innerHTML=g[1].map(i=>cvB(i,gTh(i).n,126,224,i===S.gCov)).join('');
+  gwFonts().then(()=>[...$('cGrid').children].forEach(b=>lazy(b,b=>fillC(b,GW.cover(gTh(b.dataset.v),252,448,EX,null)))))}
+function covUI2(){const g=!!S.gCov;[...$('cKind').children].forEach(b=>b.classList.toggle('on',(b.dataset.v==='g')===g));$('cG').hidden=!g;$('cSm').hidden=g;if(!S.cOn)return;if(g){$('cBig').placeholder='タイトル（空ならプロジェクト名）';$('cSmall').placeholder='日付など（空なら撮影日）';$('cSub').value=S.gSub||'';const cur=GW.GRP_.find(x=>x[1].includes(S.gCov));if(!$('cGrid').children.length||(cur&&!$('cGrid').querySelector(`[data-v="${S.gCov}"]`)&&!covCat)){covCat=covCat||(cur&&cur[0]);covGrid()}onlyOn('cGrid',S.gCov);
+    const c0=clips.find(c=>c.cov)||clips[0];$('cPh').innerHTML=`<button data-i="-1" class="non ${S.gPh===false?'on':''}">写真なし</button>`+clips.map((c,i)=>`<button data-i="${i}" class="${S.gPh!==false&&c===c0?'on':''}" aria-label="${i+1}番目の素材"><img src="${c.thumb}" alt=""></button>`).join('')}else $('cSmall').placeholder='小さい文字（例：OKINAWA TRIP）'}
+{const c0=coverUI;coverUI=function(){c0();covUI2()}}
+$('cKind').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.gCov=b.dataset.v==='g'?(S.gCov||(decoSet()||DSET[recSet()])[0]):'';covCat=null;showCover()};
+$('cCat').onclick=e=>{const b=e.target.closest('button');if(!b)return;covCat=b.dataset.t;covGrid()};
+$('cGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.gCov=b.dataset.v;showCover()};
+$('cPh').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;S.gPh=i>=0;if(i>=0)clips.forEach((c,j)=>c.cov=j===i);showCover()};
+let subTm;$('cSub').oninput=e=>{S.gSub=e.target.value;clearTimeout(subTm);subTm=setTimeout(showCover,300)};
+$('cOn').onchange=e=>{S.cOn=e.target.checked;if(S.cOn&&!S.gCov)S.gCov=(decoSet()||DSET[recSet()])[0];covCat=null;showCover()};
+
+/* editor: put stamps on the picture and move them with a finger */
+const DE={on:false,sel:null,cat:'lab'};
+const stSel=()=>ed.c&&(ed.c.stk||[]).find(q=>q.id===DE.sel);
+function touchDeco(){ed.c.da=false}
+function stGrid(){const cats=[['lab','ラベル'],...GW.SG];$('stCat').innerHTML=cats.map(([k,n])=>`<button data-t="${k}" class="${DE.cat===k?'on':''}">${n}</button>`).join('');const g=$('stGrid');
+  if(DE.cat==='lab'){g.className='stg lab';g.innerHTML=GW.LB.map((l,i)=>cvB(i,l[1],300,126)).join('');gwFonts().then(()=>[...g.children].forEach(b=>lazy(b,b=>{if(DE.cat==='lab'&&ed.c)fillC(b,GW.label(+b.dataset.v,ymd(ed.c.date),300))})))}
+  else{g.className='stg';g.innerHTML=Object.keys(GW.STK).filter(k=>GW.STK[k][1]===DE.cat).map(k=>cvB(k,GW.STK[k][0],120,120)).join('');[...g.children].forEach(b=>lazy(b,b=>fillC(b,GW.sprite(b.dataset.v,160,false))))}}
+function stUI(){const q=stSel();$('stBox').hidden=!q;$('stHint').hidden=!!q;if(q){$('stS').value=q.s;$('stSO').textContent=Math.round(q.s*100)+'%';let d=Math.round((q.r||0)*180/Math.PI);d=((d+540)%360)-180;$('stR').value=d;$('stRO').textContent=d+'°';$('stTW').hidden=q.l==null;$('stEW').hidden=q.l!=null;if(q.l!=null){$('stT').value=q.t||'';$('stT').placeholder='文字（空なら '+ymd(ed.c.date)+'）'}$('stE').checked=!!q.e}
+  if(!$('stFr').children.length)$('stFr').innerHTML=frBtns();drawFr($('stFr'));onlyOn('stFr',ed.c.fr||'')}
+function decoTab(on){DE.on=on;if(on){if(!$('stGrid').children.length||DE.cat==='lab')stGrid();stUI();$('edHint').textContent='スタンプをドラッグで移動、2本指で大きさと向きを変えられます'}else{DE.sel=null;if(ed.c)$('edHint').textContent=ed.c.type==='split'?'マスをタップで選択・ドラッグで移動・ピンチでズーム':'画面をドラッグで移動・ピンチでズーム'}if(ed.c&&!edP)drawEd()}
+$('stCat').onclick=e=>{const b=e.target.closest('button');if(!b)return;DE.cat=b.dataset.t;stGrid()};
+$('stGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(edP)edP.stop();const n=(ed.c.stk||[]).length,v=b.dataset.v;if(n>=20){toast('のせられるのは20個までです');return}const o=.06*(n%4),q=mkSt(DE.cat==='lab'?{l:+v,t:'',x:.5,y:.78-o,s:.5}:{k:v,x:.5+(n%2?-o:o),y:.5+o,s:.34});ed.c.stk=[...(ed.c.stk||[]),q];DE.sel=q.id;touchDeco();stUI();drawEd();decoReady().then(()=>{if(ed.c&&!edP)drawEd()})};
+$('stFr').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(edP)edP.stop();ed.c.fr=b.dataset.v;touchDeco();stUI();drawEd()};
+const upSt=o=>{const q=stSel();if(!q)return;ed.c.stk=ed.c.stk.map(z=>z.id===q.id?{...z,...o}:z);touchDeco();drawEd()};
+$('stS').oninput=e=>{upSt({s:+e.target.value});$('stSO').textContent=Math.round(e.target.value*100)+'%'};$('stR').oninput=e=>{upSt({r:e.target.value*Math.PI/180});$('stRO').textContent=e.target.value+'°'};
+$('stT').oninput=e=>upSt({t:e.target.value});$('stE').onchange=e=>upSt({e:e.target.checked});
+$('stTop').onclick=()=>{const q=stSel();if(!q)return;ed.c.stk=[...ed.c.stk.filter(z=>z.id!==q.id),q];touchDeco();drawEd()};
+$('stDel').onclick=()=>{const q=stSel();if(!q)return;ed.c.stk=ed.c.stk.filter(z=>z.id!==q.id);DE.sel=null;touchDeco();stUI();drawEd()};
+$('stClr').onclick=()=>{ed.c.stk=[];ed.c.fr='';DE.sel=null;touchDeco();stUI();drawEd()};
+{const t0=edTab;edTab=function(t){t0(t);decoTab(t==='deco')};const c0=closeEd;closeEd=function(){DE.on=false;DE.sel=null;c0()};
+const box=q=>{const m=Math.min(edCv.width,edCv.height),w=q.s*m;return[q.x*edCv.width,q.y*edCv.height,w,q.l!=null?w*.42:w]};
+const d0=drawEd;drawEd=function(){d0();const q=DE.on&&stSel();if(!q)return;const x=edCv.getContext('2d'),[a,b,w,h]=box(q);x.save();x.translate(a,b);x.rotate(q.r||0);x.setLineDash([9,7]);x.lineWidth=5;x.strokeStyle='#ffffff';x.strokeRect(-w/2-5,-h/2-5,w+10,h+10);x.lineWidth=2.5;x.strokeStyle='#2b3150';x.strokeRect(-w/2-5,-h/2-5,w+10,h+10);x.restore()};
+const pos=e=>{const r=edCv.getBoundingClientRect();return[(e.clientX-r.left)*edCv.width/r.width,(e.clientY-r.top)*edCv.height/r.height]};
+const hit=(px,py)=>[...(ed.c.stk||[])].reverse().find(q=>{const[a,b,w,h]=box(q),c=Math.cos(-(q.r||0)),s=Math.sin(-(q.r||0)),dx=px-a,dy=py-b,M=Math.max(0,24-Math.min(w,h)/2);return Math.abs(dx*c-dy*s)<=w/2+M&&Math.abs(dx*s+dy*c)<=h/2+M});
+const P=new Map();let g=null;const two=()=>{const[a,b]=[...P.values()];return{d:Math.hypot(b[0]-a[0],b[1]-a[1])||1,r:Math.atan2(b[1]-a[1],b[0]-a[0])}};
+const pd0=edCv.onpointerdown,pm0=edCv.onpointermove,pu0=edCv.onpointerup;
+edCv.onpointerdown=e=>{if(!DE.on)return pd0(e);if(edP)edP.stop();try{edCv.setPointerCapture(e.pointerId)}catch(x){}const p=pos(e);P.set(e.pointerId,p);if(P.size===1){const q=hit(...p);DE.sel=q?q.id:null;stUI();drawEd()}else if(P.size===2){const q=stSel();g=q?{...two(),s:q.s,a:q.r||0}:null}};
+edCv.onpointermove=e=>{if(!DE.on)return pm0(e);const o=P.get(e.pointerId);if(!o)return;const p=pos(e);P.set(e.pointerId,p);const q=stSel();if(!q)return;if(P.size===1)upSt({x:clamp(q.x+(p[0]-o[0])/edCv.width,0,1),y:clamp(q.y+(p[1]-o[1])/edCv.height,0,1)});else if(g){const n=two();upSt({s:clamp(g.s*n.d/g.d,.06,1.4),r:g.a+n.r-g.r});stUI()}};
+const up=e=>{if(!DE.on){P.clear();return pu0(e)}P.delete(e.pointerId);if(P.size<2)g=null};edCv.onpointerup=edCv.onpointercancel=up;
+edCv.addEventListener('wheel',e=>{if(!DE.on)return;e.preventDefault();e.stopImmediatePropagation();const q=stSel();if(!q)return;upSt({s:clamp(q.s*Math.exp(-e.deltaY*.0015),.06,1.4)});stUI()},{passive:false,capture:true});
+addEventListener('keydown',e=>{if(DE.on&&stSel()&&(e.key==='Delete'||e.key==='Backspace')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('stDel').click()}})}
+{const p0=setPane;setPane=function(g){p0(g);if(g==='deco')openDeco();else if(g==='cover'){covCat=null;covUI2()}};const s0=sumUI;sumUI=function(){s0();$('vDeco').textContent=S.deco||(clips.some(c=>c.fr||(c.stk||[]).length)?'自分で':'なし');if(!document.querySelector('.pane[data-g=deco]').hidden)decoUI()}}
+setPane('deco');coverUI();
+
+/* app icon for the desktop app, and an install button where the Claude desktop app offers it */
+(async()=>{try{const d=await claude.use('desktop');if(!d)return;
+  if(d.app&&d.app.dock){const im=new Image();im.src='icon-256.png';await im.decode();const c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(im,0,0,256,256);d.app.dock.setIcon(c.toDataURL('image/png')).catch(()=>{})}
+  if(!d.fs&&d.install&&await d.install.state()==='available'){$('instRow').hidden=false;$('instB').onclick=()=>d.install.request().catch(()=>{})}}catch(e){}})();
+
+
 txUI();sizeCanvas();render();bgmUI();PJ.dirty=false;$('saveDot').hidden=true;histReset();
 if(location.hostname==='localhost')window.__d={Player,layout,clips,trans,get mainP(){return mainP},setT(v){curT=v}};
 }
