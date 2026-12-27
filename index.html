@@ -440,8 +440,8 @@ body.quiet .play{opacity:0;pointer-events:none}body.quiet .stw{cursor:none}
     <h5>フォント</h5><div class="seg" id="fontSeg"></div>
     <label class="chk"><input type="checkbox" id="tOn"> 最初に表紙（タイトル）を入れる</label>
     <div class="txf" id="tBox"><input id="tText" placeholder="タイトル（空ならプロジェクト名）" maxlength="60"><input id="tSub" placeholder="サブタイトル（空なら撮影日）" maxlength="60"></div>
-    <label class="chk"><input type="checkbox" id="eOn"> 最後にエンディングを入れる</label>
-    <div class="txf" id="eBox"><input id="eText" placeholder="ひとこと（空なら撮影日）" maxlength="60"></div>
+    <label class="chk"><input type="checkbox" id="eOn"> 最後に文字を入れる</label>
+    <div class="txf" id="eBox"><input id="eText" placeholder="ひとこと（例：また行こうね）" maxlength="60"></div>
     <p class="note">1枚ずつの文字（テロップ）は、カードのえんぴつ →「文字」から入れられます。</p>
 </div>
 <div class="pane" data-g="cover" data-en="COVER" data-jp="表紙カード" data-c="3" hidden>
@@ -786,12 +786,13 @@ function capOf(x,W,H,c,p){if(!c.cap)return;const L=len(c),s=p*L;txt(x,W,H,c.cap,
 let DR='';
 function dateRange(){const ds=clips.flatMap(units).map(u=>u.date).filter(d=>d>0).sort((a,b)=>a-b);if(!ds.length)return'';const f=(d,y)=>{const t=new Date(d);return(y?t.getFullYear()+'.':'')+String(t.getMonth()+1).padStart(2,'0')+'.'+String(t.getDate()).padStart(2,'0')};
   const a=f(ds[0],1),b=f(ds[ds.length-1],new Date(ds[0]).getFullYear()!==new Date(ds[ds.length-1]).getFullYear());return a.endsWith(b)?a:a+' – '+b}
+const endOn=()=>S.eOn&&!!(S.eText||'').trim();
 function overlays(x,W,H,lay,t){const T=lay.total;
   if(S.tOn&&lay.items.length){const t00=lay.items[0].t0,d=t00+Math.min(3.4,Math.max(1.8,lay.items[0].L));if(t<d&&t>=t00){const a=clamp((d-t)/.5,0,1);if(a>0){
     x.save();x.globalAlpha=a*.38;x.fillStyle='#000';x.fillRect(0,0,W,H);x.restore();const main=S.tText||($('title').value||'').trim(),sub=S.tSub||DR,sz=Math.min(W,H*.8);
     txt(x,W,H,main,{k:.1,y:H*.3,a});txt(x,W,H,sub,{k:.042,y:H*.3+sz*.1,a})}}}
-  if(S.eOn&&T>3.5){const q=t-(T-3);if(q>0){x.save();x.fillStyle='#000';x.globalAlpha=clamp(q/1.2,0,1)*.72;x.fillRect(0,0,W,H);x.restore();
-    txt(x,W,H,S.eText||DR||'Fin.',{k:.075,y:H*.5,a:clamp(Math.min((q-.4)/.6,(T-t-.1)/.45),0,1)})}}}
+  if(endOn()&&T>3.5){const q=t-(T-3);if(q>0){x.save();x.fillStyle='#000';x.globalAlpha=clamp(q/1.2,0,1)*.72;x.fillRect(0,0,W,H);x.restore();
+    txt(x,W,H,S.eText,{k:.075,y:H*.5,a:clamp(Math.min((q-.4)/.6,(T-t-.1)/.45),0,1)})}}}
 function paint(x,W,H,c,p){drawClip(x,W,H,c,p,1);fxDraw(x,W,H,c,p);if(c.stamp)stamp(x,W,H,c.date);drawDeco(x,W,H,c,p*len(c));capOf(x,W,H,c,p)}
 function trans(x,W,H,type,q,a,b){const e=ease(q);x.save();
   if(type==='black'||type==='white'){x.drawImage(q<.5?a:b,0,0);x.fillStyle=type==='black'?'#000':'#fff';x.globalAlpha=q<.5?q*2:(1-q)*2;x.fillRect(0,0,W,H)}
@@ -928,7 +929,7 @@ class Player{
   /* on its own (no transition, text or stamp on screen) a video is shown by the phone's own player laid exactly over the canvas: smooth like the Photos app */
   natFor(t){let it=null;for(const x of this.lay.items)if(t>=x.t0&&t<x.t0+x.L){if(it)return null;it=x}if(!it)return null;const c=it.c,lt=t-it.t0,T=this.lay.total;
     if(c.type!=='video'||c.cap||c.stamp||c.fr||(c.stk&&c.stk.length)||lt<(it.tdIn||0)+.03||it.L-lt<(it.tdOut||0)+.03)return null;
-    if(S.tOn&&t<this.lay.items[0].t0+Math.min(3.4,Math.max(1.8,this.lay.items[0].L))+.05)return null;if(this.lay.cover&&t<this.lay.cover+.05)return null;if(S.eOn&&t>T-3.1)return null;if(this.o.fade&&T-t<.7)return null;
+    if(S.tOn&&t<this.lay.items[0].t0+Math.min(3.4,Math.max(1.8,this.lay.items[0].L))+.05)return null;if(this.lay.cover&&t<this.lay.cover+.05)return null;if(endOn()&&t>T-3.1)return null;if(this.o.fade&&T-t<.7)return null;
     const v=c.v;if(!c.el||v.paused||v.readyState<2||c.fresh===false||!c.w||!v.videoWidth)return null;return c}
   setNat(c){if(this.nat&&this.nat!==c){const v=this.nat.v;v.classList.remove('nat');v.removeAttribute('style');this.nat=null}if(!c)return;
     const v=c.v,r=cv.getBoundingClientRect(),W=cv.width,H=cv.height,kx=r.width/W,ky=r.height/H,f=c.start||{x:.5,y:.5,z:1},s=Math.max(W/c.w,H/c.h)*f.z,
@@ -1146,7 +1147,7 @@ function render(){decoFill();DR=dateRange();const lay=layout(clips);setTimeout(t
   $('empty').hidden=clips.length>0;document.body.classList.toggle('none',!clips.length);$('sub').textContent=clips.length?`写真${np}・動画${nv}`+(S.target?`・目標 ${fmt(S.target)}`:''):'プレビュー';
   $('statN').textContent=`素材 ${clips.length} ・ 合計 ${fmt(lay.total)}`;if(curT>lay.total)curT=0;updTime();fitUI();pickUI();softReady();sumUI();markDirty()}
 function sumUI(){const set=(id,t)=>{const e=$(id);if(e)e.textContent=t};set('vAr',{'9:16':'縦 9:16','4:5':'4:5','1:1':'正方形','16:9':'横 16:9'}[S.ar]);set('vTg',S.target?fmt(S.target):'決めない');
-  set('vTr',(S.trStyle==='auto'?'おまかせ':S.trStyle==='set'?'セット':S.trStyle==='cute'?'かわいい':S.trStyle==='chic'?'おしゃれ':TR[S.trStyle])+' '+S.td.toFixed(1)+'秒');set('vFx',(FX[S.fxAll]||'なし')+(S.fxAll!=='none'&&S.fxAmt!=null&&S.fxAmt<1?' '+Math.round(S.fxAmt*100)+'%':'')+(S.stamp?'・日付':''));set('vPd',S.photo+'秒');set('vCut',cutT(S.cut));set('vQ',S.q+'p');set('vCv',S.cOn?'あり':'なし');set('vTx',[S.tOn&&'表紙',S.eOn&&'エンディング'].filter(Boolean).join('・')||FONTS[S.font][0]);
+  set('vTr',(S.trStyle==='auto'?'おまかせ':S.trStyle==='set'?'セット':S.trStyle==='cute'?'かわいい':S.trStyle==='chic'?'おしゃれ':TR[S.trStyle])+' '+S.td.toFixed(1)+'秒');set('vFx',(FX[S.fxAll]||'なし')+(S.fxAll!=='none'&&S.fxAmt!=null&&S.fxAmt<1?' '+Math.round(S.fxAmt*100)+'%':'')+(S.stamp?'・日付':''));set('vPd',S.photo+'秒');set('vCut',cutT(S.cut));set('vQ',S.q+'p');set('vCv',S.cOn?'あり':'なし');set('vTx',[S.tOn&&'表紙',endOn()&&'最後の文字'].filter(Boolean).join('・')||FONTS[S.font][0]);
   set('vBgm',S.mode==='file'?S.bgmName:S.mode==='none'?'なし':(typeof TRACKS!=='undefined'&&TRACKS[S.mode]?TRACKS[S.mode].name:''))}
 function refreshThumbs(){document.querySelectorAll('#grid .card[data-i]').forEach(el=>{const c=clips[+el.dataset.i];const im=el.querySelector('img');if(c&&im&&im.getAttribute('src')!==c.thumb)im.src=c.thumb})}
 function freeMedia(c){for(const u of units(c)){if(u.type==='video'){release(u);URL.revokeObjectURL(u.url)}else{if(u.bmp){try{u.bmp.close&&u.bmp.close()}catch(e){}u.bmp=null;bmpSet.delete(u)}u.blob=null;u.lo=null}}}
@@ -1552,7 +1553,7 @@ async function saveProject(){if(PJ.busy)return;if(!clips.length){toast('写真�
     toast('保存しました'+(warn.length?`（${warn.join('、')} は保存できませんでした）`:'')+(S.mode==='file'?' ・ 自分の曲は保存されません':''),5000);if(!$('pjS').hidden)listProjects()}
   catch(e){$('prog').hidden=true;const c=e&&e.code;toast(c==='quota_or_state'||c==='quota_exceeded'?'保存できる容量がいっぱいです。使わないプロジェクトを削除してください':c==='too_large'?'大きすぎるファイルがあって保存できませんでした':'保存できませんでした（'+(c||e&&e.message||'エラー')+'）',7000)}
   finally{PJ.busy=false}}
-function applySettings(st){if(st.mode==='file'&&!S.fileBuf)st={...st,mode:'none'};if(st.mode&&st.mode!=='none'&&st.mode!=='file'&&!MANIFEST.some(t=>t.k===st.mode))st={...st,mode:'chill_beats',bgmStart:0};Object.assign(S,{ar:st.ar||'9:16',trStyle:st.trStyle||'auto',td:st.td||.6,fxAll:st.fxAll||'none',fxAmt:st.fxAmt==null?1:st.fxAmt,stamp:!!st.stamp,q:st.q||1080,photo:st.photo||3,cut:st.cut==null?0:st.cut,target:st.target||0,mode:st.mode||'chill_beats',bgmStart:st.bgmStart||0,bgmVol:st.bgmVol==null?.8:st.bgmVol,muteAll:!!st.muteAll,font:st.font||'goth',tOn:!!st.tOn,tText:st.tText||'',tSub:st.tSub||'',eOn:!!st.eOn,eText:st.eText||'',beat:!!st.beat,duck:!!st.duck,cOn:!!st.cOn,cBig:st.cBig||'',cSmall:st.cSmall||'',cBg:st.cBg||'emerald',cIcon:st.cIcon||'memory',deco:DSET[st.deco]?st.deco:'',gCov:gTh(st.gCov)?st.gCov:'',gPh:st.gPh!==false,gSub:st.gSub||'',gCz:clamp(+st.gCz||1,.4,3),gCx:st.gCx==null?.5:st.gCx,gCy:st.gCy==null?null:st.gCy});if(S.trStyle==='set'&&!S.deco)S.trStyle='auto';
+function applySettings(st){if(st.mode==='file'&&!S.fileBuf)st={...st,mode:'none'};if(st.mode&&st.mode!=='none'&&st.mode!=='file'&&!MANIFEST.some(t=>t.k===st.mode))st={...st,mode:'chill_beats',bgmStart:0};Object.assign(S,{ar:st.ar||'9:16',trStyle:st.trStyle||'auto',td:st.td||.6,fxAll:st.fxAll||'none',fxAmt:st.fxAmt==null?1:st.fxAmt,stamp:!!st.stamp,q:st.q||1080,photo:st.photo||3,cut:st.cut==null?0:st.cut,target:st.target||0,mode:st.mode||'chill_beats',bgmStart:st.bgmStart||0,bgmVol:st.bgmVol==null?.8:st.bgmVol,muteAll:!!st.muteAll,font:st.font||'goth',tOn:!!st.tOn,tText:st.tText||'',tSub:st.tSub||'',eOn:!!st.eOn&&!!(st.eText||'').trim(),eText:st.eText||'',beat:!!st.beat,duck:!!st.duck,cOn:!!st.cOn,cBig:st.cBig||'',cSmall:st.cSmall||'',cBg:st.cBg||'emerald',cIcon:st.cIcon||'memory',deco:DSET[st.deco]?st.deco:'',gCov:gTh(st.gCov)?st.gCov:'',gPh:st.gPh!==false,gSub:st.gSub||'',gCz:clamp(+st.gCz||1,.4,3),gCx:st.gCx==null?.5:st.gCx,gCy:st.gCy==null?null:st.gCy});if(S.trStyle==='set'&&!S.deco)S.trStyle='auto';
   const on=(id,v)=>[...$(id).children].forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));on('arSeg',S.ar);on('trSeg',S.trStyle);on('fxSeg',S.fxAll);on('qSeg',S.q);on('tgSeg',S.target);
   const sl=(id,v,o,t)=>{$(id).value=v;$(o).textContent=t};sl('td',S.td,'tdO',S.td.toFixed(1)+'秒');sl('pdAll',S.photo,'pdAllO',S.photo+'秒');sl('cut',S.cut,'cutO',cutT(S.cut));sl('bgmV',S.bgmVol,'bgmVO',Math.round(S.bgmVol*100)+'%');sl('fxKAll',Math.round(S.fxAmt*100),'fxKAllO',Math.round(S.fxAmt*100)+'%');
   $('tgC').value=[0,15,30,60,90,180].includes(S.target)?'':S.target;$('stampAll').checked=S.stamp;$('muteAll').checked=S.muteAll;txUI();coverUI();sizeCanvas();bgmUI()}
@@ -1627,12 +1628,12 @@ $('title').addEventListener('input',markDirty);
 function txS(){return{font:S.font,tOn:!!S.tOn,tText:S.tText||'',tSub:S.tSub||'',eOn:!!S.eOn,eText:S.eText||'',beat:!!S.beat,duck:!!S.duck,cOn:!!S.cOn,cBig:S.cBig||'',cSmall:S.cSmall||'',cBg:S.cBg,cIcon:S.cIcon,deco:S.deco||'',gCov:S.gCov||'',gPh:S.gPh!==false,gSub:S.gSub||'',gCz:S.gCz||1,gCx:S.gCx==null?.5:S.gCx,gCy:S.gCy==null?null:S.gCy}}
 $('fontSeg').innerHTML=Object.entries(FONTS).map(([k,[n,f]])=>`<button data-v="${k}" style="font:${f.replace('{s}','15')}">${n}</button>`).join('');
 function txUI(){[...$('fontSeg').children].forEach(b=>b.classList.toggle('on',b.dataset.v===S.font));$('tOn').checked=!!S.tOn;$('eOn').checked=!!S.eOn;$('tBox').hidden=!S.tOn;$('eBox').hidden=!S.eOn;
-  $('tText').value=S.tText||'';$('tSub').value=S.tSub||'';$('eText').value=S.eText||'';$('tSub').placeholder='サブタイトル（空なら '+(DR||'撮影日')+'）';$('eText').placeholder='ひとこと（空なら '+(DR||'撮影日')+'）';
+  $('tText').value=S.tText||'';$('tSub').value=S.tSub||'';$('eText').value=S.eText||'';$('tSub').placeholder='サブタイトル（空なら '+(DR||'撮影日')+'）';
   $('duckC').checked=!!S.duck;$('beatC').checked=!!S.beat}
 const showAt=t=>{if(mainP)mainP.stop();curT=Math.max(0,Math.min(t,layout(clips).total-.05));updTime();still(curT)};
 seg('fontSeg',v=>{S.font=v;render();still(curT)});
 $('tOn').onchange=e=>{S.tOn=e.target.checked;txUI();render();if(S.tOn)showAt(1.2);else still(curT)};
-$('eOn').onchange=e=>{S.eOn=e.target.checked;txUI();render();if(S.eOn)showAt(layout(clips).total-1.2);else still(curT)};
+$('eOn').onchange=e=>{S.eOn=e.target.checked;txUI();render();if(endOn())showAt(layout(clips).total-1.2);else still(curT)};
 let txTm;const txIn=(id,k,at)=>$(id).addEventListener('input',e=>{S[k]=e.target.value;clearTimeout(txTm);txTm=setTimeout(()=>{render();showAt(at())},250)});
 txIn('tText','tText',()=>1.2);txIn('tSub','tSub',()=>1.2);txIn('eText','eText',()=>layout(clips).total-1.2);
 $('capT').addEventListener('input',e=>{ed.c.cap=e.target.value;drawEd()});
@@ -1674,7 +1675,7 @@ $('autoMk').onclick=async()=>{if(!clips.length){toast('先に写真や動画を�
     if(c.type==='image'){c.dur=S.photo;Object.assign(c,autoMotion())}
     else if(c.type==='video'&&S.cut&&c.vd>S.cut+1&&!c.spd){[c.tIn,c.tOut]=autoSeg(c.vd)}});
   if(S.mode==='none'||S.mode==='file'){const pool=MANIFEST.filter(t=>t.tag!=='前の曲').map(t=>t.k);S.mode=pool.length?pool[Math.floor(Math.random()*pool.length)]:'funk_pocket';S.bgmStart=0}
-  const kd=recSet();S.eOn=true;S.beat=true;putSet(kd);
+  const kd=recSet();S.eOn=false;S.beat=true;putSet(kd);
   applySettings({...S});try{await readyBgm()}catch(e){}if(S.target)fitTarget();render();curT=0;updTime();still(0);
   toast('おまかせで作りました（'+kd+'のかざり・'+FX[fx]+'・'+(TRACKS[S.mode]?TRACKS[S.mode].name:'BGM')+'）',3500)};
 
