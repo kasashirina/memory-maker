@@ -446,6 +446,12 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
 #auBk{margin-top:10px}
 
 #newT{flex:none}#newT.ask{width:auto;padding:0 14px;background:var(--red);color:#fff;font-weight:600;font-size:13px;white-space:nowrap}
+
+.th{aspect-ratio:4/3}
+@media(min-width:901px){.rsb .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 20px}
+  .rsb .no{width:auto;min-width:28px;height:28px;font-size:13px;left:7px;top:7px}.rsb .badge{left:7px;bottom:7px;height:26px;padding:0 9px;font-size:13px}.rsb .pl{width:36px;height:36px;right:7px;bottom:7px}.rsb .pl svg{width:17px;height:17px}.rsb .st{width:32px;height:32px;right:7px;top:7px}
+  .rsb .meta b{font-size:13px}.rsb .mv button{height:32px}.rsb .card.add{min-height:150px}}
+.badge{font-size:13px;height:26px}
 </style>
 </head>
 <body class="none">
@@ -585,6 +591,7 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
       <p class="note" id="auN"></p>
       <div class="seg" id="auL" hidden><h5>仕上がりの長さ</h5><button data-v="15">15秒</button><button data-v="30">30秒</button><button data-v="60">1分</button><button data-v="90">1分半</button><button data-v="180">3分</button></div>
       <label class="chk" id="auDw"><input type="checkbox" id="auD" checked> かざり・フィルター・曲もおまかせ</label>
+      <label class="chk"><input type="checkbox" id="auW" checked> 2分割もいれる</label>
       <button class="btn pri" id="auGo">この内容で作る</button></div>
     <div id="auRun" hidden aria-live="polite"><b id="auT"></b><div class="aub"><i id="auB"></i></div><p class="note" id="auS"></p><button class="btn sm" id="auStop">やめる</button></div>
     <p class="aur" id="auR" role="status" hidden></p><button class="btn sm" id="auBk" hidden>条件を変えて作る</button></div>
@@ -1148,7 +1155,7 @@ $('playB').onclick=$('playS').onclick=()=>{if(mainP)mainP.stop();else play(curT)
 $('seek').oninput=e=>{curT=+e.target.value;if(mainP)mainP.stop();updTime();scrub(curT)};
 
 /* ---------- adding media ---------- */
-function thumbOf(src,w,h){const c=document.createElement('canvas');c.width=320;c.height=200;const s=Math.max(320/w,200/h);c.getContext('2d').drawImage(src,(320-w*s)/2,(200-h*s)/2,w*s,h*s);const u=c.toDataURL('image/jpeg',.8);c.width=c.height=0;return u}
+function thumbOf(src,w,h){const c=document.createElement('canvas');c.width=400;c.height=300;const s=Math.max(400/w,300/h);c.getContext('2d').drawImage(src,(400-w*s)/2,(300-h*s)/2,w*s,h*s);const u=c.toDataURL('image/jpeg',.8);c.width=c.height=0;return u}
 function lowCanvas(src,w,h,max){const k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c}
 async function asImg(c,q){const im=new Image();im.src=c.toDataURL('image/jpeg',q||.85);c.width=c.height=0;try{await im.decode()}catch(e){}return im}
 const toBlob=(c,q)=>new Promise(r=>{try{c.toBlob(b=>r(b),'image/jpeg',q)}catch(e){r(null)}});
@@ -1679,7 +1686,7 @@ const units0=()=>[...clips.flatMap(c=>units(c)),...spare.flatMap(c=>units(c)),..
 function buildDoc(used){const lay=layout(clips);return{kind:'project',covOwn:covU()?serMedia(covU()):null,title:$('title').value.trim()||'思い出ムービー',updated:Date.now(),count:clips.length,total:lay.total,cover:clips[0].thumb||'',assets:[...used],
   settings:{auTg:S.auTg||0,tv:2,ar:S.ar,trStyle:S.trStyle,td:S.td,fxAll:S.fxAll,fxAmt:S.fxAmt==null?1:S.fxAmt,stamp:!!S.stamp,q:S.q,photo:S.photo,cut:S.cut,target:S.target,mode:S.mode==='file'?'none':S.mode,bgmVol:S.bgmVol,bgmStart:S.bgmStart||0,muteAll:!!S.muteAll,...txS()},
   clips:clips.map(serP),spare:spare.map(serP)}}
-const serP=c=>({...serClip(c),must:!!c.must,why:c.why||'',auT:c.auT||null,auP:!!c.auP});
+const serP=c=>({...serClip(c),...(c.type==='split'?{auS:c.auS||null,cells:c.cells.map(u=>({...serMedia(u),auT:u.auT||null,auP:!!u.auP,auSt:u.auSt||null,auMu:!!u.auMu}))}:{}),must:!!c.must,why:c.why||'',auT:c.auT||null,auP:!!c.auP});
 async function saveProject(){if(PJ.busy)return;if(!clips.length){toast('写真や動画を追加してから保存してください');return}
   const k=await caps();if(!k){toast(noSave,6000);return}
   if(PJ.src&&PJ.src!==(k.local?'local':'cloud')){units0().forEach(u=>{u.asset=null;u.parts=null});PJ.assets=new Set()}PJ.src=k.local?'local':'cloud';
@@ -1816,7 +1823,7 @@ $('undoB').onclick=undo;$('redoB').onclick=redo;
 document.addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey)||e.key.toLowerCase()!=='z'||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;e.preventDefault();e.shiftKey?redo():undo()});
 
 /* ---------- choosing: looks at every photo and video on this device and keeps the good ones ---------- */
-const spare=[],AU={mode:'mild',len:60,deco:true,job:null,msg:''};
+const spare=[],AU={mode:'mild',len:60,deco:true,two:true,job:null,msg:''};
 const pct=(a,p)=>{const s=[...a].sort((x,y)=>x-y);return s.length?s[Math.min(s.length-1,Math.floor(s.length*p))]:0};
 const mkCv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
 const shrink=(src,w,h,max)=>{const k=Math.min(1,max/Math.max(w,h)),c=mkCv(w*k,h*k);c.getContext('2d',{willReadFrequently:true}).drawImage(src,0,0,c.width,c.height);return c};
@@ -1846,7 +1853,7 @@ async function studyPhoto(c){if(c.an)return c.an;let src=null;try{if(c.blob){try
   /* the face itself has to be crisp */
   if(F.length){const f=F.reduce((a,b)=>b.w*b.h>a.w*a.h?b:a),fw=f.w*cv.width,fh=f.h*cv.height;if(fw>48){const k=mkCv(fw,fh);k.getContext('2d',{willReadFrequently:true}).drawImage(cv,f.x*cv.width,f.y*cv.height,fw,fh,0,0,k.width,k.height);const z=blurOf(lumOf(k),k.width,k.height);if(z.b!=null)q.fb=z.b}}
   cv.width=cv.height=0;const sh=q.fb!=null?.5*crisp(q)+.5*clamp((.8-q.fb)/.45,0,1):crisp(q);
-  return c.an={q,faces:F.length,bad:badOf(q),s:.42*sh+.2*light(q)+.38*faceS(F)}}
+  return c.an={q,F,faces:F.length,bad:badOf(q),s:.42*sh+.2*light(q)+.38*faceS(F)}}
 /* camera movement between two moments, and what is left moving after that */
 function moved(A,B,w,h){let best=1e9,bx=0,by=0;const R=6;for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){let s=0,n=0;for(let y=R;y<h-R;y+=2)for(let x=R;x<w-R;x+=2){s+=Math.abs(A[y*w+x]-B[(y+dy)*w+x+dx]);n++}s=s/n+.02*(Math.abs(dx)+Math.abs(dy));if(s<best){best=s;bx=dx;by=dy}}return{sh:Math.hypot(bx,by)/w,res:best}}
 async function soundOf(u){const f=await(await fetch(u.url)).blob();if(f.size>(COARSE?160:450)*1048576||u.vd>1200)return null;const data=await f.arrayBuffer(),O=window.OfflineAudioContext||window.webkitOfflineAudioContext;let oc;try{oc=new O(1,1,16000)}catch(e){oc=new O(1,1,44100)}
@@ -1855,7 +1862,7 @@ async function soundOf(u){const f=await(await fetch(u.url)).blob();if(f.size>(CO
 async function studyVideo(u,job,step){if(u.an)return u.an;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=u.url;$('vbox').appendChild(v);const P=[];let slow=0;
   try{await whenMeta(v);const d=u.vd,n=Math.round(clamp(d/.8,4,COARSE?30:48));for(let i=0;i<n;i++){if(job.stop)return null;step(i/n*.85);const t=(i+.5)*d/n,t0=performance.now();await within(seekTo(v,t),3000);if(v.readyState<2||!v.videoWidth)continue;
       const cv=shrink(v,v.videoWidth,v.videoHeight,400),q=lookAt(cv),sa=shrink(cv,cv.width,cv.height,72),A=lumOf(sa);await within(seekTo(v,Math.min(d-.03,t+.13)),3000);const sb=shrink(v,v.videoWidth,v.videoHeight,72),M=moved(A,lumOf(sb),sa.width,sa.height);
-      const F=FC.ms>350&&i%3?(P.length?P[P.length-1].F:[]):await facesOf(cv,320),bad=badOf(q);P.push({t,F,bad,sig:q.sig,ar:q.ar,s:.3*crisp(q)+.14*light(q)+.3*faceS(F)+.16*clamp((M.res-1.2)/7,0,1)-.3*clamp((M.sh-.012)/.05,0,1)-(bad?.4:0)});if(performance.now()-t0>4000&&++slow>3)break}
+      const F=FC.ms>350&&i%3?(P.length?P[P.length-1].F:[]):await facesOf(cv,320),bad=badOf(q);P.push({t,F,bad,th:thumbOf(cv,cv.width,cv.height),sig:q.sig,ar:q.ar,s:.3*crisp(q)+.14*light(q)+.3*faceS(F)+.16*clamp((M.res-1.2)/7,0,1)-.3*clamp((M.sh-.012)/.05,0,1)-(bad?.4:0)});if(performance.now()-t0>4000&&++slow>3)break}
     }finally{v.removeAttribute('src');try{v.load()}catch(e){}v.remove()}
   step(.88);let au=null;try{au=await soundOf(u)}catch(e){}if(job.stop)return null;return u.an={P,au,bad:P.length&&P.filter(p=>p.bad).length>P.length*.8?P.find(p=>p.bad).bad:''}}
 /* the best stretches of a video: about L seconds each, up to k of them, none overlapping */
@@ -1866,19 +1873,19 @@ function bestParts(u,L,k){const end=vmax(u),an=u.an;if(!an||end<=L+.8){const P=a
   /* move each end to a quiet moment close by, so nobody is cut off mid-word */
   if(A)for(const o of out){const q=(t,lo,hi)=>{let m=t,mv=1e9;for(let z=Math.max(lo,t-.8);z<=Math.min(hi,t+.8);z+=.1){const v=(A[Math.round(z*10)]??1)+Math.abs(z-t)*.12;if(v<mv){mv=v;m=z}}return m};const a=q(o.a,0,o.b-1),b=q(o.b,a+Math.min(L*.7,2),end),ok=out.every(p=>p===o||b<=p.a||a>=p.b);if(ok&&b-a>=1){o.a=a;o.b=b}}
   return out}
-const setPart=(c,a,b)=>{c.tIn=Math.round(a*100)/100;c.tOut=Math.round(b*100)/100;c.auT=[c.tIn,c.tOut,c.vd]};
+const setPart=(c,a,b)=>{c.tIn=Math.round(a*100)/100;c.tOut=Math.round(b*100)/100;c.auT=[c.tIn,c.tOut,c.vd];if(c.an&&c.an.P&&c.an.P.length)c.thumb=c.an.P.reduce((m,p)=>Math.abs(p.t-a-.5)<Math.abs(m.t-a-.5)?p:m).th};
 /* a length somebody chose by hand stays as it is */
 const byHand=c=>{if(c.type!=='video')return false;const near=(x,y)=>Math.abs(x-y)<.06,q=c.auT;if(q)return near(q[2],c.vd)?!(near(q[0],c.tIn)&&near(q[1],c.tOut)):Math.abs((q[1]-q[0])-(c.tOut-c.tIn))>.1;const[a,b]=autoSeg(c.vd);return!(near(a,c.tIn)&&near(b,c.tOut))&&!(c.tIn<.06&&c.vd-c.tOut<.2)};
-const held=c=>!!(c.must||c.cov||c.type==='split'||(c.cap||'').trim()||c.kf||byHand(c));
+const held=c=>!!(c.must||c.cov||c.type==='split'&&!looseS(c)||(c.cap||'').trim()||c.kf||byHand(c));
 const byDate=(a,b)=>a.date-b.date||(a.tIn||0)-(b.tIn||0);
 function putBack(c){c.must=true;c.why='';const k=spare.indexOf(c);if(k>=0)spare.splice(k,1);let i=clips.findIndex(q=>q.date>c.date);if(i<0)i=clips.length;clips.splice(i,0,c)}
 async function twin(c){let url=c.url;try{url=URL.createObjectURL(await(await fetch(c.url)).blob())}catch(e){}return{...c,id:++uid,url,el:null,v:DUMMY,gain:null,warm:0,go:false,pin:false,used:0,start:{...c.start},end:{...c.end},tr:{...c.tr},kf:null,fxm:(c.fxm||[]).map(q=>[...q]),stk:(c.stk||[]).map(q=>({...q})),cov:false,cap:'',must:false,auP:true}}
 /* the extra parts an earlier run cut out of a video are made afresh */
-const poolOf=()=>{const all=[...clips,...spare];return all.filter(c=>!(c.auP&&!held(c)&&all.some(q=>q!==c&&!q.auP&&q.sid&&q.sid===c.sid))).sort(byDate)};
+const poolOf=()=>{const all=apart([...clips,...spare]);return all.filter(c=>!(c.auP&&!held(c)&&all.some(q=>q!==c&&!q.auP&&q.sid&&q.sid===c.sid))).sort(byDate)};
 const wholeAgain=c=>{if(c.type==='video'&&c.auT&&!held(c))setPart(c,...autoSeg(c.vd))};
 /* fitting the total to a length trims videos too; that is not a cut made by hand */
 {const f0=fitTarget;fitTarget=function(){const A=clips.filter(c=>c.auT&&!byHand(c));f0();for(const c of A)c.auT=[c.tIn,c.tOut,c.vd]}}
-async function autoPick(job){const mode=AU.mode,was=clips.slice(),pool=poolOf(),free=pool.filter(c=>!held(c)),need=free.filter(c=>c.type==='image'||mode==='tight'||(S.cut&&c.vd>S.cut+1)),W=need.map(c=>c.type==='video'?5:1),sum=W.reduce((a,b)=>a+b,0)||1;let done=0;
+async function autoPick(job){const mode=AU.mode,was=apart(clips),pool=poolOf(),free=pool.filter(c=>!held(c)),need=free.filter(c=>c.type==='image'||mode==='tight'||(S.cut&&c.vd>S.cut+1)),W=need.map(c=>c.type==='video'?5:1),sum=W.reduce((a,b)=>a+b,0)||1;let done=0;
   /* a phone only has a few video decoders: give them all back first */
   for(const c of pool)for(const u of units(c))if(u.type==='video')release(u);
   for(let i=0;i<need.length;i++){const c=need[i],st=p=>job.show((done+W[i]*p)/sum,i+1,need.length,c.name);st(0);await wait(0);if(job.stop)return null;try{c.type==='image'?await studyPhoto(c):await studyVideo(c,job,st)}catch(e){console.warn('study',c.name,e)}if(job.stop)return null;done+=W[i]}
@@ -1889,7 +1896,7 @@ async function autoPick(job){const mode=AU.mode,was=clips.slice(),pool=poolOf(),
   for(const g of grp){if(g.length<2)continue;const keep=g.some(held)?null:g.reduce((a,b)=>b.an.s>a.an.s?b:a);for(const c of g)if(c!==keep&&!held(c))drop(c,'似た写真')}
   if(mode==='mild'){for(const c of stay)if(c.type==='video'&&!held(c)){if(S.cut&&c.vd>S.cut+1&&c.an){const p=bestParts(c,S.cut,1)[0];setPart(c,p.a,p.b)}else if(c.auT&&!S.cut)setPart(c,0,vmax(c))}return{L:pool.filter(c=>stay.has(c)),out,was}}
   /* ---- only the best, to the length asked for */
-  const T=AU.len,ov=AU.deco?.8:.4,head=AU.deco||S.cOn?2.4:0,list=pool.filter(c=>stay.has(c)),cap=Math.max(5,Math.ceil(list.length/8));let sc=0,sn=0,pv=null;const scene=new Map();for(const c of list){if(pv!=null&&(c.date-pv>1200000||sn>=cap)){sc++;sn=0}scene.set(c,sc);sn++;pv=c.date}
+  const more=AU.two?clamp(Math.round(AU.len/19),1,6)*2.2:0,T=AU.len+more,ov=AU.deco?.8:.4,head=AU.deco||S.cOn?2.4:0,list=pool.filter(c=>stay.has(c)),cap=Math.max(5,Math.ceil(list.length/8));let sc=0,sn=0,pv=null;const scene=new Map();for(const c of list){if(pv!=null&&(c.date-pv>1200000||sn>=cap)){sc++;sn=0}scene.set(c,sc);sn++;pv=c.date}
   let best=null;for(const[VL,PL]of[[4,3.2],[5,3.4],[6,3.8],[8,4.2],[10,4.6]]){const cs=[];for(const c of list){const h=held(c);if(h){cs.push({c,h,s:9,l:c.type==='video'?len(c)+ov:len(c)-ov,sig:c.an&&c.an.q});continue}
       if(c.type==='image'){cs.push({c,s:c.an?c.an.s:.3,l:PL-ov,d:PL,sig:c.an&&c.an.q});continue}if(c.an&&c.an.bad)continue;const k=c.vd<14?1:c.vd<45?2:c.vd<120?3:5,sp=spd(c);for(const p of bestParts(c,VL*sp,k))cs.push({c,p,s:p.s,l:(p.b-p.a)/sp+ov,sig:p.x})}
     const got=cs.filter(q=>q.h),left=cs.filter(q=>!q.h);let tot=head+got.reduce((a,q)=>a+q.l,0);
@@ -1900,17 +1907,38 @@ async function autoPick(job){const mode=AU.mode,was=clips.slice(),pool=poolOf(),
   if(AU.deco&&G.length>5){const front=(R,to)=>{const s0=scene.get(R[0].c),C=R.filter(q=>scene.get(q.c)===s0&&!q.h);if(C.length<2)return;const b=C.reduce((a,q)=>q.s>a.s?q:a);G.splice(G.indexOf(b),1);to?G.push(b):G.unshift(b)};front(G.slice(0,3),0);front(G.slice(-3).reverse(),1)}
   const L=[],seen=new Set();for(const q of G){let c=q.c;if(!q.h){if(q.p){if(seen.has(c))c=await twin(c);setPart(c,q.p.a,q.p.b)}else c.dur=q.d}seen.add(q.c);L.push(c)}
   for(const c of list)if(!seen.has(c))out.set(c,c.an&&c.an.bad||'ほかを優先');
-  return{L,out,was,T,tot:best.tot}}
+  return{L,out,was,T:AU.len,tot:best.tot-more}}
+/* ---------- おまかせ: two at once. Neighbours that suit half a screen are shown together; a later run takes these apart again */
+const sigS=sp=>JSON.stringify([sp.layout,sp.gap,sp.cap||'',sp.cells.map(u=>[u.type,u.start&&[u.start.x,u.start.y,u.start.z].map(v=>+v.toFixed(3))])]);
+const looseS=c=>c.type==='split'&&!!c.auS&&!c.must&&!c.cov&&c.auS===sigS(c);
+const apart=L=>L.flatMap(c=>looseS(c)?c.cells:[c]);
+const single=(u,keepDur)=>{if(u.type==='image'){Object.assign(u,autoMotion());if(!keepDur)u.dur=S.photo}else{if(u.auSt){u.start={...u.auSt};u.end={...u.auSt}}if(u.auMu)u.mute=false}u.auSt=null;u.auMu=false};
+/* where the faces are, so that a half screen does not cut them off */
+function faceAt(c){let F=[];if(!c.an)return null;if(c.type==='image')F=c.an.F||[];else for(const p of c.an.P)if(p.t>=c.tIn&&p.t<=c.tOut)F.push(...p.F);if(!F.length)return null;let a=0,x=0,y=0;for(const f of F){const w=f.w*f.h;a+=w;x+=(f.x+f.w/2)*w;y+=(f.y+f.h/2)*w}return{x:clamp(x/a,0,1),y:clamp(y/a+.03,0,1)}}
+const sigOf=c=>c.an?c.an.q:c.sq||(c.sq=lookAt(shrink(c.lo,c.lo.naturalWidth||c.lo.width,c.lo.naturalHeight||c.lo.height,200)));
+function pairUp(L){const n=L.length;if(!AU.two||n<4)return L;const[W,H]=dims(720),lay=S.ar==='16:9'?'2h':'2v',ar=lay==='2h'?W/2/H:W/(H/2),want=clamp(Math.round(n/6),1,6);
+  const ok=c=>!held(c)&&c.w&&c.h&&(c.type==='image'||c.type==='video'&&len(c)>=1.5&&len(c)<=8),fit=c=>{const r=c.w/c.h/ar;return Math.min(r,1/r)},P=[];
+  for(let i=1;i<n-2;i++){const a=L[i],b=L[i+1];if(!ok(a)||!ok(b))continue;const va=a.type==='video',vb=b.type==='video',fa=fit(a),fb=fit(b);if(Math.min(fa,fb)<.48||a.sid&&a.sid===b.sid)continue;
+    /* two videos at once are heavy for a phone, and one of them would run out */
+    if(va&&vb&&(COARSE||Math.abs(len(a)-len(b))>1.5))continue;
+    let s=fa+fb-(va+vb)*.3+(Math.abs(a.date-b.date)<1200000?.3:0);if(!va&&!vb&&alike(sigOf(a),sigOf(b))>.8)s-=1.2;if(s<.7)continue;P.push({i,s})}
+  P.sort((p,q)=>q.s-p.s);const got=[];for(const p of P){if(got.length>=want)break;if(got.every(q=>Math.abs(q.i-p.i)>=3))got.push(p)}
+  const at=new Set(got.map(p=>p.i)),out=[];for(let i=0;i<n;i++){if(!at.has(i)){out.push(L[i]);continue}const cells=[L[i],L[i+1]],vs=cells.filter(c=>c.type==='video');i++;
+    for(const c of cells){const f=faceAt(c)||{x:.5,y:.5};if(c.type==='image'){c.start={...f,z:1};c.end={...f,z:1.08}}else{c.auSt={...c.start};c.start={...f,z:1};c.end={...c.start}}}
+    if(vs.length>1&&!vs[1].mute){vs[1].mute=true;vs[1].auMu=true}
+    const z=cells[0],sp={id:++uid,type:'split',name:'二分割',cells,layout:lay,gap:'white',dur:vs.length?clamp(Math.min(...vs.map(len)),1.5,8):Math.max(4,S.photo),date:Math.min(...cells.map(c=>c.date)),tr:cells[1].tr,fx:z.fx||'none',fxAmt:z.fxAmt==null?1:z.fxAmt,fxm:(z.fxm||[]).map(q=>[...q])};sp.auS=sigS(sp);splitThumb(sp);out.push(sp)}
+  return out}
 /* ---------- おまかせ: choose, then dress up ---------- */
 const auUI=()=>{const r=!!AU.job,t=AU.mode==='tight';$('auP').classList.toggle('run',r);$('auM').querySelectorAll('button').forEach(b=>{const on=b.dataset.v===AU.mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $('auN').textContent={mild:'ぶれ・暗すぎなどの失敗写真と、似た写真だけを外します。動画は外しません。',tight:'写りのよさ・顔・動画の声や動きを見て、いいところだけを選びます。動画も短くなります。',all:'何も外さず、並べ方とかざりだけを決めます。'}[AU.mode];
-  $('auL').hidden=!t;$('auL').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===AU.len));$('auDw').hidden=AU.mode==='all';$('auD').checked=AU.deco;$('auSet').hidden=r||!!AU.msg;$('auBk').hidden=r||!AU.msg;$('auRun').hidden=!r;$('auR').textContent=AU.msg;$('auR').hidden=!AU.msg||r};
+  $('auL').hidden=!t;$('auL').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===AU.len));$('auDw').hidden=AU.mode==='all';$('auD').checked=AU.deco;$('auW').checked=AU.two;$('auSet').hidden=r||!!AU.msg;$('auBk').hidden=r||!AU.msg;$('auRun').hidden=!r;$('auR').textContent=AU.msg;$('auR').hidden=!AU.msg||r};
 const auOpen=on=>{$('auP').hidden=!on;$('autoMk').classList.toggle('on',on);$('autoMk').setAttribute('aria-expanded',on);if(on){auUI();const sm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',sc=clipSc();if(sc)sc.scrollTo({top:0,behavior:sm});else $('clipsP').scrollIntoView({block:'start',behavior:sm})}};
 $('autoMk').onclick=()=>{if(!clips.length&&!spare.length){toast('先に写真や動画を追加してください');return}if(picking)pickMode(null);if(mainP)mainP.stop();if($('auP').hidden){AU.msg='';if([15,30,60,90,180].includes(S.target))AU.len=S.target}else if(AU.job)return;auOpen($('auP').hidden)};
 $('auX').onclick=()=>{if(AU.job)AU.job.stop=true;auOpen(false)};
 $('auM').onclick=e=>{const b=e.target.closest('button');if(b){AU.mode=b.dataset.v;AU.msg='';auUI()}};
 $('auL').onclick=e=>{const b=e.target.closest('button');if(b){AU.len=+b.dataset.v;auUI()}};
 $('auBk').onclick=()=>{AU.msg='';auUI()};
+$('auW').onchange=e=>{AU.two=e.target.checked};
 $('auD').onchange=e=>{AU.deco=e.target.checked};
 $('auStop').onclick=()=>{if(AU.job)AU.job.stop=true;$('auStop').disabled=true;$('auT').textContent='止めています…'};
 async function dressUp(tight){const films=['warmfilm','gold','instant','disposable','soft','expired'],fx=films[Math.floor(Math.random()*films.length)];
@@ -1920,11 +1948,12 @@ async function dressUp(tight){const films=['warmfilm','gold','instant','disposab
   const kd=pickSet();S.eOn=false;S.beat=true;if(tight&&!S.target)S.target=AU.len;putSet(kd);return kd+'のかざり・'+FX[fx]}
 $('auGo').onclick=async()=>{if(AU.job)return;if(PJ.busy){toast('保存が終わってから、もう一度押してください');return}if(mainP)mainP.stop();if(ed.c)closeEd();clearTimeout(Hs.tm);commit();
   const job=AU.job={stop:false,show(p,i,n,name){$('auB').style.width=(p*100).toFixed(1)+'%';$('auT').textContent=`調べています… ${i} / ${n}`;$('auS').textContent=name}};AU.msg='';$('auStop').disabled=false;$('auB').style.width='0';$('auT').textContent='調べています…';$('auS').textContent='';auUI();document.body.classList.add('autorun');
-  try{const total=clips.length+spare.length,deco=AU.deco||AU.mode==='all';let r=null;
-    if(AU.mode==='all'){const L=poolOf();L.forEach(wholeAgain);r={L,out:new Map(),was:clips.slice()}}else r=await autoPick(job);
+  try{const total=clips.length+spare.length,deco=AU.deco||AU.mode==='all',loose=[...clips,...spare].filter(looseS).flatMap(c=>c.cells);let r=null;
+    if(AU.mode==='all'){const L=poolOf();L.forEach(wholeAgain);r={L,out:new Map(),was:apart(clips)}}else r=await autoPick(job);
     if(!r){AU.msg='途中でやめました。何も変えていません。';return}
     /* without the dressing-up, the order somebody made by hand is kept */
     let L=r.L;if(!deco){const kept=r.was.filter(c=>L.includes(c)),more=L.filter(c=>!kept.includes(c));for(const c of more){let i=kept.findIndex(q=>q.date>c.date||q.sid&&q.sid===c.sid&&q.tIn>c.tIn);if(i<0)i=kept.length;kept.splice(i,0,c)}L=kept}
+    loose.forEach(u=>single(u,!!r.T));L=pairUp(L);
     clips.length=0;clips.push(...L);spare.length=0;for(const[c,w]of r.out){c.why=w;spare.push(c);units(c).forEach(u=>{if(u.type==='video')release(u)})}L.forEach(c=>c.why='');
     /* a length that came from しっかり does not stay on for the other two */
     if(!r.T&&S.auTg&&S.target===S.auTg){S.target=0;clips.forEach(c=>{if(c.type==='image')c.dur=S.photo})}S.auTg=r.T||0;
@@ -1932,7 +1961,7 @@ $('auGo').onclick=async()=>{if(AU.job)return;if(PJ.busy){toast('保存が終わ�
     let look='';if(deco)look=await dressUp(!!r.T);if(r.T&&!fit)S.target=0;
     if(deco){applySettings({...S});try{await readyBgm()}catch(e){}}else applySettings({...S});if(S.target)fitTarget();curT=0;render();updTime();still(0);
     if(r.T&&!fit){const t=fmt(layout(clips).total);extra=r.tot<r.T?`素材に合わせて、長さは ${t} になりました。`:`「必ず使う」素材などが多いので、長さは ${t} になりました。`}
-    const o=spare.length;AU.msg=(AU.mode==='all'?`${clips.length}個を全部使いました。`:o?`${o}個を外しました。下の「使わなかったもの」から、いつでも戻せます。`:r.T?`いいところを${clips.length}か所選びました。`:'外すものはありませんでした。')+extra+(look?`（${look}）`:'');toast(AU.mode!=='all'&&o?`${o}個を外して作りました`:'おまかせで作りました',3500)}
+    const o=spare.length,w2=clips.filter(looseS).length;if(w2)extra+=`2分割を${w2}か所に入れました。`;AU.msg=(AU.mode==='all'?`${apart(clips).length}個を全部使いました。`:o?`${o}個を外しました。下の「使わなかったもの」から、いつでも戻せます。`:r.T?`いいところを${apart(clips).length}か所選びました。`:'外すものはありませんでした。')+extra+(look?`（${look}）`:'');toast(AU.mode!=='all'&&o?`${o}個を外して作りました`:'おまかせで作りました',3500)}
   catch(e){console.error(e);AU.msg='うまく作れませんでした。もう一度お試しください。'}
   finally{AU.job=null;document.body.classList.remove('autorun');auUI();spareUI()}};
 function spareUI(){const n=spare.length;$('spP').hidden=!n;if(!n){$('spG').innerHTML='';return}$('spN').textContent=n+'個';$('spG').innerHTML=spare.map((c,i)=>`<button data-i="${i}" title="${esc(c.name)}" aria-label="${esc(c.name)}をもどす（${esc(c.why||'')}）"><img src="${c.thumb}" alt=""><span>${esc(c.why||'使わない')}</span><b>もどす</b></button>`).join('')}
