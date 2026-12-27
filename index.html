@@ -497,7 +497,7 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
 </div>
 <div class="pane" data-g="join" data-en="JOIN" data-jp="つなぎ方" data-c="1" hidden>
     <div class="seg" id="trSeg"></div>
-    <label class="row">長さ <input type="range" id="td" min="0.2" max="2" step="0.1" value="0.6"><output id="tdO">0.6秒</output></label>
+    <label class="row">長さ <input type="range" id="td" min="0.1" max="2" step="0.1" value="0.3"><output id="tdO">0.3秒</output></label>
     <p class="note">全部に使います。1か所だけ変えるときは、素材をえらんで「つなぎ方」から。</p>
 </div>
 <div class="pane" data-g="text" data-en="TEXT" data-jp="文字" data-c="2" hidden>
@@ -625,7 +625,7 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
       </div>
       <div class="tp" data-p="tr" hidden>
         <p class="note" id="trSub" style="margin:0 0 12px"></p>
-        <div id="trW"><label class="row" style="margin-top:0">長さ <input type="range" id="trD" min="0.2" max="2" step="0.1"><output id="trDO"></output></label>
+        <div id="trW"><label class="row" style="margin-top:0">長さ <input type="range" id="trD" min="0.1" max="2" step="0.1"><output id="trDO"></output></label>
         <div class="btns" style="margin:4px 0 14px"><button class="btn sm pri" id="trTry">つなぎ目を再生</button><button class="btn sm" id="trAll">この設定を全部に使う</button></div>
         <div class="trg" id="trPick"></div></div>
       </div>
@@ -680,7 +680,7 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
 {
 const $=s=>document.getElementById(s);
 const clips=[];let uid=0,curT=0,flip=0;
-const S={ar:'9:16',trStyle:'auto',td:.6,fxAll:'none',q:1080,photo:3,cut:0,target:0,mode:'piano',fileBuf:null,bgm:null,bgmName:'',bgmVol:.8,tag:'すべて',font:'goth',tOn:false,tText:'',tSub:'',eOn:false,eText:'',beat:false,duck:false,duckLv:.45,cOn:false,cBig:'',cSmall:'',cBg:'lav',cIcon:'memory',deco:'',gCov:'',gPh:true,gSub:'',gCz:1,gCx:.5,gCy:null,gOwn:0,my:null};
+const S={ar:'9:16',trStyle:'auto',td:.3,fxAll:'none',q:1080,photo:3,cut:0,target:0,mode:'piano',fileBuf:null,bgm:null,bgmName:'',bgmVol:.8,tag:'すべて',font:'goth',tOn:false,tText:'',tSub:'',eOn:false,eText:'',beat:false,duck:false,duckLv:.45,cOn:false,cBig:'',cSmall:'',cBg:'lav',cIcon:'memory',deco:'',gCov:'',gPh:true,gSub:'',gCz:1,gCx:.5,gCy:null,gOwn:0,my:null};
 const ARS={'9:16':[9,16],'4:5':[4,5],'1:1':[1,1],'16:9':[16,9]};
 const ev=x=>Math.round(x/2)*2;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -746,7 +746,7 @@ async function decoReady(){const ids=new Set();if(S.cOn&&S.gCov)ids.add(S.gCov);
   if(js.length)await within(Promise.all(js),4000);if(nw){fontV++;LBC.clear()}}
 
 const AUTO=['fade','slideL','fade','zoom','white','fade','wipe','fade','circle','slideU','fade','black'];let autoI=0;
-function newTr(){const ds=decoSet(),t=S.trStyle==='set'?(ds&&ds[1].length?'g_'+ds[1][autoI++%ds[1].length]:AUTO[autoI++%AUTO.length]):S.trStyle==='auto'?AUTO[autoI++%AUTO.length]:S.trStyle==='cute'?AUTOC[autoI++%AUTOC.length]:S.trStyle==='chic'?AUTOS[autoI++%AUTOS.length]:S.trStyle;return{t,d:t.startsWith('g_')?Math.max(S.td,1.6):CUTE.includes(t)||CHIC.includes(t)?Math.max(S.td,1):S.td}}
+function newTr(){const ds=decoSet(),t=S.trStyle==='set'?(ds&&ds[1].length?'g_'+ds[1][autoI++%ds[1].length]:AUTO[autoI++%AUTO.length]):S.trStyle==='auto'?AUTO[autoI++%AUTO.length]:S.trStyle==='cute'?AUTOC[autoI++%AUTOC.length]:S.trStyle==='chic'?AUTOS[autoI++%AUTOS.length]:S.trStyle;return{t,d:t.startsWith('g_')?Math.max(S.td,.8):CUTE.includes(t)||CHIC.includes(t)?Math.max(S.td,.5):S.td}}
 /* beat tracking of the BGM: tempo by autocorrelation of the onset envelope, then the best-fitting beat grid (period + phase) */
 const beatC=new WeakMap();
 function beatOf(buf){if(!buf)return null;if(beatC.has(buf))return beatC.get(buf);let res=null;
@@ -766,8 +766,9 @@ function layout(list){const B=beatGrid(),base=list.map(len),trOf=c=>c.tr||{t:'fa
   let t=0;const items=[];list.forEach((c,i)=>{const tr=trOf(c),tdIn=i?tds[i-1]:0,tdOut=tds[i],vid=c.type==='video',h=vid?tdIn:0;let L=base[i]+(vid?tdIn+tdOut:0);
     if(B&&list[i+1]&&!vid){const hm=tdOut/2;let L2=B.ph+Math.round((t+L-hm-B.ph)/B.u)*B.u-t+hm;const mn=Math.max(.5,tdIn+tdOut+.25);while(L2<mn)L2+=B.u;L=L2}
     items.push({c,t0:t,L,tdIn,tdOut,tr:tr.t,h});t+=L-tdOut});
-  if(list===clips&&S.cOn&&items.length){const ct=covTr(),cf=ct?1.6:CXF,cd=S.gCov?(ct?4:3.2):COVER,sh=cd-cf;items.forEach(it=>it.t0+=sh);t+=sh;return{items,total:t,cover:cd,cxf:cf,ctr:ct}}return{items,total:t}}
-const COVER=2.8,CXF=.6;
+  if(list===clips&&S.cOn&&items.length){const ct=covTr(),cf=ct?.8:CXF,cd=S.gCov?(ct?3.2:2.9):COVER,sh=cd-cf;items.forEach(it=>it.t0+=sh);t+=sh;return{items,total:t,cover:cd,cxf:cf,ctr:ct}}return{items,total:t}}
+const COVER=2.5,CXF=.3;
+const half=d=>Math.max(.1,Math.round(d*5)/10),oldTd=st=>st&&!st.tv&&st.td?{...st,td:half(st.td)}:st||{};
 const srcAt=(it,u,lt)=>u.tIn+(lt-(it.c===u?it.h||0:0))*spd(u);
 const ease=p=>.5-.5*Math.cos(Math.PI*clamp(p,0,1));
 /* ---------- a video's framing can move with the scene: kf = [{t (seconds in the source), x, y, z}], kfm = how it gets from one to the next ---------- */
@@ -1368,7 +1369,7 @@ function openTr(c){trC=c;const n=clips[clips.indexOf(c)+1];$('trW').hidden=!n;$(
 /* show the picture half way through the join */
 function trShow(){const nx=layout(clips).items[clips.indexOf(trC)+1];if(nx){curT=nx.t0+(nx.tdIn||0)/2;updTime();scrub(curT)}}
 function trSheetUI(){const c=trC,bt=([k,n])=>`<button data-v="${k}" class="${c.tr.t===k?'on':''}">${n}</button>`,E=Object.entries(TR).filter(([k])=>!['heart','star','dots'].includes(k)&&!CHIC_OLD[k]&&!k.startsWith('g_'));$('trPick').innerHTML='<h5>GROWの絵</h5>'+Object.keys(GW.TXN).map(k=>bt(['g_'+k,GW.TXN[k][0]])).join('')+'<h5>ふつう</h5>'+E.filter(([k])=>!CUTE.includes(k)&&!CHIC.includes(k)).map(bt).join('')+'<h5>おしゃれ</h5>'+E.filter(([k])=>CHIC.includes(k)).map(bt).join('')+'<h5>かわいい</h5>'+E.filter(([k])=>CUTE.includes(k)).map(bt).join('');$('trD').value=c.tr.d;$('trDO').textContent=c.tr.d.toFixed(1)+'秒';$('trD').disabled=c.tr.t==='cut'}
-$('trPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;trC.tr={t:b.dataset.v,d:b.dataset.v.startsWith('g_')?Math.max(trC.tr.d,1.6):CUTE.includes(b.dataset.v)||CHIC.includes(b.dataset.v)?Math.max(trC.tr.d,1):trC.tr.d};if(mainP)mainP.stop();trSheetUI();render();trShow()};
+$('trPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;trC.tr={t:b.dataset.v,d:b.dataset.v.startsWith('g_')?Math.max(trC.tr.d,.8):CUTE.includes(b.dataset.v)||CHIC.includes(b.dataset.v)?Math.max(trC.tr.d,.5):trC.tr.d};if(mainP)mainP.stop();trSheetUI();render();trShow()};
 $('trD').oninput=e=>{trC.tr.d=+e.target.value;$('trDO').textContent=trC.tr.d.toFixed(1)+'秒';if(mainP)mainP.stop();render();trShow()};
 $('trAll').onclick=()=>{const t={...trC.tr};clips.forEach(c=>c.tr={...t});S.td=t.d;render();toast('全部のつなぎ方を「'+TR[t.t]+'」にしました')};
 $('trTry').onclick=()=>{const lay=layout(clips),i=clips.indexOf(trC),nx=lay.items[i+1];if(!nx)return;curT=Math.max(0,nx.t0-1.5);play(curT)};
@@ -1644,7 +1645,7 @@ async function ensureAsset(k,u,step,warn){if(u.asset)return;
   u.asset=await upload(k,px,'video/mp4');release(u);URL.revokeObjectURL(u.url);u.url=URL.createObjectURL(px);u.tIn-=a;u.tOut-=a;u.vd=b-a;u.sid=null;if(u.kf)u.kf=u.kf.map(k=>({...k,t:k.t-a}))}
 const units0=()=>[...clips.flatMap(c=>units(c)),...(covU()?[covU()]:[])];
 function buildDoc(used){const lay=layout(clips);return{kind:'project',covOwn:covU()?serMedia(covU()):null,title:$('title').value.trim()||'思い出ムービー',updated:Date.now(),count:clips.length,total:lay.total,cover:clips[0].thumb||'',assets:[...used],
-  settings:{ar:S.ar,trStyle:S.trStyle,td:S.td,fxAll:S.fxAll,fxAmt:S.fxAmt==null?1:S.fxAmt,stamp:!!S.stamp,q:S.q,photo:S.photo,cut:S.cut,target:S.target,mode:S.mode==='file'?'none':S.mode,bgmVol:S.bgmVol,bgmStart:S.bgmStart||0,muteAll:!!S.muteAll,...txS()},
+  settings:{tv:2,ar:S.ar,trStyle:S.trStyle,td:S.td,fxAll:S.fxAll,fxAmt:S.fxAmt==null?1:S.fxAmt,stamp:!!S.stamp,q:S.q,photo:S.photo,cut:S.cut,target:S.target,mode:S.mode==='file'?'none':S.mode,bgmVol:S.bgmVol,bgmStart:S.bgmStart||0,muteAll:!!S.muteAll,...txS()},
   clips:clips.map(serClip)}}
 async function saveProject(){if(PJ.busy)return;if(!clips.length){toast('写真や動画を追加してから保存してください');return}
   const k=await caps();if(!k){toast(noSave,6000);return}
@@ -1664,7 +1665,7 @@ async function saveProject(){if(PJ.busy)return;if(!clips.length){toast('写真�
     toast('保存しました'+(warn.length?`（${warn.join('、')} は保存できませんでした）`:'')+(S.mode==='file'?' ・ 自分の曲は保存されません':''),5000);if(!$('pjS').hidden)listProjects()}
   catch(e){$('prog').hidden=true;const c=e&&e.code;toast(c==='quota_or_state'||c==='quota_exceeded'?'保存できる容量がいっぱいです。使わないプロジェクトを削除してください':c==='too_large'?'大きすぎるファイルがあって保存できませんでした':'保存できませんでした（'+(c||e&&e.message||'エラー')+'）',7000)}
   finally{PJ.busy=false}}
-function applySettings(st){if(st.mode==='file'&&!S.fileBuf)st={...st,mode:'none'};if(st.mode&&st.mode!=='none'&&st.mode!=='file'&&!MANIFEST.some(t=>t.k===st.mode))st={...st,mode:'chill_beats',bgmStart:0};Object.assign(S,{ar:st.ar||'9:16',trStyle:st.trStyle||'auto',td:st.td||.6,fxAll:st.fxAll||'none',fxAmt:st.fxAmt==null?1:st.fxAmt,stamp:!!st.stamp,q:st.q||1080,photo:st.photo||3,cut:st.cut==null?0:st.cut,target:st.target||0,mode:st.mode||'chill_beats',bgmStart:st.bgmStart||0,bgmVol:st.bgmVol==null?.8:st.bgmVol,muteAll:!!st.muteAll,font:st.font||'goth',tOn:!!st.tOn,tText:st.tText||'',tSub:st.tSub||'',eOn:!!st.eOn&&!!(st.eText||'').trim(),eText:st.eText||'',beat:!!st.beat,duck:!!st.duck,cOn:!!st.cOn,cBig:st.cBig||'',cSmall:st.cSmall||'',cBg:st.cBg||'emerald',cIcon:st.cIcon||'memory',my:st.my&&Array.isArray(st.my.t)?st.my:null,deco:DSET[st.deco]||(st.deco===MY&&st.my)?st.deco:'',gCov:gTh(st.gCov)?st.gCov:'',gPh:st.gPh!==false,gSub:st.gSub||'',gCz:clamp(+st.gCz||1,.4,3),gCx:st.gCx==null?.5:st.gCx,gCy:st.gCy==null?null:st.gCy,gOwn:covs.has(st.gOwn)?st.gOwn:0});if(S.trStyle==='set'&&!S.deco)S.trStyle='auto';
+function applySettings(st){if(st.mode==='file'&&!S.fileBuf)st={...st,mode:'none'};if(st.mode&&st.mode!=='none'&&st.mode!=='file'&&!MANIFEST.some(t=>t.k===st.mode))st={...st,mode:'chill_beats',bgmStart:0};Object.assign(S,{ar:st.ar||'9:16',trStyle:st.trStyle||'auto',td:st.td||.3,fxAll:st.fxAll||'none',fxAmt:st.fxAmt==null?1:st.fxAmt,stamp:!!st.stamp,q:st.q||1080,photo:st.photo||3,cut:st.cut==null?0:st.cut,target:st.target||0,mode:st.mode||'chill_beats',bgmStart:st.bgmStart||0,bgmVol:st.bgmVol==null?.8:st.bgmVol,muteAll:!!st.muteAll,font:st.font||'goth',tOn:!!st.tOn,tText:st.tText||'',tSub:st.tSub||'',eOn:!!st.eOn&&!!(st.eText||'').trim(),eText:st.eText||'',beat:!!st.beat,duck:!!st.duck,cOn:!!st.cOn,cBig:st.cBig||'',cSmall:st.cSmall||'',cBg:st.cBg||'emerald',cIcon:st.cIcon||'memory',my:st.my&&Array.isArray(st.my.t)?st.my:null,deco:DSET[st.deco]||(st.deco===MY&&st.my)?st.deco:'',gCov:gTh(st.gCov)?st.gCov:'',gPh:st.gPh!==false,gSub:st.gSub||'',gCz:clamp(+st.gCz||1,.4,3),gCx:st.gCx==null?.5:st.gCx,gCy:st.gCy==null?null:st.gCy,gOwn:covs.has(st.gOwn)?st.gOwn:0});if(S.trStyle==='set'&&!S.deco)S.trStyle='auto';
   const on=(id,v)=>[...$(id).children].forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));on('arSeg',S.ar);on('trSeg',S.trStyle);on('fxSeg',S.fxAll);on('qSeg',S.q);on('tgSeg',S.target);
   const sl=(id,v,o,t)=>{$(id).value=v;$(o).textContent=t};sl('td',S.td,'tdO',S.td.toFixed(1)+'秒');sl('pdAll',S.photo,'pdAllO',S.photo+'秒');sl('cut',S.cut,'cutO',cutT(S.cut));sl('bgmV',S.bgmVol,'bgmVO',Math.round(S.bgmVol*100)+'%');sl('fxKAll',Math.round(S.fxAmt*100),'fxKAllO',Math.round(S.fxAmt*100)+'%');
   $('tgC').value=[0,15,30,60,90,180].includes(S.target)?'':S.target;$('stampAll').checked=S.stamp;$('muteAll').checked=S.muteAll;txUI();coverUI();sizeCanvas();bgmUI()}
@@ -1682,8 +1683,8 @@ async function openProject(id){const k=await caps();if(!k){toast(noSave,6000);re
   let snap;try{snap=await pjCol(k).doc(id).get()}catch(e){toast('読み込めませんでした');return}if(!snap.exists){toast('見つかりませんでした');listProjects();return}
   await openDoc(k,snap.data(),id)}
 async function openDoc(k,d,id){$('pjS').hidden=true;if(mainP)mainP.stop();stopPrev();PJ.loading=true;
-  clips.splice(0).forEach(freeMedia);covs.clear();covLast=0;render();applySettings(d.settings||{});$('title').value=d.title||'思い出ムービー';
-  const list=d.clips||[];let n=0,miss=0;const total=list.reduce((a,c)=>a+(c.type==='split'?c.cells.length:1),0);
+  clips.splice(0).forEach(freeMedia);covs.clear();covLast=0;render();applySettings(oldTd(d.settings));$('title').value=d.title||'思い出ムービー';
+  const list=(d.clips||[]).map(c=>c.tr&&!(d.settings&&d.settings.tv)?{...c,tr:{...c.tr,d:half(c.tr.d)}}:c);let n=0,miss=0;const total=list.reduce((a,c)=>a+(c.type==='split'?c.cells.length:1),0);
   for(const sc of list){try{
       if(sc.type==='split'){const cells=[];for(const m of sc.cells){progUI(n,total,m.name);if(m.asset)cells.push(await restoreMedia(m,k));else miss++;n++}
         if(cells.length>=2){const sp={...sc,id:++uid,cells};splitThumb(sp);clips.push(sp)}else cells.forEach(x=>clips.push(x))}
@@ -1797,10 +1798,10 @@ async function tplLoad(){try{const k=await caps();if(k){const sn=await pjCol(k).
   try{tpls=JSON.parse(localStorage.getItem('mm_tpl')||'[]')}catch(e){tpls=[]}}
 async function tplStore(){try{const k=await caps();if(k){await pjCol(k).doc('templates').set({kind:'templates',list:tpls});return}}catch(e){}try{localStorage.setItem('mm_tpl',JSON.stringify(tpls))}catch(e){}}
 function tplUI(){$('vTp').textContent=tpls.length?tpls.length+'件':'';$('tpList').innerHTML=tpls.map((t,i)=>`<div><b>${esc(t.name)}</b><button class="btn sm pri" data-u="${i}">使う</button><button class="ib sm" data-d="${i}" aria-label="削除">${I.bin}</button></div>`).join('')}
-$('tpSave').onclick=async()=>{const name=$('tpN').value.trim()||('設定 '+(tpls.length+1));const st={};TPK.forEach(k=>st[k]=S[k]);if(S.mode==='file')st.mode='none';
+$('tpSave').onclick=async()=>{const name=$('tpN').value.trim()||('設定 '+(tpls.length+1));const st={tv:2};TPK.forEach(k=>st[k]=S[k]);if(S.mode==='file')st.mode='none';
   tpls=tpls.filter(t=>t.name!==name);tpls.unshift({name,s:st});tpls=tpls.slice(0,12);$('tpN').value='';tplUI();await tplStore();toast('「'+name+'」として保存しました')};
 $('tpList').onclick=async e=>{const u=e.target.closest('[data-u]'),d=e.target.closest('[data-d]');
-  if(u){const t=tpls[+u.dataset.u];if(!t)return;if(mainP)mainP.stop();const st=t.s;applySettings({...S,...st,mode:st.mode==='none'&&S.mode==='file'?'file':st.mode});
+  if(u){const t=tpls[+u.dataset.u];if(!t)return;if(mainP)mainP.stop();const st=oldTd(t.s);applySettings({...S,...st,mode:st.mode==='none'&&S.mode==='file'?'file':st.mode});
     clips.forEach(c=>{c.tr=newTr();c.fx=S.fxAll;c.fxAmt=S.fxAmt;c.fxm=[];c.stamp=!!S.stamp;if(c.type==='image')c.dur=S.photo;units(c).forEach(x=>{if(x.type==='video')x.mute=!!S.muteAll})});decoAll();
     if(S.target)fitTarget();render();still(curT);toast('「'+t.name+'」の設定にしました')}
   else if(d){const t=tpls[+d.dataset.d];if(!t)return;tpls.splice(+d.dataset.d,1);tplUI();await tplStore();toast('「'+t.name+'」を削除しました')}};
