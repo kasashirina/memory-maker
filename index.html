@@ -417,6 +417,7 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
   .edin .sheet.ed{height:auto;border:0;border-radius:0;padding:0 14px calc(24px + env(safe-area-inset-bottom))}.edin .sheet header{margin:0 -14px 14px;border-radius:0;padding:8px 14px}
   .edon.sheeting .stw{width:min(calc(31vh*var(--arn)),calc(100% - 20px))}.edon .set{display:none!important}
   .edin .tabs button{font-size:11.5px;padding:0 1px;white-space:nowrap}}
+.card.now .no,.flow i.now b{background:var(--accent)}.card.now .no{box-shadow:0 0 0 3px #fff}
 </style>
 </head>
 <body class="none">
@@ -2036,7 +2037,15 @@ const h0=restoreSnap;restoreSnap=function(n){const id=ed.c&&ed.c.id,tab=id&&$('e
 /* choosing something else puts the clip away */
 $('setNav').addEventListener('click',()=>closeEd(),true);for(const i of['autoMk','exT','pjNew','pickB','selB','fxB'])$(i).addEventListener('click',()=>closeEd(),true);
 document.querySelector('#dock').addEventListener('click',()=>closeEd(),true);matchMedia('(min-width:901px)').addEventListener('change',()=>closeEd())}
-setPane('deco');coverUI();
+/* ---------- the clip now playing: its number is coloured on the card and on the strip ---------- */
+{let last=-2,el=null;const u0=updTime;updTime=function(){u0();const L=layout(clips).items;let k=-1;for(let i=0;i<L.length;i++)if(curT>=L[i].t0-.001)k=i;
+  const c=$('grid').querySelector(`.card[data-i="${k}"]`);if(k===last&&c===el)return;const moved=k!==last;last=k;el=c;
+  $('grid').querySelectorAll('.card.now').forEach(x=>x.classList.remove('now'));if(c)c.classList.add('now');mark(k);
+  /* while playing, keep that card in view in the side panel */
+  const sc=clipSc();if(moved&&mainP&&c&&sc){const a=c.getBoundingClientRect(),b=sc.getBoundingClientRect();if(a.top<b.top+4||a.bottom>b.bottom-4)sc.scrollBy({top:a.top-b.top-50,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}};
+const mark=k=>$('tl').querySelectorAll('i:not(.cv)').forEach((x,i)=>x.classList.toggle('now',i===k));
+const t0=tlUI;tlUI=function(){t0();mark(last)}}
+setPane('deco');coverUI();updTime();
 
 /* app icon for the desktop app, and an install button where the Claude desktop app offers it */
 (async()=>{try{const d=await claude.use('desktop');if(!d)return;
