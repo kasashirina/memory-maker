@@ -425,6 +425,7 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
 .ptL button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px 0 7px;border:2px solid var(--line);border-radius:99px;background:var(--lv);font-size:12.5px;font-variant-numeric:tabular-nums}.ptL b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--white);border:2px solid var(--line);font-size:11px;font-weight:600}.ptL .on{background:var(--accent)}.ptL .add{background:var(--mint);font-weight:600;padding:0 13px 0 9px}.ptL svg.i{width:16px;height:16px}
 .kfL span{display:inline-flex;border:2px solid var(--line);border-radius:99px;background:var(--white);overflow:hidden}.kfL span.on{background:var(--lemon)}.kfL button{border:0;background:none;min-height:34px;padding:0 6px 0 13px;font-size:12.5px;font-variant-numeric:tabular-nums}.kfL button+button{padding:0 10px 0 4px}.kfL svg.i{width:13px;height:13px}
 .trim{isolation:isolate}
+.nsheet{position:absolute;z-index:6;pointer-events:none}body.full .nsheet{z-index:101}
 </style>
 </head>
 <body class="none">
@@ -819,6 +820,7 @@ function halation(x,W,H,a){const w=Math.max(8,W>>3),h=Math.max(8,H>>3);if(hal.wi
 const fxL=c=>!c.fx||c.fx==='none'?[]:[[c.fx,c.fxAmt==null?1:c.fxAmt],...(c.fxm||[])];
 function setFxL(c,l){if(!l.length){c.fx='none';c.fxm=[];return}c.fx=l[0][0];c.fxAmt=l[0][1];c.fxm=l.slice(1).map(q=>[...q])}
 function fxDraw(x,W,H,c,p){for(const[k,a]of fxL(c))applyFx(x,W,H,k,c.id,p,a)}
+
 const fxCssC=c=>fxL(c).map(([k,a])=>fxCss(k,a)).join(' ')||'none';
 let fxAdd=false;
 function pickFilter(L,k){L.forEach(c=>{const l=fxL(c);if(k==='none')setFxL(c,[]);else if(fxAdd){if(l.length<3&&!l.some(q=>q[0]===k))setFxL(c,[...l,[k,l.length?.5:1]])}else setFxL(c,[[k,l.length?l[0][1]:1]])});fxAdd=false}
@@ -829,6 +831,23 @@ function fxRows(el,getL,redraw){const draw=()=>{const L=getL(),m=new Map();L.for
   el.onchange=()=>redraw(true);
   el.onclick=e=>{const x=e.target.closest('[data-x]');if(x){getL().forEach(c=>setFxL(c,fxL(c).filter(q=>q[0]!==x.dataset.x)));redraw(true);draw()}else if(e.target.closest('[data-add]')){fxAdd=!fxAdd;draw()}};
   return draw}
+/* ---------- phones: smooth playback. The phone's own player shows the video; its colours are set with CSS that was fitted to the real filters
+   [sepia, hue, saturate, contrast, brightness, tint r g b, tint strength], and everything else (tint, grain, frames, stamps, words) is drawn on a clear sheet above it */
+const NF={"warmfilm":[0.0,0.609,0.895,1.331,0.891,1.0,0.836,0.7,0.2],"gold":[0.0,1.667,1.009,1.262,1.024,0.839,0.679,0.286,0.233],"green":[0.0,0.219,0.903,1.284,0.89,0.826,1.0,0.921,0.175],"night":[0.156,-1.874,1.161,1.157,1.0,0.426,0.421,1.0,0.171],"disposable":[0.0,1.021,0.989,1.294,1.077,0.776,0.553,0.418,0.225],"instant":[0.0,0.111,0.727,1.455,0.825,0.911,0.922,1.0,0.29],"expired":[0.0,-1.131,0.787,1.452,0.844,1.0,0.714,0.804,0.243],"bw":[0.099,-3.734,0.029,1.378,0.907,0.862,0.873,0.886,0.093],"sepia":[0.0,-4.253,0.018,1.299,0.953,1.0,0.503,0.0,0.222],"toy":[0.001,0.7,0.991,1.099,1.041,0.777,1.0,0.406,0.042],"soft":[0.0,0.3,0.997,0.936,1.053,1.0,0.95,0.968,0.258],"vivid":[0.014,0.269,0.998,1.183,0.978,0.859,0.878,1.0,0.032]};
+const COARSE=matchMedia('(pointer:coarse)').matches;
+const natCss=c=>fxL(c).map(([k,a])=>{const q=NF[k];if(!q)return'';const m=(v,i)=>(i+(v-i)*a).toFixed(3);return`sepia(${m(q[0],0)}) hue-rotate(${m(q[1],0)}deg) saturate(${m(q[2],1)}) contrast(${m(q[3],1)}) brightness(${m(q[4],1)})`}).join(' ')||'none';
+const NV={cv:null,k:'',at:0};
+const FXTRA={warmfilm:[.13,.25],gold:[.15,.3],green:[.13,.22],night:[.18,.35],disposable:[.2,.5,.28,1],instant:[.08,.28],expired:[.26,.42,.45,7],bw:[.24,.38],sepia:[.14,.3],toy:[.1,.7,.22,3],soft:[0,.12],vivid:[0,0]};
+let softN=null;function softNoise(x){if(!softN){softN=document.createElement('canvas');softN.width=softN.height=256;const g=softN.getContext('2d'),d=g.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=(Math.random()+Math.random()+Math.random())/1.5-1;d.data[i]=d.data[i+1]=d.data[i+2]=v>0?255:0;d.data[i+3]=Math.min(255,Math.abs(v)*150)}g.putImageData(d,0,0)}return x.createPattern(softN,'repeat')}
+function natSheet(c,t,L,r){let v=NV.cv;const W=cv.width,H=cv.height,fx=fxL(c),mov=(c.stk&&c.stk.length)||c.cap;
+  if(!fx.length&&!mov&&!c.fr&&!c.stamp){if(v)v.hidden=true;return}
+  if(!v){v=NV.cv=document.createElement('canvas');v.className='nsheet';$('vbox').appendChild(v)}v.hidden=false;
+  const full=document.body.classList.contains('full'),st=`left:${(r.left+scrollX).toFixed(1)}px;top:${(r.top+scrollY).toFixed(1)}px;width:${r.width.toFixed(1)}px;height:${r.height.toFixed(1)}px;border-radius:${full?0:18}px`;if(v.dataset.s!==st){v.dataset.s=st;v.style.cssText=st}
+  const k=[c.id,W,H,JSON.stringify(fx),c.fr,c.stamp,fontV].join(),now=performance.now();if(k===NV.k&&(!mov||now-NV.at<62))return;NV.k=k;NV.at=now;
+  if(v.width!==W||v.height!==H){v.width=W;v.height=H}const x=v.getContext('2d');x.clearRect(0,0,W,H);
+  for(const[f,a]of fx){const q=NF[f],e=FXTRA[f];if(!q)continue;FK=a;x.save();x.globalAlpha=q[8]*a;x.fillStyle=`rgb(${q.slice(5,8).map(z=>Math.round(z*255))})`;x.fillRect(0,0,W,H);
+    if(e[2])leak(x,W,H,(c.id||1)*e[3],e[2]*.8,.5);if(e[0]){const z=Math.max(1,Math.min(W,H)/700);x.globalCompositeOperation='source-over';x.globalAlpha=e[0]*a*.55;x.fillStyle=softNoise(x);x.setTransform(z,0,0,z,0,0);x.fillRect(0,0,W/z,H/z);x.setTransform(1,0,0,1,0,0)}if(e[1])vign(x,W,H,e[1]);x.restore()}
+  if(c.stamp)stamp(x,W,H,c.date);drawDeco(x,W,H,c,t);if(c.cap)capOf(x,W,H,c,t/L)}
 function applyFx(x,W,H,fx,seed,p,k){if(!fx||fx==='none'||!FX[fx])return;FK=k==null?1:k;if(FK<=0)return;x.save();
   switch(fx){
   case'warmfilm':lf(x,W,H,'saturation','#808080',.12);lf(x,W,H,'lighten','#2e2620',1);lf(x,W,H,'darken','#f7ead8',1);lf(x,W,H,'soft-light','#ffb07a',.28);grainFx(x,W,H,.13);vign(x,W,H,.25);break;
@@ -1002,14 +1021,14 @@ class Player{
   clock(){return ac.currentTime-this.base}
   /* on its own (no transition, text or stamp on screen) a video is shown by the phone's own player laid exactly over the canvas: smooth like the Photos app */
   natFor(t){let it=null;for(const x of this.lay.items)if(t>=x.t0&&t<x.t0+x.L){if(it)return null;it=x}if(!it)return null;const c=it.c,lt=t-it.t0,T=this.lay.total;
-    if(c.type!=='video'||fxL(c).length||c.kf||c.cap||c.stamp||c.fr||(c.stk&&c.stk.length)||lt<(it.tdIn||0)+.03||it.L-lt<(it.tdOut||0)+.03)return null;
+    if(c.type!=='video'||(!COARSE&&(fxL(c).length||c.kf||c.cap||c.stamp||c.fr||(c.stk&&c.stk.length)))||lt<(it.tdIn||0)+.03||it.L-lt<(it.tdOut||0)+.03)return null;
     if(S.tOn&&t<this.lay.items[0].t0+Math.min(3.4,Math.max(1.8,this.lay.items[0].L))+.05)return null;if(this.lay.cover&&t<this.lay.cover+.05)return null;if(endOn()&&t>T-3.1)return null;if(this.o.fade&&T-t<.7)return null;
-    const v=c.v;if(!c.el||v.paused||v.readyState<2||c.fresh===false||!c.w||!v.videoWidth)return null;return c}
-  setNat(c){if(this.nat&&this.nat!==c){const v=this.nat.v;v.classList.remove('nat');v.removeAttribute('style');this.nat=null}if(!c)return;
-    const v=c.v,r=cv.getBoundingClientRect(),W=cv.width,H=cv.height,kx=r.width/W,ky=r.height/H,f=c.start||{x:.5,y:.5,z:1},s=Math.max(W/c.w,H/c.h)*f.z,
+    const v=c.v;if(!c.el||v.paused||v.readyState<2||c.fresh===false||!c.w||!v.videoWidth)return null;this.nq=[lt,it.L,srcAt(it,c,lt)];return c}
+  setNat(c){if(this.nat&&this.nat!==c){const v=this.nat.v;v.classList.remove('nat');v.removeAttribute('style');this.nat=null}if(!c){if(NV.cv&&!NV.cv.hidden){NV.cv.hidden=true;NV.k=''}return}
+    const v=c.v,r=cv.getBoundingClientRect(),W=cv.width,H=cv.height,kx=r.width/W,ky=r.height/H,f=c.kf?kfAt(c,this.nq[2]):c.start||{x:.5,y:.5,z:1},s=Math.max(W/c.w,H/c.h)*f.z,
       ew=c.w*s*kx,eh=c.h*s*ky,L=r.left+scrollX,T=r.top+scrollY,ex=L+(W/2-f.x*c.w*s)*kx,ey=T+(H/2-f.y*c.h*s)*ky,
       ins=[T-ey,ex+ew-(L+r.width),ey+eh-(T+r.height),L-ex].map(q=>Math.max(0,q).toFixed(1)+'px').join(' ');
-    v.style.cssText=`left:${ex.toFixed(1)}px;top:${ey.toFixed(1)}px;width:${ew.toFixed(1)}px;height:${eh.toFixed(1)}px;clip-path:inset(${ins} round ${document.body.classList.contains('full')?0:18}px);-webkit-clip-path:inset(${ins} round ${document.body.classList.contains('full')?0:18}px);filter:${fxCssC(c)}`;
+    v.style.cssText=`left:${ex.toFixed(1)}px;top:${ey.toFixed(1)}px;width:${ew.toFixed(1)}px;height:${eh.toFixed(1)}px;clip-path:inset(${ins} round ${document.body.classList.contains('full')?0:18}px);-webkit-clip-path:inset(${ins} round ${document.body.classList.contains('full')?0:18}px);filter:${natCss(c)}`;if(COARSE)natSheet(c,this.nq[0],this.nq[1],r);
     if(!v.classList.contains('nat'))v.classList.add('nat');this.nat=c}
   vidOn(c){const v=c.v;return c.el&&!v.paused&&v.readyState>=2&&v.currentTime>(c.st0==null?c.tIn:c.st0)+.04}
   lateVid(t){for(const it of this.lay.items){const lt=t-it.t0;if(lt<0||lt>=.6)continue;for(const u of units(it.c)){if(u.type!=='video'||u.hd)continue;const v=u.v,w=Math.max(0,srcAt(it,u,lt));
