@@ -426,6 +426,24 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
 .kfL span{display:inline-flex;border:2px solid var(--line);border-radius:99px;background:var(--white);overflow:hidden}.kfL span.on{background:var(--lemon)}.kfL button{border:0;background:none;min-height:34px;padding:0 6px 0 13px;font-size:12.5px;font-variant-numeric:tabular-nums}.kfL button+button{padding:0 10px 0 4px}.kfL svg.i{width:13px;height:13px}
 .trim{isolation:isolate}
 .nsheet{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+/* おまかせ panel, the star and what was left out */
+.aup{border:2px solid var(--line);border-radius:18px;background:var(--lemon);padding:12px 16px 16px;margin:0 0 20px}
+.aut{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.aut b,#auT{font-weight:600;font-size:14.5px}.aup.run #auX{visibility:hidden}
+.aup .seg h5{margin:12px 0 0}.aup .seg button{background:var(--white)}.aup .seg button.on{background:var(--accent)}
+.aup .note{color:var(--ink)}#auGo{width:100%;margin-top:10px}
+.aub{height:14px;border:2px solid var(--line);border-radius:99px;background:var(--white);overflow:hidden;margin:10px 0 0}.aub i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#auS{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:20px}#auStop{margin-top:10px}
+.aur{margin:12px 0 0;font-size:13px;line-height:1.7;font-weight:400}
+.st{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--white);display:grid;place-items:center;padding:0}
+.st::after{content:"";position:absolute;inset:-7px}.st svg.i{width:17px;height:17px}.st.on{background:var(--lemon-b)}.st.on svg.i{fill:var(--white)}
+.rsb .st{width:28px;height:28px;right:6px;top:6px}.rsb .st svg.i{width:15px;height:15px}
+.spp{margin-top:26px;border-top:2px dashed var(--shadow);padding-top:16px}
+.spt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.spt h3{margin:0;font-size:14.5px;font-weight:600}.spt small{font-weight:400;margin-right:auto}
+.spg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.spg button{display:block;border:2px solid var(--line);border-radius:12px;background:var(--white);padding:0 0 7px;overflow:hidden;text-align:center;color:inherit;font:inherit;cursor:pointer}
+.spg img{display:block;width:100%;aspect-ratio:1;object-fit:cover;opacity:.72}.spg span{display:block;font-size:11.5px;line-height:1.35;padding:6px 4px 2px}.spg b{font-size:12.5px;font-weight:600;color:var(--red)}
+.autorun #grid,.autorun #spP,.autorun .dock,.autorun .pcbar{pointer-events:none}.autorun #grid,.autorun #spP,.autorun .dock>*,.autorun .pcbar>*{opacity:.5}
+#auBk{margin-top:10px}
 </style>
 </head>
 <body class="none">
@@ -558,7 +576,17 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
 
   <section id="clipsP"><div class="sh"><div class="hd"><h2>CLIPS</h2><span class="jp"><span class="pcT">ドラッグで並べ替え。この順に流れます</span><span class="spT">長押しで並べ替え</span></span></div><div class="acts">
     <button class="btn sm" id="autoMk"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>おまかせ</button><button class="btn sm" id="pickB"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18"/></svg>分割</button><button class="btn sm icn" id="selB" aria-label="複数選択" title="複数選択"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="13" height="13" rx="3"/><path d="M6.5 9.5l2.3 2.3 4-4.3"/><path d="M20 8v9a3 3 0 0 1-3 3H8"/></svg><span class="lb">複数選択</span></button><button class="btn sm icn" id="fxB" aria-label="フィルターをまとめて変える" title="フィルターをまとめて変える"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="10" r="6"/><circle cx="15" cy="14" r="6"/></svg><span class="lb">フィルター</span></button><button class="btn sm" id="sortB"><svg class="i" viewBox="0 0 24 24"><path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/></svg>撮影日順</button></div></div>
-  <div class="grid" id="grid"></div></section>
+  <div class="aup" id="auP" role="group" aria-label="おまかせ" hidden>
+    <div class="aut"><b>おまかせ</b><button class="ib sm" id="auX" aria-label="とじる"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="auSet"><div class="seg" id="auM"><button data-v="mild">ひかえめ</button><button data-v="tight">しっかり</button><button data-v="all">全部使う</button></div>
+      <p class="note" id="auN"></p>
+      <div class="seg" id="auL" hidden><h5>仕上がりの長さ</h5><button data-v="15">15秒</button><button data-v="30">30秒</button><button data-v="60">1分</button><button data-v="90">1分半</button><button data-v="180">3分</button></div>
+      <label class="chk" id="auDw"><input type="checkbox" id="auD" checked> かざり・フィルター・曲もおまかせ</label>
+      <button class="btn pri" id="auGo">この内容で作る</button></div>
+    <div id="auRun" hidden aria-live="polite"><b id="auT"></b><div class="aub"><i id="auB"></i></div><p class="note" id="auS"></p><button class="btn sm" id="auStop">やめる</button></div>
+    <p class="aur" id="auR" role="status" hidden></p><button class="btn sm" id="auBk" hidden>条件を変えて作る</button></div>
+  <div class="grid" id="grid"></div>
+  <div class="spp" id="spP" hidden><div class="spt"><h3>使わなかったもの</h3><small id="spN"></small><button class="btn sm" id="spA">全部もどす</button><button class="btn sm" id="spD">全部消す</button></div><div class="spg" id="spG"></div></div></section>
 </main>
 <div class="rsb" id="rsb"><div class="rsz" id="rsz" role="separator" aria-orientation="vertical" aria-label="右側の幅" tabindex="0" title="ドラッグで幅を変えられます"></div><div class="psz" id="psz" role="separator" aria-orientation="horizontal" aria-label="プレビューの大きさ" tabindex="0" title="ドラッグでプレビューの大きさを変えられます"></div></div>
 </div>
@@ -692,7 +720,7 @@ const fmtP=s=>fmt(s)+'.'+Math.floor((s%1)*10);
 const fmtD=s=>s<60?(Math.round(s*10)/10)+'秒':fmt(s);
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const sv=p=>`<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
-const I={pls:sv('<path d="M12 5v14M5 12h14"/>'),ok:sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),pen:sv('<path d="M4 20h4l11-11-4-4L4 16zM13 7l4 4"/>'),bin:sv('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>'),play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>',pause:'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+const I={star:sv('<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z"/>'),pls:sv('<path d="M12 5v14M5 12h14"/>'),ok:sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),pen:sv('<path d="M4 20h4l11-11-4-4L4 16zM13 7l4 4"/>'),bin:sv('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>'),play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>',pause:'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
 x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),l:sv('<path d="M15 6l-6 6 6 6"/>'),r:sv('<path d="M9 6l6 6-6 6"/>'),plus:sv('<path d="M12 5v14M5 12h14"/>'),
 film:sv('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14"/>'),photo:sv('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/>'),
 grid:sv('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18"/>')};
@@ -1238,7 +1266,7 @@ function setLen(c,L){if(c.type!=='video'){c.dur=clamp(L,.8,30);return}const want
 function fitTarget(){if(!S.target||!clips.length)return;
   for(const pass of['still','all'])for(let k=0;k<8;k++){const tot=layout(clips).total,r=S.target/tot;if(Math.abs(tot-S.target)<.05)return;const xs=clips.filter(c=>pass==='all'||c.type!=='video');if(!xs.length)break;xs.forEach(c=>setLen(c,len(c)*r))}}
 function fitUI(){const tot=layout(clips).total;$('fitR').hidden=!S.target;if(S.target)$('fitT').textContent=`目標 ${fmt(S.target)} ／ いま ${fmt(tot)}`+(Math.abs(tot-S.target)>.5?' （ずれています）':' ✓')}
-function setTarget(v){S.target=v;[...$('tgSeg').children].forEach(b=>b.classList.toggle('on',+b.dataset.v===v));if(![0,15,30,60,90,180].includes(v))$('tgC').value=v;else $('tgC').value='';if(mainP)mainP.stop();fitTarget();render();still(curT);if(v)toast('長さを '+fmt(v)+' に合わせました')}
+function setTarget(v){S.target=v;S.auTg=0;[...$('tgSeg').children].forEach(b=>b.classList.toggle('on',+b.dataset.v===v));if(![0,15,30,60,90,180].includes(v))$('tgC').value=v;else $('tgC').value='';if(mainP)mainP.stop();fitTarget();render();still(curT);if(v)toast('長さを '+fmt(v)+' に合わせました')}
 $('tgSeg').onclick=e=>{const b=e.target.closest('button');if(b)setTarget(+b.dataset.v)};
 $('tgC').onchange=e=>{const v=Math.round(+e.target.value);if(v>=5)setTarget(Math.min(900,v))};
 $('refit').onclick=()=>{fitTarget();render();still(curT)};
@@ -1250,7 +1278,7 @@ let picking=false,pickFx=false;const picked=[];
 function render(){decoFill();DR=dateRange();const lay=layout(clips);setTimeout(tlUI,0);let np=0,nv=0;clips.forEach(c=>units(c).forEach(u=>u.type==='video'?nv++:np++));
   $('grid').classList.toggle('picking',picking);
   $('grid').innerHTML=clips.map((c,i)=>{const sp=c.type==='split',vid=c.type==='video',pk=picked.includes(c.id),no=picking&&!pickFx&&(sp||(!pk&&picked.length>=3));
-  return`<article class="card c${c.id%6} ${vid?'vid':''} ${sp?'sp':''} ${pk?'picked':''} ${no?'nopick':''}" data-i="${i}" ><div class="th" data-a="edit"><img src="${c.thumb}" alt="" draggable="false" style="filter:${fxCssC(c)}"><span class="no">${i+1}</span>${picking?`<span class="ck">${pk?(pickFx?I.ok:picked.indexOf(c.id)+1):''}</span>`:`<button class="pl" data-a="play" aria-label="ここから再生">${I.play}</button>`}<span class="badge">${sp?I.grid+c.cells.length+'枚 ':vid?I.film:I.photo}${fmtD(len(c))}</span></div>
+  return`<article class="card c${c.id%6} ${vid?'vid':''} ${sp?'sp':''} ${pk?'picked':''} ${no?'nopick':''}" data-i="${i}" ><div class="th" data-a="edit"><img src="${c.thumb}" alt="" draggable="false" style="filter:${fxCssC(c)}"><span class="no">${i+1}</span>${picking?`<span class="ck">${pk?(pickFx?I.ok:picked.indexOf(c.id)+1):''}</span>`:`<button class="pl" data-a="play" aria-label="ここから再生">${I.play}</button>`}${picking?'':`<button class="st ${c.must?'on':''}" data-a="must" aria-pressed="${!!c.must}" aria-label="おまかせで必ず使う" title="おまかせで必ず使う">${I.star}</button>`}<span class="badge">${sp?I.grid+c.cells.length+'枚 ':vid?I.film:I.photo}${fmtD(len(c))}</span></div>
   <div class="meta" data-a="edit"><b>${esc(c.name)}</b><small>${sp?LAY[c.layout]:vid?(c.mute?'音なし · ':'')+fmtP(c.tIn)+'〜'+fmtP(c.tOut)+(c.vd>c.tOut-c.tIn+.5?'（元 '+fmt(c.vd)+'）':''):mLabel(c)}${fxL(c).length?' · '+fxL(c).map(q=>FX[q[0]]).join('＋'):''}${c.fr||(c.stk&&c.stk.length)?' · かざり':''}</small></div>
   ${picking?'':`<div class="mv"><button data-a="l" aria-label="前へ動かす" ${i?'':'disabled'}>${I.l}</button><button data-a="r" aria-label="後ろへ動かす" ${i<clips.length-1?'':'disabled'}>${I.r}</button><button class="ed" data-a="edit" aria-label="編集" title="編集">${I.pen}</button><button data-a="del" aria-label="削除">${I.bin}</button></div>`}</article>`}).join('')
   +(picking?'':`<button class="card add" data-a="add">${I.plus}追加する</button>`);
@@ -1265,6 +1293,7 @@ $('grid').onclick=e=>{const card=e.target.closest('.card');if(!card)return;
   if(picking){if(!card.dataset.i)return;const c=clips[+card.dataset.i];if(pickFx)return pickOne(c);if(c.type==='split')return;const k=picked.indexOf(c.id);if(k>=0)picked.splice(k,1);else if(picked.length<3)picked.push(c.id);else toast('えらべるのは3つまでです');markPicked();return}
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a==='add')return pick();
   const i=+card.dataset.i,c=clips[i];if(mainP)mainP.stop();
+  if(a==='must'){c.must=!c.must;b.classList.toggle('on',c.must);b.setAttribute('aria-pressed',c.must);markDirty();toast(c.must?'おまかせで必ず使います':'必ず使う印をはずしました',2200);return}
   if(a==='del'){clips.splice(i,1);units(c).forEach(u=>{if(u.type==='video')release(u)});if(S.target)fitTarget();render();still(curT);toast('削除しました。元に戻すボタンで戻せます')}
   else if(a==='l'&&i>0){clips.splice(i-1,0,clips.splice(i,1)[0]);render();still(curT)}
   else if(a==='r'&&i<clips.length-1){clips.splice(i+1,0,clips.splice(i,1)[0]);render();still(curT)}
@@ -1643,10 +1672,11 @@ async function ensureAsset(k,u,step,warn){if(u.asset)return;
   const px=await encodeSegment(u,a,b,p=>step(`長い動画を保存用に軽くしています… ${Math.round(p*100)}%`));
   if(!px||px.size>20*1048576){warn.push(u.name);return}
   u.asset=await upload(k,px,'video/mp4');release(u);URL.revokeObjectURL(u.url);u.url=URL.createObjectURL(px);u.tIn-=a;u.tOut-=a;u.vd=b-a;u.sid=null;if(u.kf)u.kf=u.kf.map(k=>({...k,t:k.t-a}))}
-const units0=()=>[...clips.flatMap(c=>units(c)),...(covU()?[covU()]:[])];
+const units0=()=>[...clips.flatMap(c=>units(c)),...spare.flatMap(c=>units(c)),...(covU()?[covU()]:[])];
 function buildDoc(used){const lay=layout(clips);return{kind:'project',covOwn:covU()?serMedia(covU()):null,title:$('title').value.trim()||'思い出ムービー',updated:Date.now(),count:clips.length,total:lay.total,cover:clips[0].thumb||'',assets:[...used],
-  settings:{tv:2,ar:S.ar,trStyle:S.trStyle,td:S.td,fxAll:S.fxAll,fxAmt:S.fxAmt==null?1:S.fxAmt,stamp:!!S.stamp,q:S.q,photo:S.photo,cut:S.cut,target:S.target,mode:S.mode==='file'?'none':S.mode,bgmVol:S.bgmVol,bgmStart:S.bgmStart||0,muteAll:!!S.muteAll,...txS()},
-  clips:clips.map(serClip)}}
+  settings:{auTg:S.auTg||0,tv:2,ar:S.ar,trStyle:S.trStyle,td:S.td,fxAll:S.fxAll,fxAmt:S.fxAmt==null?1:S.fxAmt,stamp:!!S.stamp,q:S.q,photo:S.photo,cut:S.cut,target:S.target,mode:S.mode==='file'?'none':S.mode,bgmVol:S.bgmVol,bgmStart:S.bgmStart||0,muteAll:!!S.muteAll,...txS()},
+  clips:clips.map(serP),spare:spare.map(serP)}}
+const serP=c=>({...serClip(c),must:!!c.must,why:c.why||'',auT:c.auT||null,auP:!!c.auP});
 async function saveProject(){if(PJ.busy)return;if(!clips.length){toast('写真や動画を追加してから保存してください');return}
   const k=await caps();if(!k){toast(noSave,6000);return}
   if(PJ.src&&PJ.src!==(k.local?'local':'cloud')){units0().forEach(u=>{u.asset=null;u.parts=null});PJ.assets=new Set()}PJ.src=k.local?'local':'cloud';
@@ -1665,7 +1695,7 @@ async function saveProject(){if(PJ.busy)return;if(!clips.length){toast('写真�
     toast('保存しました'+(warn.length?`（${warn.join('、')} は保存できませんでした）`:'')+(S.mode==='file'?' ・ 自分の曲は保存されません':''),5000);if(!$('pjS').hidden)listProjects()}
   catch(e){$('prog').hidden=true;const c=e&&e.code;toast(c==='quota_or_state'||c==='quota_exceeded'?'保存できる容量がいっぱいです。使わないプロジェクトを削除してください':c==='too_large'?'大きすぎるファイルがあって保存できませんでした':'保存できませんでした（'+(c||e&&e.message||'エラー')+'）',7000)}
   finally{PJ.busy=false}}
-function applySettings(st){if(st.mode==='file'&&!S.fileBuf)st={...st,mode:'none'};if(st.mode&&st.mode!=='none'&&st.mode!=='file'&&!MANIFEST.some(t=>t.k===st.mode))st={...st,mode:'chill_beats',bgmStart:0};Object.assign(S,{ar:st.ar||'9:16',trStyle:st.trStyle||'auto',td:st.td||.3,fxAll:st.fxAll||'none',fxAmt:st.fxAmt==null?1:st.fxAmt,stamp:!!st.stamp,q:st.q||1080,photo:st.photo||3,cut:st.cut==null?0:st.cut,target:st.target||0,mode:st.mode||'chill_beats',bgmStart:st.bgmStart||0,bgmVol:st.bgmVol==null?.8:st.bgmVol,muteAll:!!st.muteAll,font:st.font||'goth',tOn:!!st.tOn,tText:st.tText||'',tSub:st.tSub||'',eOn:!!st.eOn&&!!(st.eText||'').trim(),eText:st.eText||'',beat:!!st.beat,duck:!!st.duck,cOn:!!st.cOn,cBig:st.cBig||'',cSmall:st.cSmall||'',cBg:st.cBg||'emerald',cIcon:st.cIcon||'memory',my:st.my&&Array.isArray(st.my.t)?st.my:null,deco:DSET[st.deco]||(st.deco===MY&&st.my)?st.deco:'',gCov:gTh(st.gCov)?st.gCov:'',gPh:st.gPh!==false,gSub:st.gSub||'',gCz:clamp(+st.gCz||1,.4,3),gCx:st.gCx==null?.5:st.gCx,gCy:st.gCy==null?null:st.gCy,gOwn:covs.has(st.gOwn)?st.gOwn:0});if(S.trStyle==='set'&&!S.deco)S.trStyle='auto';
+function applySettings(st){if(st.mode==='file'&&!S.fileBuf)st={...st,mode:'none'};if(st.mode&&st.mode!=='none'&&st.mode!=='file'&&!MANIFEST.some(t=>t.k===st.mode))st={...st,mode:'chill_beats',bgmStart:0};Object.assign(S,{auTg:st.auTg||0,ar:st.ar||'9:16',trStyle:st.trStyle||'auto',td:st.td||.3,fxAll:st.fxAll||'none',fxAmt:st.fxAmt==null?1:st.fxAmt,stamp:!!st.stamp,q:st.q||1080,photo:st.photo||3,cut:st.cut==null?0:st.cut,target:st.target||0,mode:st.mode||'chill_beats',bgmStart:st.bgmStart||0,bgmVol:st.bgmVol==null?.8:st.bgmVol,muteAll:!!st.muteAll,font:st.font||'goth',tOn:!!st.tOn,tText:st.tText||'',tSub:st.tSub||'',eOn:!!st.eOn&&!!(st.eText||'').trim(),eText:st.eText||'',beat:!!st.beat,duck:!!st.duck,cOn:!!st.cOn,cBig:st.cBig||'',cSmall:st.cSmall||'',cBg:st.cBg||'emerald',cIcon:st.cIcon||'memory',my:st.my&&Array.isArray(st.my.t)?st.my:null,deco:DSET[st.deco]||(st.deco===MY&&st.my)?st.deco:'',gCov:gTh(st.gCov)?st.gCov:'',gPh:st.gPh!==false,gSub:st.gSub||'',gCz:clamp(+st.gCz||1,.4,3),gCx:st.gCx==null?.5:st.gCx,gCy:st.gCy==null?null:st.gCy,gOwn:covs.has(st.gOwn)?st.gOwn:0});if(S.trStyle==='set'&&!S.deco)S.trStyle='auto';
   const on=(id,v)=>[...$(id).children].forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));on('arSeg',S.ar);on('trSeg',S.trStyle);on('fxSeg',S.fxAll);on('qSeg',S.q);on('tgSeg',S.target);
   const sl=(id,v,o,t)=>{$(id).value=v;$(o).textContent=t};sl('td',S.td,'tdO',S.td.toFixed(1)+'秒');sl('pdAll',S.photo,'pdAllO',S.photo+'秒');sl('cut',S.cut,'cutO',cutT(S.cut));sl('bgmV',S.bgmVol,'bgmVO',Math.round(S.bgmVol*100)+'%');sl('fxKAll',Math.round(S.fxAmt*100),'fxKAllO',Math.round(S.fxAmt*100)+'%');
   $('tgC').value=[0,15,30,60,90,180].includes(S.target)?'':S.target;$('stampAll').checked=S.stamp;$('muteAll').checked=S.muteAll;txUI();coverUI();sizeCanvas();bgmUI()}
@@ -1683,12 +1713,12 @@ async function openProject(id){const k=await caps();if(!k){toast(noSave,6000);re
   let snap;try{snap=await pjCol(k).doc(id).get()}catch(e){toast('読み込めませんでした');return}if(!snap.exists){toast('見つかりませんでした');listProjects();return}
   await openDoc(k,snap.data(),id)}
 async function openDoc(k,d,id){$('pjS').hidden=true;if(mainP)mainP.stop();stopPrev();PJ.loading=true;
-  clips.splice(0).forEach(freeMedia);covs.clear();covLast=0;render();applySettings(oldTd(d.settings));$('title').value=d.title||'思い出ムービー';
-  const list=(d.clips||[]).map(c=>c.tr&&!(d.settings&&d.settings.tv)?{...c,tr:{...c.tr,d:half(c.tr.d)}}:c);let n=0,miss=0;const total=list.reduce((a,c)=>a+(c.type==='split'?c.cells.length:1),0);
-  for(const sc of list){try{
+  clips.splice(0).forEach(freeMedia);spare.splice(0).forEach(freeMedia);covs.clear();covLast=0;render();applySettings(oldTd(d.settings));$('title').value=d.title||'思い出ムービー';
+  const list=(d.clips||[]).map(c=>c.tr&&!(d.settings&&d.settings.tv)?{...c,tr:{...c.tr,d:half(c.tr.d)}}:c);const all=[...list.map(c=>[c,clips]),...(d.spare||[]).map(c=>[c,spare])];let n=0,miss=0;const total=all.map(q=>q[0]).reduce((a,c)=>a+(c.type==='split'?c.cells.length:1),0);
+  for(const[sc,into]of all){try{
       if(sc.type==='split'){const cells=[];for(const m of sc.cells){progUI(n,total,m.name);if(m.asset)cells.push(await restoreMedia(m,k));else miss++;n++}
-        if(cells.length>=2){const sp={...sc,id:++uid,cells};splitThumb(sp);clips.push(sp)}else cells.forEach(x=>clips.push(x))}
-      else{progUI(n,total,sc.name);if(sc.asset)clips.push(await restoreMedia(sc,k));else miss++;n++}
+        if(cells.length>=2){const sp={...sc,id:++uid,cells};splitThumb(sp);into.push(sp)}else cells.forEach(x=>into.push(x))}
+      else{progUI(n,total,sc.name);if(sc.asset)into.push(await restoreMedia(sc,k));else miss++;n++}
       render()}catch(e){miss++;n++}}
   if(d.covOwn&&d.covOwn.asset)try{const u=await restoreMedia(d.covOwn,k);covs.set(u.id,u);S.gOwn=covLast=u.id;coverUI()}catch(e){miss++}
   $('prog').hidden=true;PJ.id=id;PJ.src=id?(k.local?'local':'cloud'):null;PJ.assets=new Set(id?d.assets||[]:[]);if(!id)units0().forEach(u=>{u.asset=null;u.parts=null});PJ.loading=false;curT=0;render();still(0);histReset();PJ.dirty=!id;$('saveDot').hidden=!!id;
@@ -1706,7 +1736,7 @@ let armed=null;function confirmTap(btn,key,label,fn){if(armed===key){armed=null;
 $('pjList').onclick=e=>{const o=e.target.closest('[data-o]'),d=e.target.closest('[data-d]');
   if(o){const id=o.dataset.o;if(PJ.dirty&&id!==PJ.id)confirmTap(o,'o'+id,'変更を捨てて開く',()=>openProject(id));else openProject(id)}
   if(d)confirmTap(d,'d'+d.dataset.d,'本当に削除',()=>deleteProject(d.dataset.d))};
-$('pjNew').onclick=e=>{const go=()=>{if(mainP)mainP.stop();clips.splice(0).forEach(freeMedia);covs.clear();S.gOwn=covLast=0;PJ.id=null;PJ.assets=new Set();$('title').value='思い出ムービー';curT=0;render();histReset();PJ.dirty=false;$('saveDot').hidden=true;$('pjS').hidden=true;toast('新しいプロジェクトを始めました')};
+$('pjNew').onclick=e=>{const go=()=>{if(mainP)mainP.stop();clips.splice(0).forEach(freeMedia);spare.splice(0).forEach(freeMedia);covs.clear();S.gOwn=covLast=0;PJ.id=null;PJ.assets=new Set();$('title').value='思い出ムービー';curT=0;render();histReset();PJ.dirty=false;$('saveDot').hidden=true;$('pjS').hidden=true;toast('新しいプロジェクトを始めました')};
   if(PJ.dirty)confirmTap(e.currentTarget,'new','変更を捨てて新しく始める',go);else go()};
 $('pjT').onclick=()=>{$('pjS').hidden=false;listProjects()};$('pjClose').onclick=()=>{$('pjS').hidden=true};
 
@@ -1727,7 +1757,7 @@ async function exportProjectFile(){if(PJ.busy)return;if(!clips.length){toast('�
 async function importProjectFile(f){try{const tag=await f.slice(0,17).text();if(!tag.startsWith('MMPJ1'))throw new Error('Memory Maker のファイルではありません');
     const hl=parseInt(tag.slice(5),10),head=JSON.parse(await f.slice(17,17+hl).text());let off=17+hl;const map={};for(const b of head.blobs){map[b.id]=f.slice(off,off+b.size,b.type);off+=b.size}
     const k={files:async id=>{if(!map[id])throw new Error('missing');return map[id]}};$('pjS').hidden=true;
-    const go=async()=>{clips.splice(0).forEach(freeMedia);await openDoc(k,head.doc,null);PJ.src=null;toast('ファイルから開きました。続けるときは保存してください',5000)};await go()}
+    const go=async()=>{clips.splice(0).forEach(freeMedia);spare.splice(0).forEach(freeMedia);await openDoc(k,head.doc,null);PJ.src=null;toast('ファイルから開きました。続けるときは保存してください',5000)};await go()}
   catch(e){toast('開けませんでした（'+(e&&e.message||'エラー')+'）',6000)}}
 $('pjExp').onclick=exportProjectFile;$('pjImp').onclick=e=>{if(PJ.dirty)confirmTap(e.currentTarget,'imp','変更を捨てて開く',()=>$('pjIn').click());else $('pjIn').click()};
 $('pjIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importProjectFile(f)};
@@ -1760,17 +1790,17 @@ $('beatC').onchange=async e=>{S.beat=e.target.checked;if(S.beat){if(S.mode==='no
     toast(b?`テンポ ${Math.round(60/b.p)} BPM に合わせて切り替えます`:'この曲のビートを見つけられませんでした')}}render();still(curT)};
 
 /* ---------- undo / redo: snapshots of the clip list and settings, taken after each change ---------- */
-const HK=['dur','tIn','tOut','start','end','tr','fx','fxAmt','fxm','stamp','mute','vol','cap','capP','spd','layout','gap','fr','stk','dn','da','cov','kf','kfm'];
-const SKS=['ar','trStyle','td','fxAll','fxAmt','stamp','photo','cut','target','mode','bgmStart','bgmVol','muteAll','font','tOn','tText','tSub','eOn','eText','beat','duck','q','cOn','cBig','cSmall','cBg','cIcon','deco','gCov','gPh','gSub','gCz','gCx','gCy','gOwn','my'];
+const HK=['why','auT','dur','tIn','tOut','start','end','tr','fx','fxAmt','fxm','stamp','mute','vol','cap','capP','spd','layout','gap','fr','stk','dn','da','cov','kf','kfm'];
+const SKS=['auTg','ar','trStyle','td','fxAll','fxAmt','stamp','photo','cut','target','mode','bgmStart','bgmVol','muteAll','font','tOn','tText','tSub','eOn','eText','beat','duck','q','cOn','cBig','cSmall','cBg','cIcon','deco','gCov','gPh','gSub','gCz','gCx','gCy','gOwn','my'];
 const Hs={st:[],i:-1,tm:0,busy:false};
-function snapU(u){const o={};for(const k of HK)if(u[k]!==undefined)o[k]=u[k];if(u.cells)o.cells=u.cells.map(snapU);return o}
+function snapU(u){const o={must:!!u.must};for(const k of HK)if(u[k]!==undefined)o[k]=u[k];if(u.cells)o.cells=u.cells.map(snapU);return o}
 function snapNow(){const refs=clips.map(c=>c),cells=clips.map(c=>c.cells?c.cells.slice():null),st={};SKS.forEach(k=>st[k]=S[k]);
-  return{refs,cells,key:JSON.stringify([clips.map(c=>c.id),clips.map(snapU),st,$('title').value])}}
+  return{refs,cells,sp:spare.slice(),key:JSON.stringify([clips.map(c=>c.id),clips.map(snapU),st,$('title').value,spare.map(c=>c.id),spare.map(snapU)])}}
 function histUI(){$('undoB').disabled=Hs.i<=0;$('redoB').disabled=Hs.i>=Hs.st.length-1}
 function commit(){if(Hs.busy||PJ.loading)return;const n=snapNow();if(Hs.st[Hs.i]&&Hs.st[Hs.i].key===n.key)return;Hs.st=Hs.st.slice(0,Hs.i+1);Hs.st.push(n);if(Hs.st.length>40)Hs.st.shift();Hs.i=Hs.st.length-1;histUI()}
 function histReset(){Hs.st=[];Hs.i=-1;commit()}
-function restoreSnap(n){Hs.busy=true;if(mainP)mainP.stop();if(ed.c)closeEd();const[ids,data,st,title]=JSON.parse(n.key);
-  clips.length=0;n.refs.forEach((c,i)=>{const d=data[i];if(n.cells[i])c.cells=n.cells[i];for(const k of HK)if(d[k]!==undefined)c[k]=d[k];if(c.cells&&d.cells)c.cells.forEach((u,j)=>{for(const k of HK)if(d.cells[j][k]!==undefined)u[k]=d.cells[j][k]});
+function restoreSnap(n){Hs.busy=true;if(mainP)mainP.stop();if(ed.c)closeEd();const[ids,data,st,title,,sd]=JSON.parse(n.key);spare.length=0;(n.sp||[]).forEach((c,i)=>{const d=sd[i];c.must=!!d.must;for(const k of HK)if(d[k]!==undefined)c[k]=d[k];spare.push(c)});
+  clips.length=0;n.refs.forEach((c,i)=>{const d=data[i];if(n.cells[i])c.cells=n.cells[i];c.must=!!d.must;for(const k of HK)if(d[k]!==undefined)c[k]=d[k];if(c.cells&&d.cells)c.cells.forEach((u,j)=>{for(const k of HK)if(d.cells[j][k]!==undefined)u[k]=d.cells[j][k]});
     if(c.type==='split')splitThumb(c);clips.push(c)});
   const modeCh=st.mode!==S.mode;applySettings({...S,...st});if(modeCh)bgmUI();$('title').value=title;render();still(curT);clearTimeout(Hs.tm);Hs.st[Hs.i]=snapNow();Hs.busy=false;histUI()}
 function undo(){clearTimeout(Hs.tm);commit();if(Hs.i<=0)return;Hs.i--;restoreSnap(Hs.st[Hs.i]);toast('元に戻しました',1500)}
@@ -1778,18 +1808,132 @@ function redo(){if(Hs.i>=Hs.st.length-1)return;Hs.i++;restoreSnap(Hs.st[Hs.i]);t
 $('undoB').onclick=undo;$('redoB').onclick=redo;
 document.addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey)||e.key.toLowerCase()!=='z'||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;e.preventDefault();e.shiftKey?redo():undo()});
 
-/* ---------- おまかせ作成 ---------- */
-$('autoMk').onclick=async()=>{if(!clips.length){toast('先に写真や動画を追加してください');return}if(mainP)mainP.stop();
-  clips.sort((a,b)=>a.date-b.date);
-  const films=['warmfilm','gold','instant','disposable','soft','expired'],fx=films[Math.floor(Math.random()*films.length)];
+/* ---------- choosing: looks at every photo and video on this device and keeps the good ones ---------- */
+const spare=[],AU={mode:'mild',len:60,deco:true,job:null,msg:''};
+const pct=(a,p)=>{const s=[...a].sort((x,y)=>x-y);return s.length?s[Math.min(s.length-1,Math.floor(s.length*p))]:0};
+const mkCv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+const shrink=(src,w,h,max)=>{const k=Math.min(1,max/Math.max(w,h)),c=mkCv(w*k,h*k);c.getContext('2d',{willReadFrequently:true}).drawImage(src,0,0,c.width,c.height);return c};
+const lumOf=c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,g=new Float32Array(c.width*c.height);for(let i=0,j=0;j<g.length;i+=4,j++)g[j]=.299*d[i]+.587*d[i+1]+.114*d[i+2];return g};
+/* how much detail is lost when the picture is blurred once more: a picture that is already blurred loses little. 0 = crisp, 1 = blurred; the sharpest places decide, so a soft background is fine */
+function blurOf(g0,w,h){const g=new Float32Array(g0.length);for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;g[i]=(g0[i]*4+g0[i-1]+g0[i+1]+g0[i-w]+g0[i+w])/8}
+  const T=8,n=T*T,F=[new Float64Array(n),new Float64Array(n)],K=[new Float64Array(n),new Float64Array(n)],N=new Float64Array(n),R=4,B=9;
+  for(let y=R+2;y<h-R-2;y++){const ty=Math.floor(y*T/h)*T;for(let x=R+2;x<w-R-2;x++){const i=y*w+x,t=ty+Math.floor(x*T/w);N[t]++;
+    for(let d=0;d<2;d++){const s=d?w:1,f=Math.abs(g[i]-g[i-s]),b=Math.abs(g[i+R*s]-g[i-(R+1)*s])/B;F[d][t]+=f;K[d][t]+=Math.min(f,b)}}}
+  const L=[];for(let t=0;t<n;t++){const a=F[0][t]/N[t],b=F[1][t]/N[t],m=Math.max(a,b);if(m<.9)continue;const x=K[0][t]/(F[0][t]||1),y=K[1][t]/(F[1][t]||1);L.push(a<.35*b?y:b<.35*a?x:Math.max(x,y))}
+  return{b:L.length?pct(L,.15):null,n:L.length}}
+function lookAt(cv){const w=cv.width,h=cv.height,g=lumOf(cv);let s=0,q=0,hi=0;const H=new Uint32Array(256);for(const v of g){s+=v;q+=v*v;H[v|0]++;if(v>249)hi++}const N=g.length,m=s/N;let c=0,p98=-1,top=255;for(let i=0;i<256;i++){c+=H[i];if(p98<0&&c>=N*.98)p98=i;if(c>=N*.997){top=i;break}}
+  const t=mkCv(16,16),x=t.getContext('2d',{willReadFrequently:true}),mid=shrink(cv,w,h,64);x.drawImage(mid,0,0,16,16);const d=x.getImageData(0,0,16,16).data,sig=new Float32Array(1024);for(let i=0;i<256;i++){sig[i]=d[i*4];sig[256+i]=d[i*4+1];sig[512+i]=d[i*4+2];sig[768+i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2]}
+  const b=blurOf(g,w,h);return{m,p98,top,hi:hi/N,sd:Math.sqrt(Math.max(0,q/N-m*m)),b:b.b,bn:b.n,sig,ar:w/h}}
+/* how alike two pictures are: shape of light and dark, and the colours */
+function alike(a,b){if(Math.abs(Math.log(a.ar/b.ar))>.12)return 0;const A=a.sig,B=b.sig;let ma=0,mb=0;for(let i=768;i<1024;i++){ma+=A[i];mb+=B[i]}ma/=256;mb/=256;let ab=0,aa=0,bb=0,cd=0;for(let i=768;i<1024;i++){const x=A[i]-ma,y=B[i]-mb;ab+=x*y;aa+=x*x;bb+=y*y}for(let i=0;i<768;i++)cd+=Math.abs(A[i]-B[i]);cd/=768;return Math.max(0,ab/Math.sqrt(aa*bb+1))*(cd<14?1:Math.max(0,1-(cd-14)/60))}
+const badOf=q=>q.p98<45&&q.top<120?'暗すぎる':q.hi>.72?'明るすぎる':q.sd<6?'ほとんど写っていない':q.b!=null&&q.bn>7&&q.b>.76?'ピンぼけ・ぶれ':'';
+const crisp=q=>q.b==null?.2:clamp((.74-q.b)/.4,0,1),light=q=>clamp((q.p98-50)/90,0,1)*clamp((.75-q.hi)/.35,0,1)*(q.m<35?.7:1);
+/* faces: a small detector that comes with the app; without it everything else still works */
+const FC={net:null,off:false,ms:0};
+async function faceNet(){if(FC.net||FC.off)return FC.net;try{await loadScript('lib/face.js');const A=window.faceapi,tf=A.tf;try{await tf.setBackend('webgl')}catch(e){}await tf.ready();const raw=Uint8Array.from(atob(window.FACE_W),c=>c.charCodeAt(0)),n=new A.TinyFaceDetector();n.loadFromWeightMap(await tf.io.decodeWeights(raw.buffer,window.FACE_M));FC.net=n}catch(e){console.warn('faces off',e);FC.off=true}return FC.net}
+async function facesOf(cv,size=416){const n=await faceNet();if(!n)return[];try{const t=performance.now(),A=window.faceapi,r=await within(n.locateFaces(cv,new A.TinyFaceDetectorOptions({inputSize:size,scoreThreshold:.5})),15000);const ms=performance.now()-t;if(FC.warm&&ms>4000)FC.off=true;if(FC.warm)FC.ms=FC.ms?FC.ms*.7+ms*.3:ms;FC.warm=true;if(!r){FC.off=true;return[]}
+  return r.map(f=>({x:f.box.x/cv.width,y:f.box.y/cv.height,w:f.box.width/cv.width,h:f.box.height/cv.height})).filter(f=>f.w>.015)}catch(e){console.warn(e);FC.off=true;return[]}}
+const faceS=L=>L.length?.45+.55*Math.min(1,Math.sqrt(L.reduce((a,f)=>a+f.w*f.h,0))/.3):0;
+async function studyPhoto(c){if(c.an)return c.an;let src=null;try{if(c.blob){try{src=await createImageBitmap(c.blob,{resizeWidth:c.w>=c.h?640:Math.max(1,Math.round(640*c.w/c.h)),resizeQuality:'medium'})}catch(e){src=await decodeBlob(c.blob)}}}catch(e){}
+  const im=src||c.keep||c.lo,cv=shrink(im,im.width||im.naturalWidth,im.height||im.naturalHeight,640),q=lookAt(cv),F=badOf(q)&&q.sd<6?[]:await facesOf(cv);if(src&&src.close)src.close();
+  /* the face itself has to be crisp */
+  if(F.length){const f=F.reduce((a,b)=>b.w*b.h>a.w*a.h?b:a),fw=f.w*cv.width,fh=f.h*cv.height;if(fw>48){const k=mkCv(fw,fh);k.getContext('2d',{willReadFrequently:true}).drawImage(cv,f.x*cv.width,f.y*cv.height,fw,fh,0,0,k.width,k.height);const z=blurOf(lumOf(k),k.width,k.height);if(z.b!=null)q.fb=z.b}}
+  cv.width=cv.height=0;const sh=q.fb!=null?.5*crisp(q)+.5*clamp((.8-q.fb)/.45,0,1):crisp(q);
+  return c.an={q,faces:F.length,bad:badOf(q),s:.42*sh+.2*light(q)+.38*faceS(F)}}
+/* camera movement between two moments, and what is left moving after that */
+function moved(A,B,w,h){let best=1e9,bx=0,by=0;const R=6;for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){let s=0,n=0;for(let y=R;y<h-R;y+=2)for(let x=R;x<w-R;x+=2){s+=Math.abs(A[y*w+x]-B[(y+dy)*w+x+dx]);n++}s=s/n+.02*(Math.abs(dx)+Math.abs(dy));if(s<best){best=s;bx=dx;by=dy}}return{sh:Math.hypot(bx,by)/w,res:best}}
+async function soundOf(u){const f=await(await fetch(u.url)).blob();if(f.size>(COARSE?160:450)*1048576||u.vd>1200)return null;const data=await f.arrayBuffer(),O=window.OfflineAudioContext||window.webkitOfflineAudioContext;let oc;try{oc=new O(1,1,16000)}catch(e){oc=new O(1,1,44100)}
+  const b=await within(new Promise((r,j)=>{const p=oc.decodeAudioData(data,r,j);if(p&&p.catch)p.catch(j)}),40000);if(!b)return null;const x=b.getChannelData(0),st=Math.round(b.sampleRate/10),E=[];for(let i=0;i+st<=x.length;i+=st){let s=0;for(let k=i+1;k<i+st;k++){const d=x[k]-.9*x[k-1];s+=d*d}E.push(10*Math.log10(s/st+1e-9))}
+  if(E.length<5)return null;const S=E.map((v,i)=>((E[i-1]??v)+2*v+(E[i+1]??v))/4),lo=pct(S,.15),hi=pct(S,.96);return{db:S,n:hi<-62||hi-lo<5?null:S.map(v=>clamp((v-lo)/(hi-lo),0,1))}}
+async function studyVideo(u,job,step){if(u.an)return u.an;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=u.url;$('vbox').appendChild(v);const P=[];let slow=0;
+  try{await whenMeta(v);const d=u.vd,n=Math.round(clamp(d/.8,4,COARSE?30:48));for(let i=0;i<n;i++){if(job.stop)return null;step(i/n*.85);const t=(i+.5)*d/n,t0=performance.now();await within(seekTo(v,t),3000);if(v.readyState<2||!v.videoWidth)continue;
+      const cv=shrink(v,v.videoWidth,v.videoHeight,400),q=lookAt(cv),sa=shrink(cv,cv.width,cv.height,72),A=lumOf(sa);await within(seekTo(v,Math.min(d-.03,t+.13)),3000);const sb=shrink(v,v.videoWidth,v.videoHeight,72),M=moved(A,lumOf(sb),sa.width,sa.height);
+      const F=FC.ms>350&&i%3?(P.length?P[P.length-1].F:[]):await facesOf(cv,320),bad=badOf(q);P.push({t,F,bad,sig:q.sig,ar:q.ar,s:.3*crisp(q)+.14*light(q)+.3*faceS(F)+.16*clamp((M.res-1.2)/7,0,1)-.3*clamp((M.sh-.012)/.05,0,1)-(bad?.4:0)});if(performance.now()-t0>4000&&++slow>3)break}
+    }finally{v.removeAttribute('src');try{v.load()}catch(e){}v.remove()}
+  step(.88);let au=null;try{au=await soundOf(u)}catch(e){}if(job.stop)return null;return u.an={P,au,bad:P.length&&P.filter(p=>p.bad).length>P.length*.8?P.find(p=>p.bad).bad:''}}
+/* the best stretches of a video: about L seconds each, up to k of them, none overlapping */
+function bestParts(u,L,k){const end=vmax(u),an=u.an;if(!an||end<=L+.8){const P=an?an.P:[],s=P.length?P.reduce((a,p)=>a+p.s,0)/P.length:.3;return[{a:0,b:end,s:s+.12,x:P[P.length>>1]}]}
+  const au=u.mute||S.muteAll?null:an.au,A=au&&au.n,W=[];for(let a=0;a<=end-L+.001;a+=.25){const p=an.P.filter(p=>p.t>=a&&p.t<=a+L),near=p.length?p:[an.P.reduce((m,q)=>!m||Math.abs(q.t-a-L/2)<Math.abs(m.t-a-L/2)?q:m,null)].filter(Boolean);let s=near.length?near.reduce((m,q)=>m+q.s,0)/near.length:.2;
+    if(A){const e=A.slice(Math.floor(a*10),Math.ceil((a+L)*10));if(e.length)s+=.3*e.reduce((x,y)=>x+y,0)/e.length+.12*Math.max(...e)}if(a<.4)s-=.05;if(a+L>end-.4)s-=.05;W.push({a,b:a+L,s,x:near[near.length>>1]})}
+  W.sort((p,q)=>q.s-p.s);const out=[];for(const w of W){if(out.length>=k)break;if(out.every(o=>w.a>=o.b+1||w.b<=o.a-1))out.push(w)}
+  /* move each end to a quiet moment close by, so nobody is cut off mid-word */
+  if(A)for(const o of out){const q=(t,lo,hi)=>{let m=t,mv=1e9;for(let z=Math.max(lo,t-.8);z<=Math.min(hi,t+.8);z+=.1){const v=(A[Math.round(z*10)]??1)+Math.abs(z-t)*.12;if(v<mv){mv=v;m=z}}return m};const a=q(o.a,0,o.b-1),b=q(o.b,a+Math.min(L*.7,2),end),ok=out.every(p=>p===o||b<=p.a||a>=p.b);if(ok&&b-a>=1){o.a=a;o.b=b}}
+  return out}
+const setPart=(c,a,b)=>{c.tIn=Math.round(a*100)/100;c.tOut=Math.round(b*100)/100;c.auT=[c.tIn,c.tOut,c.vd]};
+/* a length somebody chose by hand stays as it is */
+const byHand=c=>{if(c.type!=='video')return false;const near=(x,y)=>Math.abs(x-y)<.06,q=c.auT;if(q)return near(q[2],c.vd)?!(near(q[0],c.tIn)&&near(q[1],c.tOut)):Math.abs((q[1]-q[0])-(c.tOut-c.tIn))>.1;const[a,b]=autoSeg(c.vd);return!(near(a,c.tIn)&&near(b,c.tOut))&&!(c.tIn<.06&&c.vd-c.tOut<.2)};
+const held=c=>!!(c.must||c.cov||c.type==='split'||(c.cap||'').trim()||c.kf||byHand(c));
+const byDate=(a,b)=>a.date-b.date||(a.tIn||0)-(b.tIn||0);
+function putBack(c){c.must=true;c.why='';const k=spare.indexOf(c);if(k>=0)spare.splice(k,1);let i=clips.findIndex(q=>q.date>c.date);if(i<0)i=clips.length;clips.splice(i,0,c)}
+async function twin(c){let url=c.url;try{url=URL.createObjectURL(await(await fetch(c.url)).blob())}catch(e){}return{...c,id:++uid,url,el:null,v:DUMMY,gain:null,warm:0,go:false,pin:false,used:0,start:{...c.start},end:{...c.end},tr:{...c.tr},kf:null,fxm:(c.fxm||[]).map(q=>[...q]),stk:(c.stk||[]).map(q=>({...q})),cov:false,cap:'',must:false,auP:true}}
+/* the extra parts an earlier run cut out of a video are made afresh */
+const poolOf=()=>{const all=[...clips,...spare];return all.filter(c=>!(c.auP&&!held(c)&&all.some(q=>q!==c&&!q.auP&&q.sid&&q.sid===c.sid))).sort(byDate)};
+const wholeAgain=c=>{if(c.type==='video'&&c.auT&&!held(c))setPart(c,...autoSeg(c.vd))};
+/* fitting the total to a length trims videos too; that is not a cut made by hand */
+{const f0=fitTarget;fitTarget=function(){const A=clips.filter(c=>c.auT&&!byHand(c));f0();for(const c of A)c.auT=[c.tIn,c.tOut,c.vd]}}
+async function autoPick(job){const mode=AU.mode,was=clips.slice(),pool=poolOf(),free=pool.filter(c=>!held(c)),need=free.filter(c=>c.type==='image'||mode==='tight'||(S.cut&&c.vd>S.cut+1)),W=need.map(c=>c.type==='video'?5:1),sum=W.reduce((a,b)=>a+b,0)||1;let done=0;
+  /* a phone only has a few video decoders: give them all back first */
+  for(const c of pool)for(const u of units(c))if(u.type==='video')release(u);
+  for(let i=0;i<need.length;i++){const c=need[i],st=p=>job.show((done+W[i]*p)/sum,i+1,need.length,c.name);st(0);await wait(0);if(job.stop)return null;try{c.type==='image'?await studyPhoto(c):await studyVideo(c,job,st)}catch(e){console.warn('study',c.name,e)}if(job.stop)return null;done+=W[i]}
+  const out=new Map(),stay=new Set(pool);const drop=(c,w)=>{if(stay.size<2)return;stay.delete(c);out.set(c,w)};
+  /* photos that failed, then the same picture twice */
+  const ph=free.filter(c=>c.type==='image'&&c.an).sort((a,b)=>b.an.s-a.an.s);for(const c of[...ph].reverse())if(c.an.bad)drop(c,c.an.bad);
+  const pics=pool.filter(c=>c.type==='image'&&stay.has(c)),grp=[];for(const c of pics){if(!c.an)try{await studyPhoto(c)}catch(e){continue}let g=null;for(let k=grp.length-1;k>=0&&k>grp.length-9&&!g;k--)if(grp[k].some(q=>{const dt=Math.abs(q.date-c.date),z=alike(q.an.q,c.an.q);return z>(mode==='mild'?dt<8000?.86:dt<120000?.93:.985:dt<8000?.84:dt<600000?.91:.965)}))g=grp[k];g?g.push(c):grp.push([c])}
+  for(const g of grp){if(g.length<2)continue;const keep=g.some(held)?null:g.reduce((a,b)=>b.an.s>a.an.s?b:a);for(const c of g)if(c!==keep&&!held(c))drop(c,'似た写真')}
+  if(mode==='mild'){for(const c of stay)if(c.type==='video'&&!held(c)){if(S.cut&&c.vd>S.cut+1&&c.an){const p=bestParts(c,S.cut,1)[0];setPart(c,p.a,p.b)}else if(c.auT&&!S.cut)setPart(c,0,vmax(c))}return{L:pool.filter(c=>stay.has(c)),out,was}}
+  /* ---- only the best, to the length asked for */
+  const T=AU.len,ov=AU.deco?.8:.4,head=AU.deco||S.cOn?2.4:0,list=pool.filter(c=>stay.has(c)),cap=Math.max(5,Math.ceil(list.length/8));let sc=0,sn=0,pv=null;const scene=new Map();for(const c of list){if(pv!=null&&(c.date-pv>1200000||sn>=cap)){sc++;sn=0}scene.set(c,sc);sn++;pv=c.date}
+  let best=null;for(const[VL,PL]of[[4,3.2],[5,3.4],[6,3.8],[8,4.2],[10,4.6]]){const cs=[];for(const c of list){const h=held(c);if(h){cs.push({c,h,s:9,l:c.type==='video'?len(c)+ov:len(c)-ov,sig:c.an&&c.an.q});continue}
+      if(c.type==='image'){cs.push({c,s:c.an?c.an.s:.3,l:PL-ov,d:PL,sig:c.an&&c.an.q});continue}if(c.an&&c.an.bad)continue;const k=c.vd<14?1:c.vd<45?2:c.vd<120?3:5,sp=spd(c);for(const p of bestParts(c,VL*sp,k))cs.push({c,p,s:p.s,l:(p.b-p.a)/sp+ov,sig:p.x})}
+    const got=cs.filter(q=>q.h),left=cs.filter(q=>!q.h);let tot=head+got.reduce((a,q)=>a+q.l,0);
+    while(left.length&&tot<T-1){let bi=-1,bg=0;left.forEach((q,i)=>{const a=got.filter(g=>scene.get(g.c)===scene.get(q.c)).length,same=got.filter(g=>g.c===q.c).length,lk=q.sig&&got.some(g=>g.c!==q.c&&g.sig&&alike(g.sig,q.sig)>.8);const gn=Math.max(.02,q.s+.15)*Math.pow(.74,a)*Math.pow(.6,same)*(lk?.55:1);if(gn>bg){bg=gn;bi=i}});const q=left.splice(bi,1)[0];got.push(q);tot+=q.l}
+    best={got,tot};if(tot>=T*.96||!cs.some(q=>!q.h))break}
+  let G=best.got.sort((a,b)=>byDate(a.c,b.c)||(a.p&&b.p?a.p.a-b.p.a:0));
+  /* open and close on one of the strongest pictures near each end */
+  if(AU.deco&&G.length>5){const front=(R,to)=>{const s0=scene.get(R[0].c),C=R.filter(q=>scene.get(q.c)===s0&&!q.h);if(C.length<2)return;const b=C.reduce((a,q)=>q.s>a.s?q:a);G.splice(G.indexOf(b),1);to?G.push(b):G.unshift(b)};front(G.slice(0,3),0);front(G.slice(-3).reverse(),1)}
+  const L=[],seen=new Set();for(const q of G){let c=q.c;if(!q.h){if(q.p){if(seen.has(c))c=await twin(c);setPart(c,q.p.a,q.p.b)}else c.dur=q.d}seen.add(q.c);L.push(c)}
+  for(const c of list)if(!seen.has(c))out.set(c,c.an&&c.an.bad||'ほかを優先');
+  return{L,out,was,T,tot:best.tot}}
+/* ---------- おまかせ: choose, then dress up ---------- */
+const auUI=()=>{const r=!!AU.job,t=AU.mode==='tight';$('auP').classList.toggle('run',r);$('auM').querySelectorAll('button').forEach(b=>{const on=b.dataset.v===AU.mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  $('auN').textContent={mild:'ぶれ・暗すぎなどの失敗写真と、似た写真だけを外します。動画は外しません。',tight:'写りのよさ・顔・動画の声や動きを見て、いいところだけを選びます。動画も短くなります。',all:'何も外さず、並べ方とかざりだけを決めます。'}[AU.mode];
+  $('auL').hidden=!t;$('auL').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===AU.len));$('auDw').hidden=AU.mode==='all';$('auD').checked=AU.deco;$('auSet').hidden=r||!!AU.msg;$('auBk').hidden=r||!AU.msg;$('auRun').hidden=!r;$('auR').textContent=AU.msg;$('auR').hidden=!AU.msg||r};
+const auOpen=on=>{$('auP').hidden=!on;$('autoMk').classList.toggle('on',on);$('autoMk').setAttribute('aria-expanded',on);if(on){auUI();const sm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',sc=clipSc();if(sc)sc.scrollTo({top:0,behavior:sm});else $('clipsP').scrollIntoView({block:'start',behavior:sm})}};
+$('autoMk').onclick=()=>{if(!clips.length&&!spare.length){toast('先に写真や動画を追加してください');return}if(picking)pickMode(null);if(mainP)mainP.stop();if($('auP').hidden){AU.msg='';if([15,30,60,90,180].includes(S.target))AU.len=S.target}else if(AU.job)return;auOpen($('auP').hidden)};
+$('auX').onclick=()=>{if(AU.job)AU.job.stop=true;auOpen(false)};
+$('auM').onclick=e=>{const b=e.target.closest('button');if(b){AU.mode=b.dataset.v;AU.msg='';auUI()}};
+$('auL').onclick=e=>{const b=e.target.closest('button');if(b){AU.len=+b.dataset.v;auUI()}};
+$('auBk').onclick=()=>{AU.msg='';auUI()};
+$('auD').onchange=e=>{AU.deco=e.target.checked};
+$('auStop').onclick=()=>{if(AU.job)AU.job.stop=true;$('auStop').disabled=true;$('auT').textContent='止めています…'};
+async function dressUp(tight){const films=['warmfilm','gold','instant','disposable','soft','expired'],fx=films[Math.floor(Math.random()*films.length)];
   S.trStyle='auto';autoI=Math.floor(Math.random()*AUTO.length);S.fxAll=fx;S.fxAmt=.8;
-  clips.forEach((c,i)=>{c.tr=newTr();if(i%5===4)c.tr.t='white';c.fx=fx;c.fxAmt=.8;c.fxm=[];
-    if(c.type==='image'){c.dur=S.photo;Object.assign(c,autoMotion())}
-    else if(c.type==='video'&&S.cut&&c.vd>S.cut+1&&!c.spd){[c.tIn,c.tOut]=autoSeg(c.vd)}});
-  if(S.mode==='none'||S.mode==='file'){const pool=MANIFEST.filter(t=>t.tag!=='前の曲').map(t=>t.k);S.mode=pool.length?pool[Math.floor(Math.random()*pool.length)]:'funk_pocket';S.bgmStart=0}
-  const kd=pickSet();S.eOn=false;S.beat=true;putSet(kd);
-  applySettings({...S});try{await readyBgm()}catch(e){}if(S.target)fitTarget();render();curT=0;updTime();still(0);
-  toast('おまかせで作りました（'+kd+'のかざり・'+FX[fx]+'・'+(TRACKS[S.mode]?TRACKS[S.mode].name:'BGM')+'）',3500)};
+  clips.forEach((c,i)=>{c.tr=newTr();if(i%5===4)c.tr.t='white';c.fx=fx;c.fxAmt=.8;c.fxm=[];if(c.type==='image'){if(!tight)c.dur=S.photo;Object.assign(c,autoMotion())}});
+  if(S.mode==='none'||S.mode==='file'&&!S.fileBuf){const pool=MANIFEST.filter(t=>t.tag!=='前の曲').map(t=>t.k);S.mode=pool.length?pool[Math.floor(Math.random()*pool.length)]:'funk_pocket';S.bgmStart=0}
+  const kd=pickSet();S.eOn=false;S.beat=true;if(tight&&!S.target)S.target=AU.len;putSet(kd);return kd+'のかざり・'+FX[fx]}
+$('auGo').onclick=async()=>{if(AU.job)return;if(PJ.busy){toast('保存が終わってから、もう一度押してください');return}if(mainP)mainP.stop();if(ed.c)closeEd();clearTimeout(Hs.tm);commit();
+  const job=AU.job={stop:false,show(p,i,n,name){$('auB').style.width=(p*100).toFixed(1)+'%';$('auT').textContent=`調べています… ${i} / ${n}`;$('auS').textContent=name}};AU.msg='';$('auStop').disabled=false;$('auB').style.width='0';$('auT').textContent='調べています…';$('auS').textContent='';auUI();document.body.classList.add('autorun');
+  try{const total=clips.length+spare.length,deco=AU.deco||AU.mode==='all';let r=null;
+    if(AU.mode==='all'){const L=poolOf();L.forEach(wholeAgain);r={L,out:new Map(),was:clips.slice()}}else r=await autoPick(job);
+    if(!r){AU.msg='途中でやめました。何も変えていません。';return}
+    /* without the dressing-up, the order somebody made by hand is kept */
+    let L=r.L;if(!deco){const kept=r.was.filter(c=>L.includes(c)),more=L.filter(c=>!kept.includes(c));for(const c of more){let i=kept.findIndex(q=>q.date>c.date||q.sid&&q.sid===c.sid&&q.tIn>c.tIn);if(i<0)i=kept.length;kept.splice(i,0,c)}L=kept}
+    clips.length=0;clips.push(...L);spare.length=0;for(const[c,w]of r.out){c.why=w;spare.push(c);units(c).forEach(u=>{if(u.type==='video')release(u)})}L.forEach(c=>c.why='');
+    /* a length that came from しっかり does not stay on for the other two */
+    if(!r.T&&S.auTg&&S.target===S.auTg){S.target=0;clips.forEach(c=>{if(c.type==='image')c.dur=S.photo})}S.auTg=r.T||0;
+    let extra='',fit=r.T&&r.tot>r.T*.85&&(r.tot<r.T*1.35||!L.some(held));if(r.T)S.target=r.T;else if(S.target&&AU.mode==='mild'&&r.out.size)fitTarget();
+    let look='';if(deco)look=await dressUp(!!r.T);if(r.T&&!fit)S.target=0;
+    if(deco){applySettings({...S});try{await readyBgm()}catch(e){}}else applySettings({...S});if(S.target)fitTarget();curT=0;render();updTime();still(0);
+    if(r.T&&!fit){const t=fmt(layout(clips).total);extra=r.tot<r.T?`素材に合わせて、長さは ${t} になりました。`:`「必ず使う」素材などが多いので、長さは ${t} になりました。`}
+    const o=spare.length;AU.msg=(AU.mode==='all'?`${clips.length}個を全部使いました。`:o?`${o}個を外しました。下の「使わなかったもの」から、いつでも戻せます。`:r.T?`いいところを${clips.length}か所選びました。`:'外すものはありませんでした。')+extra+(look?`（${look}）`:'');toast(AU.mode!=='all'&&o?`${o}個を外して作りました`:'おまかせで作りました',3500)}
+  catch(e){console.error(e);AU.msg='うまく作れませんでした。もう一度お試しください。'}
+  finally{AU.job=null;document.body.classList.remove('autorun');auUI();spareUI()}};
+function spareUI(){const n=spare.length;$('spP').hidden=!n;if(!n){$('spG').innerHTML='';return}$('spN').textContent=n+'個';$('spG').innerHTML=spare.map((c,i)=>`<button data-i="${i}" title="${esc(c.name)}" aria-label="${esc(c.name)}をもどす（${esc(c.why||'')}）"><img src="${c.thumb}" alt=""><span>${esc(c.why||'使わない')}</span><b>もどす</b></button>`).join('')}
+$('spG').onclick=e=>{const b=e.target.closest('button');if(!b||AU.job)return;const c=spare[+b.dataset.i];if(!c)return;if(mainP)mainP.stop();putBack(c);if(S.target)fitTarget();keepPlace(render);still(curT);toast('もどしました。次のおまかせでも外れません')};
+$('spA').onclick=()=>{if(AU.job)return;if(mainP)mainP.stop();for(const c of spare.slice())putBack(c);if(S.target)fitTarget();render();still(curT);toast('全部もどしました')};
+$('spD').onclick=e=>{if(!AU.job)confirmTap(e.currentTarget,'spare','本当に消す',()=>{spare.length=0;render();toast('消しました。元に戻すボタンで戻せます')})};
+{const r0=render;render=function(){r0();spareUI()}}
+
 
 /* ---------- いつもの設定 (templates) — kept per person when signed in, otherwise in this browser ---------- */
 const TPK=['ar','trStyle','td','fxAll','fxAmt','stamp','photo','cut','q','mode','bgmVol','muteAll','font','tOn','eOn','beat','duck','cOn','cBg','cIcon','deco','gCov','gPh','my'];
@@ -2162,7 +2306,7 @@ setPane('deco');coverUI();updTime();
 
 
 txUI();sizeCanvas();render();bgmUI();PJ.dirty=false;$('saveDot').hidden=true;histReset();
-if(location.hostname==='localhost')window.__d={Player,layout,clips,trans,get mainP(){return mainP},setT(v){curT=v}};
+if(location.hostname==='localhost')window.__d={studyPhoto,studyVideo,spare,Player,layout,clips,trans,get mainP(){return mainP},setT(v){curT=v}};
 }
 </script>
 </body>
