@@ -2,7 +2,7 @@
 'use strict';
 /* ===== PDF のアルバムのデザイン。1ページに写真6枚。絵はすべてここで描く ===== */
 const GROW=(()=>{
-function view(v,iw,ih,w,h,fy=.5){const s=Math.max(w/iw,h/ih)*(v?v.z:1),a=Math.min(1,w/s/iw),b=Math.min(1,h/s/ih),cl=(n,q)=>v&&v.o?Math.min(1,Math.max(0,n)):Math.min(1-q/2,Math.max(q/2,n));return{s,x:cl(v?v.x:.5,a),y:cl(v?v.y:b/2+(1-b)*fy,b)}}
+function view(v,iw,ih,w,h,fy=.5){const s=Math.max(w/iw,h/ih)*(v?v.z:1),a=Math.min(1,w/s/iw),b=Math.min(1,h/s/ih),cl=(n,q)=>v&&v.o?Math.min(1,Math.max(0,n)):Math.min(1-q/2,Math.max(q/2,n));return{s,x:v&&v.px!=null?a/2+(1-a)*v.px:cl(v?v.x:.5,a),y:v&&v.px!=null?b/2+(1-b)*(v.py==null?fy:v.py):cl(v?v.y:b/2+(1-b)*fy,b)}}
 const blurBg=(x,im,X,Y,w,h)=>{const mk=(a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;const q=c.getContext('2d');q.imageSmoothingQuality='high';return[c,q]},r=h/w,[a,p]=mk(14,Math.max(4,Math.round(14*r))),[b,q]=mk(56,Math.round(56*r)),iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,s=Math.max(a.width/iw,a.height/ih)*1.15;p.drawImage(im,(a.width-iw*s)/2,(a.height-ih*s)/2,iw*s,ih*s);q.drawImage(a,0,0,b.width,b.height);x.save();x.imageSmoothingQuality='high';x.drawImage(b,X-2,Y-2,w+4,h+4);x.fillStyle='rgba(255,255,255,.28)';x.fillRect(X-2,Y-2,w+4,h+4);x.restore()};
 const place=(x,im,q,X,Y,w,h)=>{const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;x.imageSmoothingQuality='high';x.drawImage(im,X+w/2-q.x*iw*q.s,Y+h/2-q.y*ih*q.s,iw*q.s,ih*q.s)};
 const gapped=(q,im,w,h)=>{const a=(im.naturalWidth||im.width)*q.s,b=(im.naturalHeight||im.height)*q.s;return q.x*a<w/2-.6||(1-q.x)*a<w/2-.6||q.y*b<h/2-.6||(1-q.y)*b<h/2-.6};
