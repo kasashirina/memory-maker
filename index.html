@@ -452,6 +452,18 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
   .rsb .no{width:auto;min-width:28px;height:28px;font-size:13px;left:7px;top:7px}.rsb .badge{left:7px;bottom:7px;height:26px;padding:0 9px;font-size:13px}.rsb .pl{width:36px;height:36px;right:7px;bottom:7px}.rsb .pl svg{width:17px;height:17px}.rsb .st{width:32px;height:32px;right:7px;top:7px}
   .rsb .meta b{font-size:13px}.rsb .mv button{height:32px}.rsb .card.add{min-height:150px}}
 .badge{font-size:13px;height:26px}
+
+.card.cur,.picked{outline:none;box-shadow:0 0 0 4px var(--accent),0 0 0 6px var(--line)}
+@media(min-width:901px){.edin .sheet.ed{container-type:inline-size}
+@container (max-width:380px){.edin .sheet header{gap:6px;padding:10px;flex-wrap:nowrap}.edin .sheet header b{min-width:0}.edin .sheet header .ib{width:34px;height:36px;flex:none}.edin .sheet header .btn{height:36px;padding:0 11px;font-size:12.5px;flex:none;white-space:nowrap}#edTabs{display:grid;grid-template-columns:repeat(3,1fr)}#edTabs button{min-width:0;white-space:nowrap}#edTabs button:nth-child(3n+1){border-left:0}#edTabs button:nth-child(n+4){border-top:2px solid var(--line)}}
+@container (max-width:300px){.edin .sheet header b{display:none}.edin .sheet header #unsplit{margin-left:auto}.edin .sheet header:has(#unsplit[hidden]) #edClose{margin-left:auto}}}
+.spg{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.spc{border:2px solid var(--line);border-radius:12px;background:var(--white);overflow:hidden;display:flex;flex-direction:column;text-align:center}
+.spg .spv{position:relative;border:0;border-radius:0;padding:0;border-bottom:2px solid var(--line);cursor:zoom-in}.spv img{opacity:1}.spv i{position:absolute;right:6px;bottom:6px;width:28px;height:28px;border:2px solid var(--line);border-radius:50%;background:var(--white);display:grid;place-items:center}.spv i svg{width:14px;height:14px}
+.spc span{flex:1}.spg .spb{border:0;border-top:2px solid var(--line);border-radius:0;padding:0;height:38px;font-weight:600;font-size:13px;background:var(--lemon)}
+.zv{position:fixed;inset:0;z-index:120;background:#2b3150f5;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}.zv[hidden]{display:none}
+.zvt{color:#fff;text-align:center;min-height:44px}.zvt b{display:block;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.zvt small{font-weight:400;font-size:13px}
+.zvb{flex:1;min-height:0;display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr);padding:10px 0;touch-action:pan-y}.zvb img,.zvb video{width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.zva{display:flex;justify-content:center;align-items:center;gap:10px}.zvon{overflow:hidden}
 </style>
 </head>
 <body class="none">
@@ -596,6 +608,9 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
     <div id="auRun" hidden aria-live="polite"><b id="auT"></b><div class="aub"><i id="auB"></i></div><p class="note" id="auS"></p><button class="btn sm" id="auStop">やめる</button></div>
     <p class="aur" id="auR" role="status" hidden></p><button class="btn sm" id="auBk" hidden>条件を変えて作る</button></div>
   <div class="grid" id="grid"></div>
+  <div class="zv" id="zv" role="dialog" aria-modal="true" aria-label="使わなかったものを見る" hidden>
+    <div class="zvt"><b id="zvN"></b><small id="zvW"></small></div><div class="zvb" id="zvB"></div>
+    <div class="zva"><button class="ib" id="zvP" aria-label="前"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="btn" id="zvC">閉じる</button><button class="btn pri" id="zvR">もどす</button><button class="ib" id="zvX" aria-label="次"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
   <div class="spp" id="spP" hidden><div class="spt"><h3>使わなかったもの</h3><small id="spN"></small><button class="btn sm" id="spA">全部もどす</button><button class="btn sm" id="spD">全部消す</button></div><div class="spg" id="spG"></div></div></section>
 </main>
 <div class="rsb" id="rsb"><div class="rsz" id="rsz" role="separator" aria-orientation="vertical" aria-label="右側の幅" tabindex="0" title="ドラッグで幅を変えられます"></div><div class="psz" id="psz" role="separator" aria-orientation="horizontal" aria-label="プレビューの大きさ" tabindex="0" title="ドラッグでプレビューの大きさを変えられます"></div></div>
@@ -1272,7 +1287,9 @@ $('demo').onclick=async()=>{const made=[];const P=[['#ffd3a8','#f49ac1','#6d5a9c
     x.globalAlpha=1;made.push([c,'サンプル '+(i+1),Date.now()+i])});for(const[c,n,d]of made)clips.push(await mkImage(c,n,d));if(S.target)fitTarget();render();still(0)};
 
 /* ---------- target length ---------- */
-function setLen(c,L){if(c.type!=='video'){c.dur=clamp(L,.8,30);return}const want=clamp(L*spd(c),.5,vmax(c));let a=c.tIn,b=a+want;if(b>vmax(c)){b=vmax(c);a=Math.max(0,b-want)}c.tIn=a;c.tOut=b}
+/* a half screen with a video must not outlast that video */
+const splitMax=c=>c.type==='split'?Math.min(30,...c.cells.filter(u=>u.type==='video').map(len)):30;
+function setLen(c,L){if(c.type!=='video'){c.dur=clamp(L,.8,Math.max(.8,splitMax(c)));return}const want=clamp(L*spd(c),.5,vmax(c));let a=c.tIn,b=a+want;if(b>vmax(c)){b=vmax(c);a=Math.max(0,b-want)}c.tIn=a;c.tOut=b}
 function fitTarget(){if(!S.target||!clips.length)return;
   for(const pass of['still','all'])for(let k=0;k<8;k++){const tot=layout(clips).total,r=S.target/tot;if(Math.abs(tot-S.target)<.05)return;const xs=clips.filter(c=>pass==='all'||c.type!=='video');if(!xs.length)break;xs.forEach(c=>setLen(c,len(c)*r))}}
 function fitUI(){const tot=layout(clips).total;$('fitR').hidden=!S.target;if(S.target)$('fitT').textContent=`目標 ${fmt(S.target)} ／ いま ${fmt(tot)}`+(Math.abs(tot-S.target)>.5?' （ずれています）':' ✓')}
@@ -1458,7 +1475,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ed').hidden)clo
 $('unsplit').onclick=()=>{const c=ed.c,i=clips.indexOf(c);if(edP)edP.stop();ed.c=ed.m=null;$('ed').hidden=true;clips.splice(i,1,...c.cells);c.cells.forEach(u=>{if(u.type==='image'){Object.assign(u,autoMotion());u.dur=S.photo}});if(S.target)fitTarget();render();still(curT);toast('分割を解除しました')};
 $('laySeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;ed.c.layout=b.dataset.v;panelUI();drawEd()};
 $('gapSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;ed.c.gap=b.dataset.v;panelUI();drawEd()};
-$('cellSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;ed.m=ed.c.cells[+b.dataset.v];panelUI();drawEd()};
+function pickCell(i){const u=ed.c&&ed.c.cells&&ed.c.cells[i];if(!u)return;ed.m=u;if(typeof EI!=='undefined')EI.hold=false;if(u.type==='video'&&!u.el){u.pin=true;getEl(u);whenMeta(u.v).then(()=>{if(ed.m===u&&!edP&&!mainP){u.v.currentTime=u.tIn;drawEd()}}).catch(()=>{})}panelUI();drawEd()}
+$('cellSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(edP)edP.stop();pickCell(+b.dataset.v)};
 $('keySeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(edP)edP.stop();ed.key=b.dataset.k;edSync();edSeek()};
 $('zm').oninput=e=>{kfTouch();curF().z=+e.target.value;$('zmO').textContent=Math.round(curF().z*100)+'%';drawEd()};
 $('sameB').onclick=()=>{const o=ed.key==='start'?'end':'start';ed.m[o]={...curF()};toast('開始と終了を同じ構図にしました（動きなし）')};
@@ -1474,7 +1492,7 @@ $('vv').oninput=e=>{ed.m.vol=+e.target.value;$('vvO').textContent=Math.round(ed.
 const pts=new Map();let pin=null;const pdist=()=>{const[a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)||1};
 edCv.onpointerdown=e=>{if(edP)edP.stop();edCv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pts.size===1&&ed.c.type==='split'){const r=edCv.getBoundingClientRect(),k=edCv.width/r.width,px=(e.clientX-r.left)*k,py=(e.clientY-r.top)*k;
-    const rs=rects(ed.c.layout,edCv.width,edCv.height,gapOf(ed.c,edCv.width,edCv.height));const i=rs.findIndex(q=>px>=q[0]&&px<=q[0]+q[2]&&py>=q[1]&&py<=q[1]+q[3]);if(i>=0&&ed.c.cells[i]!==ed.m){ed.m=ed.c.cells[i];panelUI();drawEd()}}
+    const rs=rects(ed.c.layout,edCv.width,edCv.height,gapOf(ed.c,edCv.width,edCv.height));const i=rs.findIndex(q=>px>=q[0]&&px<=q[0]+q[2]&&py>=q[1]&&py<=q[1]+q[3]);if(i>=0&&ed.c.cells[i]!==ed.m)pickCell(i)}
   if(pts.size===2)pin={d:pdist(),z:curF().z}};
 edCv.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});kfTouch();const f=curF(),m=ed.m;
   if(pts.size===1){const r=edCv.getBoundingClientRect(),k=r.width/edCv.width,[,,W,H]=cellRect();const s=Math.max(W*k/m.w,H*k/m.h)*f.z;f.x=clamp(f.x-dx/(s*m.w),0,1);f.y=clamp(f.y-dy/(s*m.h),0,1)}
@@ -1686,6 +1704,7 @@ const units0=()=>[...clips.flatMap(c=>units(c)),...spare.flatMap(c=>units(c)),..
 function buildDoc(used){const lay=layout(clips);return{kind:'project',covOwn:covU()?serMedia(covU()):null,title:$('title').value.trim()||'思い出ムービー',updated:Date.now(),count:clips.length,total:lay.total,cover:clips[0].thumb||'',assets:[...used],
   settings:{auTg:S.auTg||0,tv:2,ar:S.ar,trStyle:S.trStyle,td:S.td,fxAll:S.fxAll,fxAmt:S.fxAmt==null?1:S.fxAmt,stamp:!!S.stamp,q:S.q,photo:S.photo,cut:S.cut,target:S.target,mode:S.mode==='file'?'none':S.mode,bgmVol:S.bgmVol,bgmStart:S.bgmStart||0,muteAll:!!S.muteAll,...txS()},
   clips:clips.map(serP),spare:spare.map(serP)}}
+const tooLong=()=>clips.some(c=>c.type==='split'&&c.dur>splitMax(c)+.3);
 const serP=c=>({...serClip(c),...(c.type==='split'?{auS:c.auS||null,cells:c.cells.map(u=>({...serMedia(u),auT:u.auT||null,auP:!!u.auP,auSt:u.auSt||null,auMu:!!u.auMu}))}:{}),must:!!c.must,why:c.why||'',auT:c.auT||null,auP:!!c.auP});
 async function saveProject(){if(PJ.busy)return;if(!clips.length){toast('写真や動画を追加してから保存してください');return}
   const k=await caps();if(!k){toast(noSave,6000);return}
@@ -1731,7 +1750,7 @@ async function openDoc(k,d,id){$('pjS').hidden=true;if(mainP)mainP.stop();stopPr
       else{progUI(n,total,sc.name);if(sc.asset)into.push(await restoreMedia(sc,k));else miss++;n++}
       render()}catch(e){miss++;n++}}
   if(d.covOwn&&d.covOwn.asset)try{const u=await restoreMedia(d.covOwn,k);covs.set(u.id,u);S.gOwn=covLast=u.id;coverUI()}catch(e){miss++}
-  $('prog').hidden=true;PJ.id=id;PJ.src=id?(k.local?'local':'cloud'):null;PJ.assets=new Set(id?d.assets||[]:[]);if(!id)units0().forEach(u=>{u.asset=null;u.parts=null});PJ.loading=false;curT=0;render();still(0);histReset();PJ.dirty=!id;$('saveDot').hidden=!!id;
+  $('prog').hidden=true;PJ.id=id;PJ.src=id?(k.local?'local':'cloud'):null;PJ.assets=new Set(id?d.assets||[]:[]);if(!id)units0().forEach(u=>{u.asset=null;u.parts=null});PJ.loading=false;if(tooLong()){if(S.target)fitTarget();else clips.forEach(c=>{if(c.type==='split'&&c.auS)c.dur=Math.min(c.dur,splitMax(c))})}curT=0;render();still(0);histReset();PJ.dirty=!id;$('saveDot').hidden=!!id;
   toast('「'+(d.title||'')+'」を開きました'+(miss?`（${miss}個の素材が見つかりませんでした）`:''),4000)}
 async function deleteProject(id){const k=await caps();if(!k)return;let d=null;try{const sn=await pjCol(k).doc(id).get();d=sn.exists?sn.data():null}catch(e){}
   try{await pjCol(k).doc(id).delete();for(const a of(d&&d.assets)||[]){try{await k.assets.delete(a)}catch(e){}}if(PJ.id===id){PJ.id=null;PJ.assets=new Set();markDirty()}toast('削除しました')}catch(e){toast('削除できませんでした')}listProjects()}
@@ -1964,8 +1983,26 @@ $('auGo').onclick=async()=>{if(AU.job)return;if(PJ.busy){toast('保存が終わ�
     const o=spare.length,w2=clips.filter(looseS).length;if(w2)extra+=`2分割を${w2}か所に入れました。`;AU.msg=(AU.mode==='all'?`${apart(clips).length}個を全部使いました。`:o?`${o}個を外しました。下の「使わなかったもの」から、いつでも戻せます。`:r.T?`いいところを${apart(clips).length}か所選びました。`:'外すものはありませんでした。')+extra+(look?`（${look}）`:'');toast(AU.mode!=='all'&&o?`${o}個を外して作りました`:'おまかせで作りました',3500)}
   catch(e){console.error(e);AU.msg='うまく作れませんでした。もう一度お試しください。'}
   finally{AU.job=null;document.body.classList.remove('autorun');auUI();spareUI()}};
-function spareUI(){const n=spare.length;$('spP').hidden=!n;if(!n){$('spG').innerHTML='';return}$('spN').textContent=n+'個';$('spG').innerHTML=spare.map((c,i)=>`<button data-i="${i}" title="${esc(c.name)}" aria-label="${esc(c.name)}をもどす（${esc(c.why||'')}）"><img src="${c.thumb}" alt=""><span>${esc(c.why||'使わない')}</span><b>もどす</b></button>`).join('')}
-$('spG').onclick=e=>{const b=e.target.closest('button');if(!b||AU.job)return;const c=spare[+b.dataset.i];if(!c)return;if(mainP)mainP.stop();putBack(c);if(S.target)fitTarget();keepPlace(render);still(curT);toast('もどしました。次のおまかせでも外れません')};
+function spareUI(){const n=spare.length;$('spP').hidden=!n;if(!n){$('spG').innerHTML='';return}$('spN').textContent=n+'個';$('spG').innerHTML=spare.map((c,i)=>`<div class="spc"><button class="spv" data-i="${i}" title="大きく見る" aria-label="${esc(c.name)}を大きく見る（${esc(c.why||'')}）"><img src="${c.thumb}" alt=""><i>${c.type==='video'?I.play:'<svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg>'}</i></button><span>${esc(c.why||'使わない')}</span><button class="spb" data-i="${i}" aria-label="${esc(c.name)}をもどす">もどす</button></div>`).join('')}
+function spareBack(c){if(mainP)mainP.stop();putBack(c);if(S.target)fitTarget();keepPlace(render);still(curT);toast('もどしました。次のおまかせでも外れません')}
+$('spG').onclick=e=>{const b=e.target.closest('button');if(!b||AU.job)return;const c=spare[+b.dataset.i];if(!c)return;b.classList.contains('spb')?spareBack(c):zvOpen(+b.dataset.i,b)};
+/* ---------- a closer look at what was left out; looking never puts anything back ---------- */
+const ZV={i:-1,url:null,from:null};document.body.append($('zv'));
+function zvClear(){const v=$('zvB').querySelector('video');if(v){v.pause();v.removeAttribute('src');try{v.load()}catch(e){}}$('zvB').innerHTML='';if(ZV.url){URL.revokeObjectURL(ZV.url);ZV.url=null}}
+function zvShow(i){const n=spare.length;if(!n)return zvClose();ZV.i=(i+n)%n;const c=spare[ZV.i];zvClear();let el;
+  if(c.type==='video'){el=document.createElement('video');el.controls=true;el.playsInline=true;el.setAttribute('playsinline','');el.preload='auto';el.poster=c.thumb;el.src=c.url+'#t='+c.tIn.toFixed(2)}
+  else{el=new Image();el.alt=c.name;if(c.type==='image'&&c.blob){ZV.url=URL.createObjectURL(c.blob);el.src=ZV.url}else el.src=c.keep?c.keep.toDataURL('image/jpeg',.9):c.lo?c.lo.src:c.thumb}
+  $('zvB').append(el);$('zvN').textContent=c.name;$('zvW').textContent=(c.why||'使わない')+(n>1?`　${ZV.i+1} / ${n}`:'');$('zvP').hidden=$('zvX').hidden=n<2}
+function zvOpen(i,from){if(mainP)mainP.stop();if(edP)edP.stop();ZV.from=from;$('zv').hidden=false;document.body.classList.add('zvon');zvShow(i);$('zvC').focus({preventScroll:true})}
+function zvClose(){zvClear();$('zv').hidden=true;document.body.classList.remove('zvon');const b=$('spG').querySelector(`.spv[data-i="${ZV.i}"]`);ZV.i=-1;if(b)b.focus({preventScroll:true})}
+$('zvP').onclick=()=>zvShow(ZV.i-1);$('zvX').onclick=()=>zvShow(ZV.i+1);$('zvC').onclick=zvClose;
+$('zv').onclick=e=>{if(e.target===$('zv')||e.target===$('zvB'))zvClose()};
+$('zvR').onclick=()=>{const c=spare[ZV.i];if(!c)return;const i=ZV.i;spareBack(c);spare.length?zvShow(Math.min(i,spare.length-1)):zvClose()};
+addEventListener('keydown',e=>{if($('zv').hidden)return;const k=e.key;if(k==='Escape')zvClose();else if(k==='ArrowLeft')zvShow(ZV.i-1);else if(k==='ArrowRight')zvShow(ZV.i+1);
+  else if(k==='Tab'){const L=[...$('zv').querySelectorAll('button:not([hidden]),video')],a=L.indexOf(document.activeElement);e.preventDefault();L[(a+(e.shiftKey?-1:1)+L.length)%L.length].focus()}
+  else{if(k===' '||k==='Enter'){e.stopImmediatePropagation();return}if(e.metaKey||e.ctrlKey){e.stopImmediatePropagation();return}}
+  if(k!==' '&&k!=='Enter'){e.stopImmediatePropagation();if(/^Arrow|Escape/.test(k))e.preventDefault()}},true);
+{let x=null;$('zvB').addEventListener('pointerdown',e=>{x=e.target.tagName==='VIDEO'?null:e.clientX});$('zvB').addEventListener('pointerup',e=>{if(x!=null&&Math.abs(e.clientX-x)>50){zvShow(ZV.i+(e.clientX<x?1:-1))}x=null})}
 $('spA').onclick=()=>{if(AU.job)return;if(mainP)mainP.stop();for(const c of spare.slice())putBack(c);if(S.target)fitTarget();render();still(curT);toast('全部もどしました')};
 $('spD').onclick=e=>{if(!AU.job)confirmTap(e.currentTarget,'spare','本当に消す',()=>{spare.length=0;render();toast('消しました。元に戻すボタンで戻せます')})};
 {const r0=render;render=function(){r0();spareUI()}}
@@ -2308,11 +2345,12 @@ const o0=openEd;openEd=async function(c,keep){if(picking)pickMode(null);
   const tab=ed.c?$('edTabs').querySelector('.on').dataset.t:EI.tab;const t0=curT;EI.sw=true;try{if(ed.c)closeEd()}finally{EI.sw=false}if(keep){curT=t0;updTime()}EI.tab=null;EI.bar='flow';
   if(!keep){const it=layout(clips).items[clips.indexOf(c)];if(it){curT=Math.min(it.t0+(it.tdIn||0)+.02,it.t0+it.L/2);updTime()}}
   EI.hold=!!keep;const p=o0(c);if(tab&&tab!=='comp')edTab(tab);sync();const el=$('grid').querySelector('.card.cur'),sc=clipSc();if(el&&sc){const a=el.getBoundingClientRect(),b=sc.getBoundingClientRect();if(a.top<b.top+8||a.bottom>b.bottom)sc.scrollBy({top:a.top-b.top-50,behavior:'instant'})}
-  try{await p}finally{if(ed.c===c)EI.hold=false}if(keep&&ed.c===c){showEdit(false);scrub(curT)}};
+  let h=true;try{await within(p,4000)}finally{if(ed.c===c){h=EI.hold;EI.hold=false}}if(keep&&h&&ed.c===c){showEdit(false);scrub(curT)}};
 /* the whole movie plays in the same place */
 const p0=play;play=async function(t){if(edP)edP.stop();showEdit(false);return p0(t)};
 const b0=scrub;scrub=function(t){showEdit(false);return b0(t)};
-cv.addEventListener('pointerdown',e=>{if(!ed.c||mainP||starting)return;drawEd();edSync();edCv.onpointerdown(e)});
+cv.addEventListener('pointerdown',e=>{if(!ed.c||mainP||starting)return;const L=layout(clips).items;let k=-1;L.forEach((it,i)=>{if(curT>=it.t0-.001)k=i});if(k>=0&&clips[k]&&clips[k]!==ed.c)openEd(clips[k],true);
+  EI.hold=false;showEdit(true);drawEd();edSync();edCv.onpointerdown(e)});
 const t0=$('tryB').onclick;$('tryB').onclick=()=>{if(!edP){if(mainP)mainP.stop();showEdit(true)}t0()};
 /* let go of the strip over another clip: that one is now being edited */
 const at=()=>{if(!ed.c)return;const L=layout(clips).items;let k=0;L.forEach((it,i)=>{if(curT>=it.t0)k=i});if(clips[k]&&clips[k]!==ed.c)openEd(clips[k],true)};
