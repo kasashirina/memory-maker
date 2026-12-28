@@ -468,6 +468,9 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
 /* the tiny videos that wait in the corner added up to a visible square when there were many */
 @media(hover:hover) and (pointer:fine){#vbox video:not(.nat){opacity:.001}}
 @media(min-width:901px){.rsb{min-width:0;max-width:100vw}.rsb>*{min-width:0;max-width:100%}.app{max-width:100vw}}
+
+.ver{display:block;margin:6px 0 0 8px;font-size:11.5px;font-weight:400;opacity:.75}
+.newv{position:fixed;z-index:95;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--lemon);border:2px solid var(--line);border-radius:99px;padding:6px 8px 6px 18px;font-size:13.5px;font-weight:400;white-space:nowrap;max-width:calc(100vw - 16px)}.newv[hidden]{display:none}
 </style>
 </head>
 <body class="none">
@@ -491,7 +494,7 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
 </nav></div>
   <div class="btns" id="instRow" hidden><button class="btn sm" id="instB"><img src="icon-64.png" alt="" style="width:22px;height:22px">アプリとして入れる</button></div>
   <div class="stat"><b><span id="fmtN">MP4</span>で書き出します</b><span id="statN">素材 0</span></div>
-</div></aside>
+<small class="ver" id="verT"></small></div></aside>
 <main>
   <div class="top">
     <button class="ib on" id="sideT" aria-label="サイドバーを開閉"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
@@ -727,6 +730,7 @@ body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-
 </div></div>
 
 <div id="vbox"></div>
+<div class="newv" id="newV" role="status" hidden><span>新しい版があります</span><button class="btn sm pri" id="newVB">読み込み直す</button><button class="ib sm" id="newVX" aria-label="あとで"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <input type="file" id="fIn" accept="image/*,video/*" multiple hidden>
 <input type="file" id="coIn" accept="image/*" hidden>
 <input type="file" id="aIn" accept="audio/*,.mp3,.m4a,.aac,.wav" hidden>
@@ -2281,8 +2285,8 @@ const c0=coverUI;coverUI=function(){c0();put()}}
 {const q=matchMedia('(min-width:901px)'),main=document.querySelector('main'),rsb=$('rsb'),pv=document.querySelector('.pv');
 const place=()=>{if(q.matches){main.append($('setP'));rsb.append($('prevP'),$('psz'),$('clipsP'))}else{pv.append($('setP'));main.append($('prevP'),$('clipsP'))}};q.addEventListener('change',()=>{if(mainP)mainP.stop();place()});place();
 /* the panel's width and the preview's height can be dragged; double-click puts them back */
-let z={};try{z=JSON.parse(localStorage.getItem('mm_side')||'{}')||{}}catch(e){}
-const R=document.documentElement.style,put=()=>{if(z.w)R.setProperty('--rwu',clamp(z.w,320,Math.max(320,innerWidth-330))+'px');else R.removeProperty('--rwu');if(z.h)R.setProperty('--phu',clamp(z.h,150,Math.max(150,innerHeight-330))+'px');else R.removeProperty('--phu')},keep=()=>{try{localStorage.setItem('mm_side',JSON.stringify(z))}catch(e){}};put();addEventListener('resize',put);
+let z={};try{z=JSON.parse(localStorage.getItem('mm_side2')||'{}')||{}}catch(e){}
+const R=document.documentElement.style,put=()=>{if(z.w)R.setProperty('--rwu',clamp(z.w,320,Math.max(320,innerWidth-330))+'px');else R.removeProperty('--rwu');if(z.h)R.setProperty('--phu',clamp(z.h,150,Math.max(150,innerHeight-330))+'px');else R.removeProperty('--phu')},keep=()=>{try{localStorage.setItem('mm_side2',JSON.stringify(z))}catch(e){}};put();addEventListener('resize',put);
 const grip=(id,k,now,dir)=>{const el=$(id);let a=null;el.onpointerdown=e=>{e.preventDefault();a={p:k==='w'?e.clientX:e.clientY,v:now()};try{el.setPointerCapture(e.pointerId)}catch(x){}};el.onpointermove=e=>{if(!a)return;z[k]=Math.round(a.v+((k==='w'?e.clientX:e.clientY)-a.p)*dir);put()};el.onpointerup=el.onpointercancel=()=>{if(a){a=null;keep()}};el.ondblclick=()=>{delete z[k];put();keep()};
   el.onkeydown=e=>{const s={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];if(!s)return;e.preventDefault();e.stopPropagation();z[k]=Math.round(now()+s*dir*20);put();keep()}};
 grip('rsz','w',()=>rsb.offsetWidth,-1);grip('psz','h',()=>document.querySelector('.stage').offsetHeight,1);
@@ -2384,6 +2388,21 @@ setPane('deco');coverUI();updTime();
 
 
 txUI();sizeCanvas();render();bgmUI();PJ.dirty=false;$('saveDot').hidden=true;histReset();
+/* ---------- the right side is measured on the real screen; whatever pushes it past the edge, it is made narrower at once ---------- */
+{const q=matchMedia('(min-width:901px)'),D=document.documentElement,rs=$('rsb'),mn=document.querySelector('main');let on=0;
+const seen=()=>{const v=window.visualViewport;return Math.min(D.clientWidth,innerWidth,v&&Math.abs(v.scale-1)<.01?v.width:1e9)};
+const fit=()=>{on=0;D.style.removeProperty('--rw');if(!q.matches||document.body.classList.contains('full'))return;if(scrollX)scrollTo({left:0,behavior:'instant'});
+  for(let i=0;i<3;i++){const r=rs.getBoundingClientRect(),over=r.right-seen(),tight=300-mn.getBoundingClientRect().width,cut=Math.max(over,tight);if(cut<=1||r.width<=321)break;D.style.setProperty('--rw',Math.max(320,Math.floor(r.width-cut))+'px')}};
+const ask=()=>{if(!on)on=requestAnimationFrame(fit)};
+addEventListener('resize',ask);addEventListener('pageshow',ask);addEventListener('focus',ask);addEventListener('pointerup',ask);if(window.visualViewport)visualViewport.addEventListener('resize',ask);
+if(window.ResizeObserver){const o=new ResizeObserver(ask);o.observe(D);o.observe(document.querySelector('.app'))}new MutationObserver(ask).observe($('app'),{attributes:true,attributeFilter:['class']});ask()}
+/* ---------- on the public site: says so when the page that is open is older than the one on the site ---------- */
+const VER='1228-a52d';$('verT').textContent='版 '+VER;
+if(/\.github\.io$/.test(location.hostname)){let last=0,shut='';const look=async()=>{if(document.hidden||Date.now()-last<120000)return;last=Date.now();try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(/^[\w.-]{4,24}$/.test(v)&&v!==VER&&v!==shut){$('newV').dataset.v=v;$('newV').hidden=false}}catch(e){}};
+  $('newVX').onclick=()=>{shut=$('newV').dataset.v;$('newV').hidden=true};
+  const go=()=>{PJ.dirty=false;location.replace(location.pathname+'?v='+encodeURIComponent($('newV').dataset.v))};
+  $('newVB').onclick=e=>{if(PJ.busy||AU.job){toast('いまの作業が終わってから押してください');return}if(PJ.dirty&&(clips.length||spare.length)){toast('まだ保存していません。残すときは、先に「保存」を押してください',4000);confirmTap(e.currentTarget,'newv','保存せず読み込む',go)}else go()};
+  document.addEventListener('visibilitychange',look);addEventListener('focus',look);setInterval(look,600000);setTimeout(look,4000)}
 if(location.hostname==='localhost')window.__d={studyPhoto,studyVideo,spare,Player,layout,clips,trans,get mainP(){return mainP},setT(v){curT=v}};
 }
 </script>
