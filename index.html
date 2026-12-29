@@ -2430,8 +2430,20 @@ const fit=()=>{on=0;D.style.removeProperty('--rw');if(!q.matches||document.body.
 const ask=()=>{if(!on)on=requestAnimationFrame(fit)};
 addEventListener('resize',ask);addEventListener('pageshow',ask);addEventListener('focus',ask);addEventListener('pointerup',ask);if(window.visualViewport)visualViewport.addEventListener('resize',ask);
 if(window.ResizeObserver){const o=new ResizeObserver(ask);o.observe(D);o.observe(document.querySelector('.app'))}new MutationObserver(ask).observe($('app'),{attributes:true,attributeFilter:['class']});ask()}
+/* ---------- Photo Viewer（家のMac）から、選んだ写真と動画をそのまま受け取る。家のMacで開いた Photo Viewer が、この画面を新しく開いたときだけ ---------- */
+if(window.opener&&/[?&]from=photo-viewer\b/.test(location.search)){const op=window.opener,okO=o=>/^http:\/\/(localhost|127\.0\.0\.1|[\w-]+\.local)(:\d+)?$/.test(o);
+  let from='',files=[],total=0,end=false;
+  const finish=async cut=>{if(end)return;end=true;clearInterval(gone);const l=files;files=[];if(l.length)await addFiles(l);else $('prog').hidden=true;
+    if(cut)toast(l.length?`Photo Viewer が閉じられたので、受け取れた ${l.length}件だけ追加しました`:'Photo Viewer から受け取れませんでした',7000)};
+  const gone=setInterval(()=>{if(op.closed)finish(true)},1000);
+  addEventListener('message',e=>{const m=e.data;if(end||e.source!==op||!okO(e.origin)||!m||m.app!=='photo-viewer')return;if(from&&from!==e.origin)return;from=e.origin;
+    if(m.type==='start'){total=m.total|0;progUI(0,total,'Photo Viewer から受け取っています')}
+    else if(m.type==='file'&&m.file instanceof File){files.push(m.file);progUI(files.length,Math.max(total,files.length),m.file.name);op.postMessage({app:'memory-maker',type:'got',n:m.n},from)}
+    else if(m.type==='end')finish(false)});
+  history.replaceState(null,'',location.pathname);
+  op.postMessage({app:'memory-maker',type:'ready'},'*')}
 /* ---------- on the public site: says so when the page that is open is older than the one on the site ---------- */
-const VER='1228-c2a7';$('verT').textContent='版 '+VER;
+const VER='1229-pv01';$('verT').textContent='版 '+VER;
 if(/\.github\.io$/.test(location.hostname)){let last=0,shut='';const look=async()=>{if(document.hidden||Date.now()-last<120000)return;last=Date.now();try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(/^[\w.-]{4,24}$/.test(v)&&v!==VER&&v!==shut){$('newV').dataset.v=v;$('newV').hidden=false}}catch(e){}};
   $('newVX').onclick=()=>{shut=$('newV').dataset.v;$('newV').hidden=true};
   const go=()=>{PJ.dirty=false;location.replace(location.pathname+'?v='+encodeURIComponent($('newV').dataset.v))};
